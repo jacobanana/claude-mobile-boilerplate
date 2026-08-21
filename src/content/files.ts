@@ -18,6 +18,7 @@ import sessionStartSh from '../../.claude/hooks/session-start.sh?raw';
 import commitChecksSh from '../../.claude/hooks/commit-checks.sh?raw';
 import claudeSettings from '../../.claude/settings.json?raw';
 import screenshotSkill from '../../.claude/skills/app-screenshots/SKILL.md?raw';
+import grillingSkill from '../../.claude/skills/grilling/SKILL.md?raw';
 import makefile from '../../Makefile?raw';
 import pagesWorkflow from '../../.github/workflows/pages.yml?raw';
 import checksWorkflow from '../../.github/workflows/checks.yml?raw';
@@ -37,6 +38,7 @@ export const FILES: Record<string, string> = {
   '.claude/hooks/commit-checks.sh': commitChecksSh,
   '.claude/settings.json': claudeSettings,
   '.claude/skills/app-screenshots/SKILL.md': screenshotSkill,
+  '.claude/skills/grilling/SKILL.md': grillingSkill,
   'Makefile': makefile,
   '.github/workflows/pages.yml': pagesWorkflow,
   '.github/workflows/checks.yml': checksWorkflow,
