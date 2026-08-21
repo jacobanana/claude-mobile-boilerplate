@@ -1,0 +1,129 @@
+# CLAUDE.md
+
+## WHAT THIS IS
+
+The workflow that lets a phone drive a repository, written down and deployed.
+
+Two things live here and they are the same thing:
+
+1. **The boilerplate** — `.claude/`, `scripts/`, `Makefile`, `.github/`, and
+   this file. Copy them into a project and the loop works there.
+2. **The site** — a Vite single page at
+   https://jacobanana.github.io/claude-mobile-boilerplate/ that explains the
+   loop, built with the boilerplate it explains.
+
+So the site is not a description of the workflow. It is a running instance of
+it, and every code sample on the page is read out of the real file at build
+time. Change `scripts/checks.sh` and the page that documents `checks.sh`
+changes with it.
+
+## THE ONE INVARIANT THAT MATTERS
+
+**The page quotes the repo; it never restates it.**
+
+Every file listing on the site comes from a `?raw` import in
+`src/content/files.ts` of the actual file on disk. There is no second copy of
+`checks.sh` inside `src/`, no pasted excerpt of the Makefile, no
+"approximately what the hook does". A doc site that paraphrases its own repo
+is wrong within a month and nobody finds out, because the only reader who
+would notice is the one who trusted it.
+
+If you need to show part of a file, excerpt it with `data-from` / `data-to` on
+the placeholder — `slice()` in `src/content/files.ts` matches those against
+whole lines, and an anchor beginning with `^` matches the start of one. Anchor
+to something meaningful in the file, never to a line number. Do not paste.
+
+## THE SECOND INVARIANT: NOTHING NAMES AN ABSOLUTE PATH
+
+The site is served from `/claude-mobile-boilerplate/` on GitHub Pages and from
+`/` in dev. `vite.config.ts` sets `base: './'`, and every in-page link is a
+`#fragment`. Write `/assets/…` or a router with absolute paths anywhere in
+that chain and the built site 404s on Pages while working perfectly on
+localhost — which is the version you are looking at when you decide it is
+fine.
+
+## CODEBASE MAP
+
+- `src/main.ts` — wiring only: mounts the behaviours below against `index.html`.
+- `src/content/files.ts` — the `?raw` imports and the excerpt slicer. The one
+  place that knows which repo files the page shows.
+- `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
+  highlights the inline samples written directly in it.
+- `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
+  yaml, make). Pure, and the thing Vitest actually tests.
+- `src/nav.ts` — table of contents, scrollspy, the mobile nav.
+- `src/copy.ts` — copy-to-clipboard on code blocks.
+- `index.html` — all of the prose. Content is HTML because it is content;
+  TypeScript is for behaviour.
+- `scripts/`, `.claude/`, `.github/`, `Makefile` — the boilerplate itself, and
+  therefore also the site's own subject matter.
+
+## WORKFLOW
+
+**Before any check, wait for the environment**: `bash scripts/await_ready.sh`.
+A container is cloned fresh for every web and mobile session with no
+`node_modules`. It returns instantly when the container is warm. Do not
+diagnose a failing test or a missing module before it has returned.
+
+**The commit gate**: `bash scripts/checks.sh` — typecheck, Vitest. Silence is
+the pass. The Claude `PreToolUse` hook runs it before every `git commit`, so a
+red branch cannot be committed by accident.
+
+**The pre-PR gate**: `bash scripts/checks.sh && npm run build`. The build is
+what catches a `?raw` import of a file that has been renamed — a typecheck
+does not resolve it, and Vitest never loads it.
+
+**Done means seen, not green.** Any change to the page gets exercised in the
+running site and shown as screenshots (load the `app-screenshots` skill), not
+described:
+
+```bash
+bash scripts/start_app.sh
+node .claude/skills/app-screenshots/scripts/screenshot.mjs --width phone --width desktop
+```
+
+**Always send the screenshots to the chat** with `SendUserFile`, in the same
+turn you take them — do not merely save them under `.dev/screenshots/` and say
+where they are. Most sessions here are read on a phone; a path is not a
+picture. Send them as you go, not batched at the very end.
+
+**A pull request closes its issues by name, one keyword each.** `Closes #1,
+#2` links the first and silently drops the rest; a bare `#1` links without
+ever closing. An issue the branch only advances gets `Part of #1`, so it
+survives the merge.
+
+Most sessions here are fired from a phone and read back as a pull request. A
+stated bug, a scoped issue, a change already described — build it and push it.
+Ask first only when the shape of the workflow itself would change: a new
+section on the page, a different loop, a boilerplate file that behaves
+differently from the one it is copied from.
+
+## CONVENTIONS THAT BITE
+
+- **The boilerplate files are the product.** `scripts/checks.sh` is not
+  scaffolding for this site — it is the thing being shipped, and it is read by
+  people deciding whether to adopt it. Its comments explain *why*, because the
+  *what* is already in the code underneath.
+- **A comment in a boilerplate file earns its place by naming the failure it
+  prevents.** `# setsid detaches it from the session's process group, so the
+  hook returns now and the work survives` is worth its line. `# start the
+  server` is not.
+- **`.dev/` is the only runtime directory**, and it is gitignored: logs, pids,
+  the prepared marker, the base URL, screenshots. Nothing at the repo root.
+- **Prose lives in `index.html`, behaviour in `src/`.** A section added as a
+  template literal in TypeScript is a section nobody can find later.
+- **Every section is a `<section id>` with an `<h2>`**, because `nav.ts`
+  builds the table of contents from exactly that and silently omits anything
+  shaped differently. There are two `[data-toc]` containers — the phone strip
+  and the desktop rail — and both get filled; a `querySelector` there leaves
+  one of them empty at one width only.
+- **A grid child in `.loop` needs `grid-column: 2` spelled out.** Auto-placement
+  puts the next element in the 2rem counter column, which sets a heading one
+  letter per line — and typechecks, lints and reads fine in the markup.
+- **No runtime dependencies.** The site ships `vite`, `typescript` and
+  `vitest` as devDependencies and nothing else. A boilerplate that arrives
+  with a framework is a framework recommendation, and that is not what anybody
+  is here for.
+- **Dark mode is `prefers-color-scheme`, with no toggle and no stored
+  preference.** Every colour is a token defined on `:root` and redefined once
+  in the media query — never a colour whose only definition is inside it.

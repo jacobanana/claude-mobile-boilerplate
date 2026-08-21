@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Claude mobile workflow</title>
+  <meta name="description" content="A boilerplate for driving a repository from a phone: issues as briefs, a container that prepares itself, an un-skippable commit gate, and pull requests that arrive with pictures." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="The Claude mobile workflow" />
+  <meta property="og:description" content="Issues as briefs, a container that prepares itself, an un-skippable commit gate, and pull requests that arrive with pictures." />
+  <meta property="og:type" content="website" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-bar">
+    <a class="mark" href="#top"><span class="mark-dot"></span>The Claude mobile workflow</a>
+    <a class="masthead-link" href="https://github.com/jacobanana/claude-mobile-boilerplate">GitHub&nbsp;↗</a>
+  </div>
+  <nav class="toc" data-toc aria-label="Sections"></nav>
+</header>
+
+<div class="shell" id="top">
+
+  <aside class="rail">
+    <nav class="toc" data-toc aria-label="Sections"></nav>
+  </aside>
+
+  <main class="prose">
+
+    <div class="hero">
+      <p class="eyebrow">A boilerplate</p>
+      <h1>Driving a repository from a phone</h1>
+      <p class="lede">
+        You are on a train. You open an issue, fire a Claude session at it, and
+        put the phone away. Twenty minutes later a pull request arrives with a
+        description you can read, screenshots you can look at, and a green
+        tick. You merge it from the platform.
+      </p>
+      <p>
+        None of that works by default. It works because of about a dozen files
+        that sit in the repository and do the same small jobs every time — a
+        hook that prepares the container before you ask it anything, a gate
+        that will not let a red branch be committed, a skill that turns "it
+        looks right" into a picture, and a <code>CLAUDE.md</code> that answers
+        the questions you are not there to answer.
+      </p>
+      <p>
+        This site is those files. It is also built from them: every listing
+        below is read out of the real file on disk at build time, so the page
+        cannot drift from the repository it documents.
+      </p>
+      <p class="hero-note">
+        Everything here is shaped by one constraint. A phone cannot run
+        anything. It cannot check out a branch, run a test, read a stack trace
+        or answer a clarifying question in under an hour. Every piece of the
+        boilerplate is a way of paying that cost up front, at a desk, once —
+        instead of on a platform, every time.
+      </p>
+    </div>
+
+    <!-- ================================================================== -->
+    <section id="loop">
+      <h2 data-short="The loop">The loop</h2>
+      <p class="section-note">Six steps, two of which are yours</p>
+
+      <p>
+        The shape is always the same, whether the change is a one-line bug fix
+        or a phase of a refactor spanning forty files.
+      </p>
+
+      <ol class="loop">
+        <li>
+          <p class="who">You, at any moment</p>
+          <h4>Write the issue</h4>
+          <p>
+            Evidence, the change, and how you will know it is done. This is the
+            entire brief — see <a href="#issues">planning in issues</a>.
+          </p>
+        </li>
+        <li>
+          <p class="who">You, one tap</p>
+          <h4>Fire a session at it</h4>
+          <p>
+            From the Claude app or claude.ai/code, pointed at the repository
+            and the issue. A container is cloned fresh; it has never seen this
+            conversation, this repo, or you.
+          </p>
+        </li>
+        <li>
+          <p class="who">The repository</p>
+          <h4>The container prepares itself</h4>
+          <p>
+            A <code>SessionStart</code> hook starts installing dependencies in
+            the background before the first prompt is answered, and
+            <code>CLAUDE.md</code> loads into context. See
+            <a href="#environment">the dev environment</a>.
+          </p>
+        </li>
+        <li>
+          <p class="who">The agent</p>
+          <h4>It builds, and cannot commit red</h4>
+          <p>
+            A <code>PreToolUse</code> hook runs the checks in front of every
+            <code>git commit</code> and denies the tool call with the failure
+            report attached. See <a href="#gate">the commit gate</a>.
+          </p>
+        </li>
+        <li>
+          <p class="who">The agent</p>
+          <h4>It photographs what it changed</h4>
+          <p>
+            Phone width and desktop width, sent into the chat as images — not
+            saved to a path and described. See <a href="#seen">done means seen</a>.
+          </p>
+        </li>
+        <li>
+          <p class="who">You, on the phone</p>
+          <h4>Read the pull request, merge it</h4>
+          <p>
+            Prose, pictures, a green tick, and <code>Closes #41</code> on its
+            own line so the board is right afterwards. Merging deploys.
+          </p>
+        </li>
+      </ol>
+
+      <h3>What each piece is actually paying for</h3>
+      <p>
+        Read left to right: the thing a phone cannot do, and the file that
+        covers for it.
+      </p>
+
+      <dl class="pairs">
+        <div>
+          <dt>You cannot answer a question quickly</dt>
+          <dd>The issue is a complete brief, and <code>CLAUDE.md</code> ends with an explicit rule about when to ask versus when to build.</dd>
+        </div>
+        <div>
+          <dt>You cannot fix a broken container</dt>
+          <dd><code>.claude/hooks/session-start.sh</code> and <code>scripts/await_ready.sh</code> — prepare in the background, block on it before the first check.</dd>
+        </div>
+        <div>
+          <dt>You cannot run the tests</dt>
+          <dd><code>scripts/checks.sh</code>, made un-skippable by <code>.claude/hooks/commit-checks.sh</code> and re-run identically in CI.</dd>
+        </div>
+        <div>
+          <dt>You cannot look at the branch</dt>
+          <dd>The <code>app-screenshots</code> skill, and a standing instruction to send the images rather than the file paths.</dd>
+        </div>
+        <div>
+          <dt>You cannot remember what you decided last month</dt>
+          <dd><code>CLAUDE.md</code>'s <em>conventions that bite</em>, which grows by one line every time a review catches the same thing twice.</dd>
+        </div>
+        <div>
+          <dt>You cannot hold a plan in your head on a train</dt>
+          <dd>Epics with numbered phases, each phase a handful of sub-issues that stand on their own.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="issues">
+      <h2 data-short="Issues &amp; phases">Planning in issues</h2>
+      <p class="section-note">The issue is the brief, not a reminder</p>
+
+      <p>
+        At a desk, an issue can be a note to self — three words that will make
+        sense later because you were there. Here it is handed to somebody who
+        was not: a fresh container, no memory of the conversation that produced
+        it, and no way to ask you what you meant that costs less than an hour.
+      </p>
+      <p>
+        So the issue carries everything. In practice that is three headings,
+        and they are always the same three.
+      </p>
+
+      <h3>The anatomy of one issue</h3>
+
+      <dl class="pairs">
+        <div>
+          <dt>The evidence</dt>
+          <dd>What is wrong, <em>where</em>. <code>file.ts:120-134</code>, the pasted error, the screenshot, the count. This section decides whether the session starts with an investigation or with a change — and an investigation you could have skipped is the single most expensive thing in the loop.</dd>
+        </div>
+        <div>
+          <dt>The change</dt>
+          <dd>What to do, numbered if the order matters, naming the files. Including what <em>not</em> to do when there is an obvious wrong turn nearby: scope is far cheaper to fence here than to review out later.</dd>
+        </div>
+        <div>
+          <dt>Done when</dt>
+          <dd>Checkable from the outside by someone who did not write it. The observable behaviour, the screenshots at the widths it crosses, and <code>scripts/checks.sh</code> passing.</dd>
+        </div>
+      </dl>
+
+      <p>
+        One issue should be one session and one reviewable chunk. If you cannot
+        say what "done" looks like in three bullets, it is an epic.
+      </p>
+
+      <details class="file">
+        <summary>The issue template that ships with this repo</summary>
+        <div class="code" data-file=".github/ISSUE_TEMPLATE/task.md"></div>
+      </details>
+
+      <h3>Epics, phases, sub-issues</h3>
+
+      <p>
+        Anything bigger than a session becomes an <strong>epic</strong>: a map,
+        not a task. Nobody works on the epic. They work on one sub-issue, and
+        the epic is what says which one is next and why that order.
+      </p>
+      <p>
+        The phases are the interesting part, and the rule that makes them worth
+        having is narrow:
+      </p>
+
+      <blockquote>
+        <p>
+          Nothing in phase&nbsp;N bakes in a convention that phase&nbsp;N+1
+          removes.
+        </p>
+      </blockquote>
+
+      <p>
+        That is why phases are ordered by dependency and not by size. If three
+        rival conventions exist and you intend to end up with one, the phase
+        that picks the convention comes first — otherwise every migration in
+        the next phase carries an adapter, and the phase after that is spent
+        deleting adapters you wrote on purpose.
+      </p>
+
+      <p>
+        A real epic body looks like this. The checkboxes are sub-issues, and
+        GitHub keeps them ticked as the pull requests merge:
+      </p>
+
+      <pre class="plain" data-lang="md"><code>## The situation
+
+An audit of the frontend components mapped all 329 files and their 1,576
+internal imports. The drift concentrates in three places: the **dialog
+layer** (one mutation scaffold hand-typed 26 times, rival prop conventions),
+a few **near-duplicate families** (five planning sections, four table
+shells), and **two shells for one product**. Roughly 900 lines of repeated
+scaffolding can go.
+
+## Phases
+
+**Phase 1 — conventions first**
+- [x] #355 — every dialog says `opened`/`onClose`; retire the two rivals
+
+*Must land before Phase 2: migrating dialogs onto FormDialog while they
+still speak three conventions would carry the adapters along.*
+
+**Phase 2 — one dialog engine**
+- [x] #356 — extract `useDialogMutation`, adopt in the 26 hand-rolled sites
+- [x] #357 — action dialogs wear `FormDialog`; the sticky footer
+- [ ] #358 — rebuild the three hand-built shells on `FormDialog`
+
+**Phase 3 — sweep-ups** (independent, any order)
+- [ ] #364 — little twins: two badges, two `periodLabel`s
+- [ ] #365 — page-layout stragglers
+
+Every issue is self-contained — file:line evidence, the change, and a
+done-when — so none requires this epic to act on.</code></pre>
+
+      <div class="callout bite">
+        <p class="callout-title">The rule that makes sub-issues work</p>
+        <p>
+          <strong>A sub-issue never requires the epic to act on.</strong> The
+          session that picks up <code>#358</code> gets <code>#358</code> — not
+          the epic, not the audit report, not the conversation. If it cannot
+          stand alone, the evidence belongs in it, copied, however redundant
+          that feels while you are writing it.
+        </p>
+      </div>
+
+      <details class="file">
+        <summary>The epic template that ships with this repo</summary>
+        <div class="code" data-file=".github/ISSUE_TEMPLATE/epic.md"></div>
+      </details>
+
+      <h3>How this actually gets used</h3>
+
+      <p>
+        Two modes, and they suit different halves of a day.
+      </p>
+
+      <h4>Planning sessions produce issues, not code</h4>
+      <p>
+        Point a session at a directory and ask for an audit — what is
+        duplicated, what drifted, what is desktop-only — and have it open the
+        epic and the sub-issues rather than start fixing. You get a board you
+        can spend from later, from anywhere, in whatever order the week allows.
+        This is the highest-leverage thing to do at a desk, because it is the
+        part that needs your judgement and none of the typing.
+      </p>
+
+      <h4>Execution sessions spend them</h4>
+      <p>
+        One issue, or one whole phase, per session. A phase is often the right
+        unit for a single pull request: the sub-issues in it share a shape, so
+        reviewing them together is easier than reviewing them apart, and they
+        were ordered so that they land cleanly as a group.
+      </p>
+
+      <h3>The pull request closes them by name</h3>
+
+      <p>
+        A pull request that lands a phase closes several issues. GitHub only
+        links and auto-closes the ones it is told about <em>individually</em>:
+      </p>
+
+      <pre class="plain" data-lang="md"><code>Closes #359
+Closes #360
+Closes #361
+Part of #354</code></pre>
+
+      <div class="callout bite">
+        <p class="callout-title">Conventions that bite</p>
+        <p>
+          <code>Closes #359, #360</code> links the first and silently drops the
+          rest. A bare <code>#359</code> links without ever closing. Both leave
+          issues open behind a merged pull request, which is how a phase ends
+          up looking half-done on the board a fortnight later. One keyword, one
+          issue, one line. An issue the branch only advances gets
+          <code>Part of #354</code>, so it survives the merge.
+        </p>
+      </div>
+
+      <p>
+        And the body itself is written for a phone: what changed, grouped by
+        issue; the screenshots; and a notes section for anything deliberately
+        left undone. You are the reviewer, and you are reading it one-handed.
+      </p>
+
+      <details class="file">
+        <summary>The pull request template that ships with this repo</summary>
+        <div class="code" data-file=".github/pull_request_template.md"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="environment">
+      <h2 data-short="Dev environment">The dev environment</h2>
+      <p class="section-note">A container that fixes itself before you notice</p>
+
+      <p>
+        Every web and mobile session gets a container cloned fresh from the
+        default branch. No <code>node_modules</code>. No <code>.env</code>. No
+        database, no generated types, nothing built. Until those exist, the
+        first check anybody runs fails — and it fails for reasons that have
+        nothing at all to do with the change being made.
+      </p>
+      <p>
+        An agent that meets that cold does the reasonable thing: it debugs it.
+        The transcript that reaches your phone is twenty minutes of a solved
+        problem, and the actual work has not started.
+      </p>
+
+      <h3>The two-part answer</h3>
+
+      <p>
+        The tension is that preparation takes minutes on a cold container and
+        milliseconds on a warm one, and the session must not wait for the slow
+        case before answering the first prompt. So it is split.
+      </p>
+
+      <p>
+        <strong>The hook starts it and returns.</strong> It runs
+        <code>setsid nohup</code> so the work is detached from the session's
+        process group and survives the hook returning — and its real payload is
+        the sentence it puts into the model's context, at the top of the
+        session, saying what to do about all this.
+      </p>
+
+      <div class="code" data-file=".claude/hooks/session-start.sh" data-from="if [[ -f " data-to="^}'"></div>
+
+      <p>
+        <strong>A separate script blocks on it.</strong>
+        <code>await_ready.sh</code> is what any command runs first. It returns
+        in milliseconds when the marker is there, joins the running preparation
+        under <code>flock</code> rather than racing it, and runs the
+        preparation inline if nobody ever started it.
+      </p>
+
+      <div class="code" data-file="scripts/await_ready.sh"></div>
+
+      <p>
+        Then <code>CLAUDE.md</code> says the sentence that makes it get used —
+        and says the second half, which is the one that actually saves the
+        twenty minutes:
+      </p>
+
+      <blockquote>
+        <p>
+          Before any check, wait for the environment:
+          <code>bash scripts/await_ready.sh</code>. It returns instantly when
+          the container is warm. <strong>Do not diagnose a failing test or a
+          missing module before it has returned.</strong>
+        </p>
+      </blockquote>
+
+      <h3>One entry point to a running app</h3>
+
+      <p>
+        <code>start_app.sh</code> is the only way the app gets started, by a
+        person or an agent. It is idempotent — a server already answering is
+        reused, not restarted — it detaches, and it writes its base URL to
+        <code>.dev/base_url</code> where the screenshot script goes looking for
+        it. Preparation is the same code path, behind
+        <code>--prepare-only</code>, so there is one definition of "ready".
+      </p>
+
+      <div class="code" data-file="scripts/start_app.sh" data-from="prepare() {" data-to="^}"></div>
+
+      <p>
+        The frontend-only shape is above. A project with a backend adds its
+        database and its migrations to <code>prepare()</code> — starting
+        Postgres in Docker when the daemon is reachable and falling back to a
+        local cluster when it is not, which is what a Claude container has. The
+        contract the rest of the workflow leans on does not change: after this
+        returns, every check can run.
+      </p>
+
+      <div class="callout bite">
+        <p class="callout-title">Conventions that bite</p>
+        <p>
+          <strong>All runtime state lives in one gitignored directory.</strong>
+          <code>.dev/</code> holds the logs, the pids, the prepared marker, the
+          base URL and the screenshots. Nothing lands at the repo root, so a
+          session that crashed halfway does not leave the working tree dirty
+          and the next pull request does not carry a stray log file.
+        </p>
+      </div>
+
+      <details class="file">
+        <summary>scripts/start_app.sh — the whole file</summary>
+        <div class="code" data-file="scripts/start_app.sh"></div>
+      </details>
+      <details class="file">
+        <summary>.claude/hooks/session-start.sh — the whole file</summary>
+        <div class="code" data-file=".claude/hooks/session-start.sh"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="gate">
+      <h2 data-short="The commit gate">The commit gate</h2>
+      <p class="section-note">Silence is the pass</p>
+
+      <p>
+        One script owns the fast checks. The Claude hook runs it, CI runs it,
+        <code>make checks</code> runs it. There is no second list of commands
+        anywhere.
+      </p>
+      <p>
+        That is the whole design, and it is worth being stubborn about: a hook
+        with its own copy of the command list drifts from CI inside a
+        fortnight, and the drift is only ever discovered by a pull request that
+        was green on the phone and red on the platform.
+      </p>
+
+      <div class="code" data-file="scripts/checks.sh"></div>
+
+      <p>
+        It prints a failure report and exits 1; it exits 0 saying nothing.
+        Silence is the pass — which matters more than it sounds, because the
+        output is read by something with a context window, and a hundred lines
+        of green ticks is a hundred lines of nothing.
+      </p>
+
+      <h3>Why a hook and not an instruction</h3>
+
+      <p>
+        <code>CLAUDE.md</code> could simply say "run the checks before you
+        commit". An instruction is followed most of the time, and <em>most of
+        the time</em> is exactly how a red branch reaches a pull request you
+        are reading on a train.
+      </p>
+      <p>
+        A <code>PreToolUse</code> hook is followed every time. It reads the
+        tool call on stdin, matches a real <code>git commit</code>, runs the
+        checks, and denies the call — handing back the failure report as the
+        reason, which happens to be the same text the model needs in order to
+        fix it.
+      </p>
+
+      <div class="code" data-file=".claude/hooks/commit-checks.sh" data-from="report=$(scripts/checks.sh)" data-to="^}"></div>
+
+      <p>
+        It is wired up in <code>.claude/settings.json</code>, which is checked
+        in — so the hook applies to every session anyone opens on the repo,
+        including yours:
+      </p>
+
+      <div class="code" data-file=".claude/settings.json"></div>
+
+      <h3>What belongs in the gate, and what does not</h3>
+
+      <p>
+        Everything fast enough to sit between a change and a commit: lint,
+        format, types, unit tests. Nothing that needs a database, a browser, or
+        a minute — a two-minute suite in front of every commit gets disabled by
+        the second day, by you.
+      </p>
+      <p>
+        Which leaves a trap, and it is worth naming in
+        <code>CLAUDE.md</code> in as many words:
+      </p>
+
+      <div class="callout bite">
+        <p class="callout-title">Conventions that bite</p>
+        <p>
+          <strong>The commit gate is not the pre-PR gate.</strong>
+          <code>checks.sh</code> stays green while the full suite is red —
+          that is by design, and it is also the exact shape of the mistake. A
+          clean <code>checks.sh</code> reads as "the branch is fine", and a
+          pull request goes up failing CI. So <code>CLAUDE.md</code> names the
+          wider pair explicitly, and says to run it before opening or updating
+          a pull request, every time, whatever the change looked like.
+        </p>
+        <pre class="plain" data-lang="bash"><code>bash scripts/checks.sh &amp;&amp; npm run build   # the actual pre-PR gate</code></pre>
+      </div>
+
+      <p>
+        CI then runs the same script, so a green tick on the pull request means
+        the same thing as silence on the phone.
+      </p>
+
+      <details class="file">
+        <summary>.github/workflows/checks.yml — the reusable gate</summary>
+        <div class="code" data-file=".github/workflows/checks.yml"></div>
+      </details>
+      <details class="file">
+        <summary>.claude/hooks/commit-checks.sh — the whole file</summary>
+        <div class="code" data-file=".claude/hooks/commit-checks.sh"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="seen">
+      <h2 data-short="Screenshots">Done means seen, not green</h2>
+      <p class="section-note">The screenshot <em>is</em> the review</p>
+
+      <p>
+        Tests and typechecks passing is the floor, not the finish. Every
+        codebase's history is full of changes that were both, and still wrong
+        in the app: a note that never landed, a tap that opened the wrong page,
+        a slider nobody could answer on a phone, a column that collapsed under
+        the one beside it.
+      </p>
+      <p>
+        Spacing, alignment, symmetry and overflow are precisely the things that
+        typecheck clean and look broken. And the person who would notice cannot
+        check out the branch. So:
+      </p>
+
+      <blockquote>
+        <p>
+          Any change to a user-facing surface is exercised in the running app
+          and <strong>shown</strong>, not described.
+        </p>
+      </blockquote>
+
+      <h3>Two commands</h3>
+
+      <pre class="plain" data-lang="bash"><code>bash scripts/start_app.sh
+node .claude/skills/app-screenshots/scripts/screenshot.mjs --width phone --width desktop</code></pre>
+
+      <p>
+        The script lives in a skill — <code>.claude/skills/app-screenshots/</code>
+        — so its option table loads into context when the work needs it and
+        stays out of the way when it does not. Playwright is installed
+        <em>beside the skill</em>, never in the app's own dependency tree: a
+        browser has no business in the tree that builds the site, and the
+        script self-heals on first run so nobody has to know that.
+      </p>
+
+      <h3>The instruction that does the work</h3>
+
+      <p>
+        The skill is not the hard part. The hard part is that an agent will
+        cheerfully save eight PNGs into <code>.dev/screenshots/</code> and
+        write "screenshots are in <code>.dev/screenshots/</code>" — which is
+        useless to someone holding a phone. So <code>CLAUDE.md</code> says it
+        in bold, and says why:
+      </p>
+
+      <blockquote>
+        <p>
+          <strong>Always send the screenshots to the chat</strong> with
+          <code>SendUserFile</code>, in the same turn you take them — do not
+          merely save them under <code>.dev/screenshots/</code> and say where
+          they are. Most sessions are read on a phone; a path is not a picture.
+          Send them as you go, not batched at the very end.
+        </p>
+      </blockquote>
+
+      <p>
+        "As you go" is doing real work in that sentence. Screenshots arriving
+        mid-session are the only chance you get to say <em>no, not like
+        that</em> before the pull request exists.
+      </p>
+
+      <h3>Which widths</h3>
+
+      <p>
+        Every width the change crosses, always including 390px. If the layout
+        swaps a bottom tab bar for a sidebar at some breakpoint, anything
+        touching navigation needs a shot either side of it. And when the
+        <em>point</em> of the change is how something looks, shoot it before as
+        well as after — a single "after" picture is an assertion; a pair is
+        evidence.
+      </p>
+
+      <div class="callout bite">
+        <p class="callout-title">Conventions that bite</p>
+        <p>
+          <strong>A collapsed section photographs as a heading.</strong> That
+          is the shot that gets waved through, and the bug ships underneath it.
+          <code>--click</code> it open first, and read back the console errors
+          the script prints — a blank page is a page that threw.
+        </p>
+      </div>
+
+      <details class="file">
+        <summary>.claude/skills/app-screenshots/SKILL.md — the whole skill</summary>
+        <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="claude-md">
+      <h2 data-short="CLAUDE.md">Writing a CLAUDE.md</h2>
+      <p class="section-note">The file that answers what you are not there to answer</p>
+
+      <p>
+        <code>CLAUDE.md</code> is read at the top of every session, so every
+        line in it is paid for on every turn, including the turns it has
+        nothing to do with. The test is not whether it describes the project.
+        It is:
+      </p>
+
+      <blockquote>
+        <p>
+          Does a session that has never seen this codebase make the same
+          decision a maintainer would, without asking?
+        </p>
+      </blockquote>
+
+      <p>Anything that fails that test is filler. Five headings survive it.</p>
+
+      <dl class="pairs">
+        <div>
+          <dt>What this is</dt>
+          <dd>Three or four sentences: what the thing is, who uses it, and its shape — how many deployment targets, which parts are separate products. The mental model somebody needs before the first file makes sense.</dd>
+        </div>
+        <div>
+          <dt>The one invariant that matters</dt>
+          <dd>The thing that is silently, expensively wrong when broken. A data model mirrored across three files; a build that only works because no path is absolute. Name it, name the files it spans, name the command that proves it holds.</dd>
+        </div>
+        <div>
+          <dt>Codebase map</dt>
+          <dd>One line per directory, in dependency order — enough to route a change correctly on the first guess. Not an inventory: a directory whose name already says what it holds does not need a line.</dd>
+        </div>
+        <div>
+          <dt>Workflow</dt>
+          <dd>The commands and their order, blocking one first: wait for the environment, the commit gate, the pre-PR gate, the screenshots, the pull request keywords.</dd>
+        </div>
+        <div>
+          <dt>Conventions that bite</dt>
+          <dd>The section that earns its keep. Every line is a mistake already made, with the consequence attached.</dd>
+        </div>
+      </dl>
+
+      <h3>What makes an invariant an invariant</h3>
+
+      <p>
+        Breaking it does not fail a test. It fails in production, weeks later,
+        in a way nobody traces back. Two real ones, from the repos this
+        boilerplate was extracted from:
+      </p>
+
+      <blockquote>
+        <p>
+          Nothing names an absolute path. Piggy installs as a PWA from one
+          build, at <code>/piggy/</code> on Pages and at <code>/</code> on a
+          self-hosted box. Write <code>/index.html</code> anywhere in the
+          manifest, the service worker or <code>index.html</code> and the Pages
+          build precaches github.io's front page instead of the app — and the
+          box, where the app <em>is</em> at <code>/</code>, keeps working, so
+          nothing catches it.
+        </p>
+      </blockquote>
+
+      <p>
+        That is the shape: a rule, the two places it must hold, and the reason
+        the failure hides. If it fits in one sentence with no consequence
+        attached, it is a lint rule, not an invariant.
+      </p>
+
+      <h3>Conventions that bite</h3>
+
+      <p>
+        Style is the linter's job; this section is for the things a reasonable
+        person gets wrong twice. Write the consequence into the line, because a
+        rule with a reason attached is a rule nobody quietly undoes:
+      </p>
+
+      <ul>
+        <li><strong>Money maths happens in integer cents</strong>; rounding rules — who absorbs the leftover cent — are load-bearing and tested.</li>
+        <li><strong>Never add <code>overscroll-behavior-y</code>.</strong> Pull-to-refresh is an overscroll gesture, so <code>none</code> and <code>contain</code> both take it away — and in an installed home-screen app that pull is the only way to reload anything at all.</li>
+        <li><strong>A failed probe is not a verdict.</strong> An installed app opens in a tunnel; a timed-out health check used to read as "no backend" and drop a signed-in reader into a different, empty database to type into.</li>
+      </ul>
+
+      <p>
+        Add to it when a review catches something twice. Delete from it when a
+        check that would have caught it lands — a rule enforced by CI does not
+        need to be read by a language model on every turn.
+      </p>
+
+      <h3>The line that decides how much happens without you</h3>
+
+      <p>
+        This is the highest-value paragraph in the file, and most
+        <code>CLAUDE.md</code>s do not have it. Without it the default is to
+        ask, and a question costs a round trip that nobody is at a terminal to
+        close.
+      </p>
+
+      <blockquote>
+        <p>
+          Most sessions here are fired from a phone and read back as a pull
+          request. A stated bug, a scoped issue, a change already described —
+          build it and push it. Ask first only when the data model or a
+          user-facing flow would change shape.
+        </p>
+      </blockquote>
+
+      <p>
+        Note what it does: it does not say "never ask". It draws the line
+        somewhere specific, in terms of <em>this</em> codebase, so that both
+        sides of it are obvious. Everything above the line ships while you are
+        somewhere else. Everything below waits, correctly.
+      </p>
+
+      <h3>When a section outgrows the file</h3>
+
+      <p>
+        Aim for one screen per heading. When a section outgrows that, it has
+        become a <strong>skill</strong> —
+        <code>.claude/skills/&lt;name&gt;/SKILL.md</code> — loaded for the work
+        it covers instead of read on every unrelated turn. Layout conventions,
+        migration procedure, how to photograph the app: each is pages long and
+        irrelevant to most sessions.
+      </p>
+      <p>
+        <code>CLAUDE.md</code> then keeps one line per skill saying when to
+        load it, and the sharpest version of that line names the cost:
+        <em>load the skill before the work, not after the review — each one is
+        the accumulated cost of getting the same thing wrong repeatedly.</em>
+      </p>
+
+      <details class="file">
+        <summary>An annotated CLAUDE.md skeleton, with the reasoning in the comments</summary>
+        <div class="code" data-file="template/CLAUDE.md"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="make">
+      <h2 data-short="The Makefile">The Makefile</h2>
+      <p class="section-note">One entry point per verb</p>
+
+      <p>
+        A verb that only exists in someone's shell history gets re-derived,
+        differently, in every session. The Makefile is where the project's
+        vocabulary lives — and crucially it is the <em>same</em> vocabulary for
+        you and for the agent, so a command mentioned in a pull request is a
+        command you can paste.
+      </p>
+      <p>
+        It delegates rather than defining: <code>make checks</code> runs
+        <code>scripts/checks.sh</code>, the same script the hook and CI run. A
+        Makefile that inlines the command list is just a third copy of it.
+      </p>
+
+      <div class="code" data-file="Makefile"></div>
+
+      <p>
+        <code>make</code> on its own prints the list. That is the default goal
+        on purpose: it is the one thing a session can run to learn what this
+        repository can do, before it starts guessing.
+      </p>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="pages">
+      <h2 data-short="Vite &amp; Pages">Vite and GitHub Pages</h2>
+      <p class="section-note">One line of config, and one rule you must not break</p>
+
+      <p>
+        The site is served from
+        <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/</code> — a subpath —
+        and from <code>http://localhost:5173/</code> in dev, which is not. An
+        absolute <code>/assets/…</code> is correct in exactly one of those.
+      </p>
+
+      <div class="code" data-file="vite.config.ts" data-from="// base './' is the whole" data-to="base: './',"></div>
+
+      <div class="callout bite">
+        <p class="callout-title">Conventions that bite</p>
+        <p>
+          <strong>Nothing names an absolute path.</strong> Not the asset
+          references, not the icons, not a router. Every in-page link here is a
+          <code>#fragment</code>. Write <code>/</code> anywhere in that chain
+          and the built site 404s on Pages while working perfectly on
+          localhost — which is the version you are looking at when you decide
+          it is fine.
+        </p>
+      </div>
+
+      <p>
+        The deploy is a push to <code>main</code>: checks, then build, then
+        Pages. The checks run once and the deploy depends on them, so the site
+        only ever publishes from a green commit. There is nothing to click in
+        Settings either — <code>configure-pages</code> with
+        <code>enablement: true</code> turns Pages on the first time it runs.
+      </p>
+
+      <div class="code" data-file=".github/workflows/pages.yml"></div>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="adopt">
+      <h2 data-short="Take it">Take it</h2>
+      <p class="section-note">Twelve files and an afternoon</p>
+
+      <p>
+        Use this repository as a template, or copy the files below into an
+        existing project. Nothing here depends on the site: the boilerplate is
+        the boilerplate, and the Vite app is just what is being documented.
+      </p>
+
+      <pre class="plain" data-lang="bash"><code>git clone https://github.com/jacobanana/claude-mobile-boilerplate
+cd claude-mobile-boilerplate
+make install
+make dev        # the site, at http://127.0.0.1:5173
+make checks     # the gate — silence is the pass
+make shots      # photograph it at phone and desktop widths</code></pre>
+
+      <h3>The manifest</h3>
+
+      <ul class="manifest">
+        <li><code>CLAUDE.md</code> <span>The one file to write yourself. Start from <code>template/CLAUDE.md</code>, which is the skeleton with the reasoning in its comments.</span></li>
+        <li><code>.claude/settings.json</code> <span>Wires both hooks. Checked in, so it applies to every session anyone opens on the repo.</span></li>
+        <li><code>.claude/hooks/session-start.sh</code> <span>Starts preparation detached; tells the session to wait on it.</span></li>
+        <li><code>.claude/hooks/commit-checks.sh</code> <span>Denies <code>git commit</code> until the checks pass, with the report attached.</span></li>
+        <li><code>.claude/skills/app-screenshots/</code> <span>The skill and its Playwright script. Adjust the widths and the seeding; keep the "send them to the chat" rule.</span></li>
+        <li><code>scripts/await_ready.sh</code> <span>Blocks until prepared, returns instantly when it is. Generic — no edits needed.</span></li>
+        <li><code>scripts/start_app.sh</code> <span>The one entry point to a running app. Add your database and migrations to <code>prepare()</code>.</span></li>
+        <li><code>scripts/stop_app.sh</code> <span>Stops what it started, by process group.</span></li>
+        <li><code>scripts/checks.sh</code> <span>The fast gate. Replace the two <code>run</code> lines with your project's lint, types and unit tests.</span></li>
+        <li><code>Makefile</code> <span>One entry point per verb, delegating to the scripts.</span></li>
+        <li><code>.github/workflows/checks.yml</code> <span>Runs <code>scripts/checks.sh</code>, so CI and the commit hook cannot drift.</span></li>
+        <li><code>.github/workflows/ci.yml</code> <span>Attaches that gate to pull requests.</span></li>
+        <li><code>.github/workflows/pages.yml</code> <span>Push to main → checks → build → Pages. Drop it if you deploy elsewhere.</span></li>
+        <li><code>.github/ISSUE_TEMPLATE/</code> <span>Epic and task, with the reasoning in the comments.</span></li>
+        <li><code>.github/pull_request_template.md</code> <span>Written to be read one-handed, with the closing-keyword rule in a comment.</span></li>
+      </ul>
+
+      <h3>The order to do it in</h3>
+
+      <ol>
+        <li><strong>The scripts and the gate first.</strong> They are worth having even with no agent involved, and everything else refers to them.</li>
+        <li><strong>Then the hooks</strong>, which are four lines of JSON and turn the gate from an instruction into a fact.</li>
+        <li><strong>Then <code>CLAUDE.md</code></strong>, shortest useful version — <em>what this is</em>, <em>workflow</em>, and the ask-versus-build line. The other sections fill themselves in as you review pull requests.</li>
+        <li><strong>Then the screenshots skill</strong>, the first time you review a UI change on a phone and cannot tell whether it is right.</li>
+        <li><strong>The issue templates last</strong>, once you have written enough issues by hand to know which headings you actually keep repeating.</li>
+      </ol>
+
+      <div class="callout">
+        <p class="callout-title">The one thing not to skip</p>
+        <p>
+          The <em>conventions that bite</em> section, and the discipline of
+          adding to it. Every other file here is infrastructure you set up once.
+          That section is the only part that gets better every week, and it is
+          the reason the tenth session goes better than the first.
+        </p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        Extracted from two repositories that are run this way:
+        <a href="https://github.com/jacobanana/piggy">piggy</a> and a booking
+        system for a physiotherapy studio.
+      </p>
+      <p>
+        Every listing on this page is read out of the real file at build time —
+        see <code>src/content/files.ts</code>.
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Relative, like every other reference on this page. See #pages. -->
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

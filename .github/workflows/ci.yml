@@ -1,0 +1,12 @@
+# Pull requests run the same gate a push to main runs. Nothing here is
+# PR-specific; the file exists so that the checks are attached to the pull
+# request you are reading on your phone, and so the merge button knows.
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
