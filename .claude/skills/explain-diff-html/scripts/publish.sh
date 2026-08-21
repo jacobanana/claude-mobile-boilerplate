@@ -83,7 +83,13 @@ slug=$(sed -E 's#^git@github\.com:#https://github.com/#; s#\.git$##; s#^https://
 
 echo "permalink=https://github.com/$slug/blob/$commit/$name"
 echo "raw=https://raw.githubusercontent.com/$slug/$commit/$name"
-# GitHub serves .html as source, never as a page. htmlpreview.github.io is a
-# third party and only reaches public repositories — but it is the difference
-# between a link that reads on a phone and a wall of escaped angle brackets.
-echo "preview=https://htmlpreview.github.io/?https://github.com/$slug/blob/$commit/$name"
+# GitHub serves .html as source, never as a page, so the rendered link has to
+# come from a third party. It has to be one addressed by *path*: a viewer that
+# takes the page as a query string carries a whole URL inside its own, and a
+# GitHub comment pipeline reads that shape as an open redirect and wraps it in
+# backticks — posted, and tappable by nobody. githack serves the raw file with
+# a text/html content type instead, and reaches public repositories only.
+#
+# rawcdn, not raw: the raw host is the development one and is rate limited,
+# and this URL is going somewhere it will be read months from now.
+echo "preview=https://rawcdn.githack.com/$slug/$commit/$name"
