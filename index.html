@@ -183,6 +183,33 @@
         <li>Read the issue before firing a session at it. It's the whole brief, and the container that gets it has never seen your conversation.</li>
       </ul>
 
+      <h3>Letting it grill you</h3>
+
+      <p>
+        Pushing back is the part that decides whether the issue is any good,
+        and it is the first part to go when you are typing with a thumb. The
+        <code>grilling</code> skill turns it around: it interviews
+        <em>you</em>, one question at a time, each with its recommended answer
+        attached — so a reply is a tap and a sentence, and the branches you
+        would have left implicit get asked out loud.
+      </p>
+
+      <pre class="plain"><code>grill me on this</code></pre>
+
+      <ul class="tight">
+        <li>It maps the decision as a tree and asks whichever question reshapes the most of it.</li>
+        <li>Facts are its job: it reads the repo rather than asking you what the code does.</li>
+        <li>It stops when nothing is left silently assumed — not when you sound convinced.</li>
+        <li>Then it offers to write the whole thing up as an issue, self-contained enough for a container that never saw the conversation.</li>
+      </ul>
+
+      <p class="hero-note">
+        Adapted from <a href="https://github.com/mattpocock/skills">Matt
+        Pocock's skills</a> (MIT). The design tree and the recommended answer
+        are his; asking one question at a time instead of a round of them, and
+        landing on a GitHub issue, are the changes for this loop.
+      </p>
+
       <details class="file">
         <summary>The issue template that ships with this repo</summary>
         <div class="code" data-file=".github/ISSUE_TEMPLATE/task.md"></div>
@@ -218,9 +245,11 @@
 │   │   ├── session-start.sh
 │   │   └── commit-checks.sh
 │   └── <b>skills/</b>
-│       └── <b>app-screenshots/</b>
-│           ├── SKILL.md
-│           └── scripts/screenshot.mjs
+│       ├── <b>app-screenshots/</b>
+│       │   ├── SKILL.md
+│       │   └── scripts/screenshot.mjs
+│       └── <b>grilling/</b>
+│           └── SKILL.md
 ├── <b>scripts/</b>
 │   ├── await_ready.sh
 │   ├── start_app.sh
@@ -251,6 +280,10 @@
         <div>
           <dt>Changes come back as pictures</dt>
           <dd>Spacing and overflow are exactly what typechecks clean and looks broken, and you can't check out the branch. The <code>app-screenshots</code> skill starts the app and photographs it at phone and desktop widths, and the rule is to send the images into the chat — a path is not a picture.</dd>
+        </div>
+        <div>
+          <dt>Deciding what to build is an interview</dt>
+          <dd>A brief written alone is a brief full of assumptions nobody said out loud. The <code>grilling</code> skill asks one question at a time with its recommended answer attached — answerable with a thumb — and ends by capturing what you settled as a self-contained issue. Adapted from <a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a>.</dd>
         </div>
         <div>
           <dt><code>CLAUDE.md</code> answers what you're not there to answer</dt>
@@ -306,10 +339,14 @@
         <div class="code" data-file=".github/workflows/checks.yml"></div>
       </details>
 
-      <h4>The screenshots</h4>
+      <h4>The skills</h4>
       <details class="file">
         <summary>.claude/skills/app-screenshots/SKILL.md</summary>
         <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
+      </details>
+      <details class="file">
+        <summary>.claude/skills/grilling/SKILL.md — adapted from Matt Pocock's skills (MIT)</summary>
+        <div class="code" data-file=".claude/skills/grilling/SKILL.md"></div>
       </details>
 
       <h4>The rest</h4>
