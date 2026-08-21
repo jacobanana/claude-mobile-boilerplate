@@ -1,0 +1,30 @@
+# The fast gate, shared by every pipeline via workflow_call.
+#
+# It runs scripts/checks.sh — the same script the Claude commit hook runs and
+# the same script `make checks` runs. One home for the command list is the
+# only reason a branch that was green on a phone is green here too.
+name: Checks (reusable)
+
+on:
+  workflow_call:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Checks (typecheck + unit tests)
+        run: bash scripts/checks.sh
+
+      - name: Build
+        run: npm run build

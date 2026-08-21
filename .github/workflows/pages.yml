@@ -1,0 +1,62 @@
+# Push to main -> checks -> GitHub Pages.
+#
+# The checks run once, and the deploy depends on them, so the site is only
+# ever published from a green commit.
+#
+# Enabling Pages by hand is not required: `configure-pages` with
+# `enablement: true` turns it on (source: GitHub Actions) the first time this
+# runs. There is nothing to click in Settings.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # vite.config.ts sets base './', so this build is correct at
+      # /<repo>/ on github.io, at a custom domain, and at / locally —
+      # with no per-target configuration and no repository name anywhere.
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    # One rollout at a time, and never cancelled: a cancelled deployment is
+    # what leaves the site half-published.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
