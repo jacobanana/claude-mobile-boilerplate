@@ -88,7 +88,7 @@ The script prints, as `key=url` lines:
 | Key | What it is |
 | --- | --- |
 | `permalink` | the file pinned to the commit SHA — the canonical link |
-| `preview` | the same file rendered, via htmlpreview.github.io |
+| `preview` | the same file rendered, via rawcdn.githack.com |
 | `raw` | the raw file, if you want to fetch it back |
 
 ## Comment it on the PR
@@ -115,3 +115,9 @@ pull request comment instead (`mcp__github__add_issue_comment` — a PR comment
 
 Lead with the rendered link. `permalink` shows HTML source on a phone, which
 is not what anybody clicked for; `preview` is the one that reads.
+
+Use the URLs the script printed, verbatim, and do not substitute a viewer of
+your own. A rendered link addressed as `?https://github.com/...` carries a
+whole URL inside its own, and a comment pipeline that reads that shape as an
+open redirect wraps it in backticks: posted, and tappable by nobody. Then read
+the comment back once and check the link came out a link.
