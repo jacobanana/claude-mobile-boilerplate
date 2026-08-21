@@ -656,6 +656,27 @@ details.file .code { margin: 0; border: none; border-top: 1px solid var(--rule);
 .tok-ref     { color: var(--tok-key); }
 .tok-code    { color: var(--tok-string); }
 
+/* --- file tree ------------------------------------------------------------ */
+
+/* Deliberately narrow: no line runs past ~40 characters, so the whole
+   structure is one glance at 390px instead of a horizontal scrub. That is
+   why the per-file notes live in the list underneath rather than as aligned
+   trailing comments — those are what make a tree wider than the phone that
+   reads it. */
+pre.tree {
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  color: var(--ink-soft);
+}
+/* Three weights, because a tree is read by shape before it is read by name:
+   directories take the ink, files sit a step back, and the aside is faint. */
+pre.tree b { color: var(--ink); font-weight: 600; }
+pre.tree i { font-style: normal; color: var(--ink-faint); }
+
 /* --- manifest ------------------------------------------------------------- */
 
 .manifest {
