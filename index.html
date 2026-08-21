@@ -677,26 +677,32 @@ node .claude/skills/app-screenshots/scripts/screenshot.mjs --width phone --width
 
       <p>
         Breaking it does not fail a test. It fails in production, weeks later,
-        in a way nobody traces back. Two real ones, from the repos this
-        boilerplate was extracted from:
+        in a way nobody traces back. This repository's own is a fair specimen,
+        and the page you are reading is the thing it protects:
       </p>
 
       <blockquote>
         <p>
-          Nothing names an absolute path. Piggy installs as a PWA from one
-          build, at <code>/piggy/</code> on Pages and at <code>/</code> on a
-          self-hosted box. Write <code>/index.html</code> anywhere in the
-          manifest, the service worker or <code>index.html</code> and the Pages
-          build precaches github.io's front page instead of the app — and the
-          box, where the app <em>is</em> at <code>/</code>, keeps working, so
-          nothing catches it.
+          Nothing names an absolute path. This site is served from
+          <code>/&lt;repo&gt;/</code> on Pages and from <code>/</code> in dev,
+          and an absolute <code>/assets/…</code> is correct in exactly one of
+          them. Write one anywhere in the chain and the built site 404s on
+          Pages while working perfectly on localhost — which is the version
+          you are looking at when you decide it is fine.
         </p>
       </blockquote>
 
       <p>
-        That is the shape: a rule, the two places it must hold, and the reason
-        the failure hides. If it fits in one sentence with no consequence
-        attached, it is a lint rule, not an invariant.
+        That is the shape: a rule, the two places it has to hold at once, and
+        the reason the failure hides. The other common shape is a value
+        mirrored in more than one file — a data model that a schema, a
+        migration and a wire format each restate — where the invariant is
+        "change one, change all three" and the sentence names the command that
+        proves they still agree.
+      </p>
+      <p>
+        If a candidate fits in one sentence with no consequence attached, it is
+        a lint rule, not an invariant, and it belongs in the checks instead.
       </p>
 
       <h3>Conventions that bite</h3>
@@ -707,11 +713,20 @@ node .claude/skills/app-screenshots/scripts/screenshot.mjs --width phone --width
         rule with a reason attached is a rule nobody quietly undoes:
       </p>
 
+      <p>Three of this repository's own, so you can go and read them:</p>
+
       <ul>
-        <li><strong>Money maths happens in integer cents</strong>; rounding rules — who absorbs the leftover cent — are load-bearing and tested.</li>
-        <li><strong>Never add <code>overscroll-behavior-y</code>.</strong> Pull-to-refresh is an overscroll gesture, so <code>none</code> and <code>contain</code> both take it away — and in an installed home-screen app that pull is the only way to reload anything at all.</li>
-        <li><strong>A failed probe is not a verdict.</strong> An installed app opens in a tunnel; a timed-out health check used to read as "no backend" and drop a signed-in reader into a different, empty database to type into.</li>
+        <li><strong>Declare a <code>display: none</code> before the media query that turns it back on.</strong> A hidden grid item is removed from the grid entirely — so when this page's rail lost that cascade, the whole prose column slid into the 15rem sidebar and set the title four words wide.</li>
+        <li><strong>Both <code>[data-toc]</code> containers get filled.</strong> The section list is a strip on a phone and a rail on a desktop, so it exists twice; a <code>querySelector</code> there leaves one of them empty at exactly one width.</li>
+        <li><strong>A grid child in the loop list needs its column spelled out.</strong> Auto-placement puts the next element in the 2rem counter column, which sets a step title one letter per line — and typechecks, lints and reads fine in the markup.</li>
       </ul>
+
+      <p>
+        All three are in this repository's <code>CLAUDE.md</code>, and all
+        three are there because a screenshot caught them. That is the section's
+        whole economy: it is not written in advance, it is written by the
+        reviews, one line at a time.
+      </p>
 
       <p>
         Add to it when a review catches something twice. Delete from it when a
@@ -892,13 +907,9 @@ make shots      # photograph it at phone and desktop widths</code></pre>
 
     <footer class="foot">
       <p>
-        Extracted from two repositories that are run this way:
-        <a href="https://github.com/jacobanana/piggy">piggy</a> and a booking
-        system for a physiotherapy studio.
-      </p>
-      <p>
         Every listing on this page is read out of the real file at build time —
-        see <code>src/content/files.ts</code>.
+        see <code>src/content/files.ts</code>. The repository is the
+        boilerplate; this page is what it looks like running.
       </p>
     </footer>
 

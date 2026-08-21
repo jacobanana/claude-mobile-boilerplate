@@ -107,6 +107,29 @@ async function launch() {
   throw new Error('no launchable chromium found — set PLAYWRIGHT_CHROMIUM_EXECUTABLE');
 }
 
+/**
+ * Wait until the page has stopped scrolling.
+ *
+ * Belt and braces alongside `reducedMotion`, because a page can animate its
+ * own scrolling in JavaScript, where no media query reaches. Shooting mid-
+ * scroll does not merely catch the wrong part of the page: a sticky header
+ * over a moving document composites into a torn frame with a band of empty
+ * background above it, which reads as a layout bug that is not there. Evidence
+ * that invents its own faults is worse than no evidence.
+ */
+async function settle(page, timeout = 3000) {
+  const started = Date.now();
+  let last = null;
+  while (Date.now() - started < timeout) {
+    const y = await page.evaluate(() => Math.round(window.scrollY));
+    if (y === last) break;
+    last = y;
+    await page.waitForTimeout(120);
+  }
+  // One more frame for the compositor after the last scroll lands.
+  await page.waitForTimeout(150);
+}
+
 const base = baseUrl().replace(/\/$/, '');
 const url = base + (opt.path.startsWith('/') || opt.path.startsWith('#') ? opt.path : `/${opt.path}`);
 
@@ -131,6 +154,10 @@ for (const w of opt.widths) {
     // that no phone ever shows.
     hasTouch: width <= 768,
     isMobile: width <= 768,
+    // A screenshot wants the end state, never a frame from the middle of an
+    // animation. Reduced motion turns `scroll-behavior: smooth` off at the
+    // source, so a `--path '#anchor'` lands instantly instead of gliding.
+    reducedMotion: 'reduce',
     ...(opt.theme ? { colorScheme: opt.theme } : {}),
   });
   const page = await context.newPage();
@@ -145,7 +172,7 @@ for (const w of opt.widths) {
   // Fonts land after first paint; a shot taken before they do is a picture of
   // the fallback stack, and every spacing judgement made from it is wrong.
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(150);
+  await settle(page);
 
   const label = WIDTHS[w] ? w : `${width}px`;
   const file = `.dev/screenshots/${opt.name}-${label}${opt.theme ? `-${opt.theme}` : ''}.png`;

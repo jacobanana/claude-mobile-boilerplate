@@ -76,3 +76,7 @@ node .claude/skills/app-screenshots/scripts/screenshot.mjs --click '[data-copy]'
   `/opt/pw-browsers/chromium` and the system chromium before giving up.
 - **A collapsed section photographs as a heading** → that is the shot the
   reviewer will disbelieve. `--click` it open first.
+- **A band of empty background above a sticky header** is the script, not the
+  page: it is what a torn frame looks like when the shot lands mid-scroll. It
+  should not happen — the runner forces reduced motion and waits for scrolling
+  to stop — but if you ever see one, re-shoot before reporting a layout bug.
