@@ -19,6 +19,7 @@ import commitChecksSh from '../../.claude/hooks/commit-checks.sh?raw';
 import claudeSettings from '../../.claude/settings.json?raw';
 import screenshotSkill from '../../.claude/skills/app-screenshots/SKILL.md?raw';
 import grillingSkill from '../../.claude/skills/grilling/SKILL.md?raw';
+import explainDiffSkill from '../../.claude/skills/explain-diff-html/SKILL.md?raw';
 import makefile from '../../Makefile?raw';
 import pagesWorkflow from '../../.github/workflows/pages.yml?raw';
 import checksWorkflow from '../../.github/workflows/checks.yml?raw';
@@ -39,6 +40,7 @@ export const FILES: Record<string, string> = {
   '.claude/settings.json': claudeSettings,
   '.claude/skills/app-screenshots/SKILL.md': screenshotSkill,
   '.claude/skills/grilling/SKILL.md': grillingSkill,
+  '.claude/skills/explain-diff-html/SKILL.md': explainDiffSkill,
   'Makefile': makefile,
   '.github/workflows/pages.yml': pagesWorkflow,
   '.github/workflows/checks.yml': checksWorkflow,
