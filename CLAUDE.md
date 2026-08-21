@@ -117,9 +117,17 @@ differently from the one it is copied from.
   shaped differently. There are two `[data-toc]` containers — the phone strip
   and the desktop rail — and both get filled; a `querySelector` there leaves
   one of them empty at one width only.
-- **A grid child in `.loop` needs `grid-column: 2` spelled out.** Auto-placement
-  puts the next element in the 2rem counter column, which sets a heading one
-  letter per line — and typechecks, lints and reads fine in the markup.
+- **Grid children need their placement spelled out, twice over.** In `.flow`
+  every child says `grid-column: 2`, because auto-placement otherwise drops the
+  next element into the 1.6rem dot column and sets a heading one letter per
+  line. And a chip inside one says `justify-self: start`, because a grid item
+  stretches to its column and `display: inline-block` does not stop it — it
+  renders as a full-width bar. Both typecheck, lint, and read fine in the
+  markup.
+- **The page is built to be scanned.** Diagrams (`.flow`, `.boxes`, `.phases`,
+  `.rw`), tables (`.pairs`) and tight bullets carry the argument; prose is the
+  connective tissue between them, not the substance. A section that has grown
+  three consecutive paragraphs has a diagram missing.
 - **No runtime dependencies.** The site ships `vite`, `typescript` and
   `vitest` as devDependencies and nothing else. A boilerplate that arrives
   with a framework is a framework recommendation, and that is not what anybody
