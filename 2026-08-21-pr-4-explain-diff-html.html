@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR #4 — the explain-diff-html skill</title>
+<style>
+:root {
+  --bg: #fbfaf8;
+  --panel: #ffffff;
+  --panel-2: #f4f2ee;
+  --ink: #1c1b19;
+  --ink-soft: #55524d;
+  --ink-faint: #86827b;
+  --line: #e2ded6;
+  --line-strong: #cfc9bf;
+  --accent: #b4532a;
+  --accent-soft: #f6e9e2;
+  --good: #2f6d4f;
+  --good-soft: #e3f0e8;
+  --bad: #a33a34;
+  --bad-soft: #f8e6e4;
+  --code-bg: #f4f2ee;
+  --shadow: 0 1px 2px rgba(28,27,25,.06), 0 6px 18px rgba(28,27,25,.05);
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16151a;
+    --panel: #1e1d23;
+    --panel-2: #26252c;
+    --ink: #eceaf0;
+    --ink-soft: #b6b2be;
+    --ink-faint: #8b8794;
+    --line: #33313b;
+    --line-strong: #45424f;
+    --accent: #e79268;
+    --accent-soft: #3a2519;
+    --good: #7fc9a0;
+    --good-soft: #1d3128;
+    --bad: #e8908a;
+    --bad-soft: #37211f;
+    --code-bg: #17161b;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.15rem 6rem; }
+header.top {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  padding: 2.6rem 1.15rem 2rem;
+  margin-bottom: 2.5rem;
+}
+header.top .inner { max-width: 46rem; margin: 0 auto; }
+.eyebrow {
+  font: 600 .72rem/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .7rem;
+}
+h1 { font-size: clamp(1.7rem, 5.5vw, 2.5rem); line-height: 1.16; margin: 0 0 .8rem; letter-spacing: -.01em; }
+.standfirst { font-size: 1.08rem; color: var(--ink-soft); margin: 0; }
+.meta { margin-top: 1.3rem; font: .8rem/1.5 var(--mono); color: var(--ink-faint); display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.meta a { color: var(--accent); }
+h2 {
+  font-size: 1.5rem; line-height: 1.25; margin: 3.2rem 0 1rem;
+  padding-top: 1.4rem; border-top: 1px solid var(--line); letter-spacing: -.005em;
+}
+h3 { font-size: 1.14rem; margin: 2.1rem 0 .6rem; }
+h4 { font-size: .95rem; margin: 1.5rem 0 .5rem; font-family: var(--mono); color: var(--ink-soft); font-weight: 600; }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+li { margin: .35rem 0; }
+a { color: var(--accent); }
+code { font: 500 .87em/1.5 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 4px; padding: .08em .32em; }
+pre {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 9px;
+  padding: .85rem 1rem; overflow-x: auto; margin: 0 0 1.2rem;
+  font: 400 .8rem/1.6 var(--mono); white-space: pre; color: var(--ink);
+}
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+pre .c { color: var(--ink-faint); }
+pre .k { color: var(--accent); }
+figure { margin: 1.5rem 0 1.8rem; }
+figcaption { font-size: .84rem; color: var(--ink-faint); margin-top: .6rem; line-height: 1.5; }
+.callout {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 0 9px 9px 0; padding: .95rem 1.1rem; margin: 1.4rem 0; font-size: .96rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout .lbl { font: 600 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: .5rem; }
+.skip { background: var(--panel-2); border-left-color: var(--line-strong); }
+.skip .lbl { color: var(--ink-faint); }
+
+/* ---- table of contents ---- */
+nav.toc {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+  padding: 1rem 1.15rem; margin: 0 0 2.4rem; box-shadow: var(--shadow);
+}
+nav.toc h2 { all: unset; font: 600 .7rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+nav.toc ol { list-style: none; margin: .8rem 0 0; padding: 0; counter-reset: toc; }
+nav.toc li { margin: 0; counter-increment: toc; }
+nav.toc a { display: block; padding: .34rem 0; text-decoration: none; color: var(--ink); font-size: .95rem; border-bottom: 1px solid transparent; }
+nav.toc a::before { content: counter(toc) "."; font: 600 .78rem var(--mono); color: var(--accent); margin-right: .55rem; }
+nav.toc a:hover { color: var(--accent); }
+
+/* ---- diagram family 1: the phone ---- */
+.phones { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.phone {
+  flex: 1 1 13rem; max-width: 15rem; background: var(--panel);
+  border: 2px solid var(--line-strong); border-radius: 18px; padding: .75rem .6rem .6rem;
+  box-shadow: var(--shadow);
+}
+.phone .notch { width: 2.6rem; height: .28rem; border-radius: 99px; background: var(--line-strong); margin: 0 auto .6rem; }
+.phone .screen { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .55rem; min-height: 8.5rem; }
+.phone .bar { font: 600 .6rem/1.4 var(--mono); color: var(--ink-faint); text-transform: uppercase; letter-spacing: .07em; border-bottom: 1px solid var(--line); padding-bottom: .35rem; margin-bottom: .5rem; }
+.phone .line { height: .38rem; border-radius: 99px; background: var(--line); margin: .3rem 0; }
+.phone .line.w80 { width: 80%; } .phone .line.w60 { width: 60%; } .phone .line.w95 { width: 95%; } .phone .line.w40 { width: 40%; }
+.phone .line.add { background: var(--good-soft); border-left: 3px solid var(--good); }
+.phone .line.del { background: var(--bad-soft); border-left: 3px solid var(--bad); }
+.phone .txt { font: .68rem/1.45 var(--mono); color: var(--ink-soft); }
+.phone .title { font: 600 .74rem/1.35 ui-serif, Georgia, serif; color: var(--ink); margin: .1rem 0 .35rem; }
+.phone .cta { display: inline-block; font: 600 .64rem/1 var(--mono); background: var(--accent-soft); color: var(--accent); border-radius: 5px; padding: .3rem .45rem; margin-top: .4rem; }
+.phone .cap { text-align: center; font: 600 .66rem/1.3 var(--mono); color: var(--ink-faint); margin-top: .5rem; text-transform: uppercase; letter-spacing: .06em; }
+.phone.sad { border-color: var(--bad); }
+.phone.happy { border-color: var(--good); }
+
+/* ---- diagram family 2: the commit graph ---- */
+.graph { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 1.1rem; box-shadow: var(--shadow); overflow-x: auto; }
+.track { display: flex; align-items: center; gap: 0; min-width: max-content; margin: .55rem 0; }
+.track .label {
+  font: 600 .66rem/1.2 var(--mono); color: var(--ink-faint); text-transform: uppercase;
+  letter-spacing: .06em; width: 6.2rem; flex: 0 0 6.2rem; padding-right: .6rem; text-align: right;
+}
+.cmt {
+  font: 500 .68rem/1.2 var(--mono); background: var(--panel-2); border: 1px solid var(--line-strong);
+  border-radius: 7px; padding: .38rem .5rem; white-space: nowrap; color: var(--ink);
+}
+.cmt.pg { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.cmt.new { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.cmt.ghost { background: transparent; border-style: dashed; color: var(--ink-faint); }
+.edge { width: 1.5rem; height: 1px; background: var(--line-strong); flex: 0 0 auto; position: relative; }
+.edge::after { content: ""; position: absolute; right: 0; top: -3px; border: 3.5px solid transparent; border-left-color: var(--line-strong); }
+.edge.none { background: none; }
+.edge.none::after { display: none; }
+.gap { height: .9rem; }
+.nohistory { font: .68rem/1.4 var(--mono); color: var(--ink-faint); border-left: 2px dashed var(--line-strong); margin: .2rem 0 .2rem 6.2rem; padding: .15rem 0 .15rem .7rem; }
+
+/* ---- diagram family 3: the pipeline ---- */
+.pipe { display: flex; align-items: stretch; gap: .5rem; flex-wrap: wrap; }
+.step {
+  flex: 1 1 8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+  padding: .65rem .7rem; box-shadow: var(--shadow); min-width: 7.5rem;
+}
+.step .n { font: 600 .62rem/1 var(--mono); color: var(--accent); letter-spacing: .08em; }
+.step .t { font: 600 .78rem/1.3 var(--mono); margin: .3rem 0 .25rem; word-break: break-word; }
+.step .d { font-size: .76rem; line-height: 1.45; color: var(--ink-soft); }
+.step.danger { border-color: var(--bad); background: var(--bad-soft); }
+.step.safe { border-color: var(--good); background: var(--good-soft); }
+
+/* ---- comparison ---- */
+.cmp { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+@media (min-width: 34rem) { .cmp { grid-template-columns: 1fr 1fr; } }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+  padding: .9rem 1rem; box-shadow: var(--shadow);
+}
+.card h5 { margin: 0 0 .5rem; font: 600 .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+.card.no { border-color: var(--bad); } .card.no h5 { color: var(--bad); }
+.card.yes { border-color: var(--good); } .card.yes h5 { color: var(--good); }
+.card p, .card ul { font-size: .87rem; margin-bottom: .5rem; }
+.card > :last-child { margin-bottom: 0; }
+
+/* ---- key/value table ---- */
+table.pairs { width: 100%; border-collapse: collapse; margin: 0 0 1.3rem; font-size: .88rem; display: block; overflow-x: auto; }
+table.pairs th, table.pairs td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.pairs th { font: 600 .68rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+table.pairs td:first-child { font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
+
+/* ---- quiz ---- */
+.quiz { display: grid; gap: 1rem; }
+.q { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 1.05rem 1.1rem; box-shadow: var(--shadow); }
+.q .qn { font: 600 .68rem/1 var(--mono); color: var(--accent); letter-spacing: .09em; }
+.q .qt { font-size: 1rem; font-weight: 600; margin: .5rem 0 .85rem; line-height: 1.45; }
+.q button.opt {
+  display: block; width: 100%; text-align: left; font: inherit; font-size: .9rem;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: .6rem .75rem; margin: .4rem 0; cursor: pointer; line-height: 1.45;
+  transition: border-color .12s, background .12s;
+}
+.q button.opt:hover:not(:disabled) { border-color: var(--accent); }
+.q button.opt:disabled { cursor: default; opacity: .72; }
+.q button.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--ink); opacity: 1; }
+.q button.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--ink); opacity: 1; }
+.q .mark { font: 600 .78rem var(--mono); margin-right: .4rem; }
+.fb { margin-top: .75rem; padding: .7rem .85rem; border-radius: 8px; font-size: .87rem; line-height: 1.55; display: none; }
+.fb.show { display: block; }
+.fb.ok { background: var(--good-soft); border: 1px solid var(--good); }
+.fb.no { background: var(--bad-soft); border: 1px solid var(--bad); }
+.fb b { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+#score {
+  margin-top: 1.2rem; text-align: center; font: 600 .9rem/1.5 var(--mono);
+  color: var(--ink-soft); background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 9px; padding: .8rem;
+}
+footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--ink-faint); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <p class="eyebrow">Pull request #4 · jacobanana/claude-mobile-boilerplate</p>
+    <h1>The skill that explains a diff, and where it puts the page</h1>
+    <p class="standfirst">A repository you drive from a phone can produce more change than you can read. PR&nbsp;#4 adds a skill that turns a merged pull request into one readable page — and then solves the harder half of the problem: getting that page to a URL your thumb can open, without disturbing the branch it is describing.</p>
+    <p class="meta">
+      <span>+219 lines · 4 files · merged 2026-08-21</span>
+      <span><a href="https://github.com/jacobanana/claude-mobile-boilerplate/pull/4">View the PR</a></span>
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#narrow">The system this change lands in</a></li>
+    <li><a href="#intuition">Intuition: a page needs an address</a></li>
+    <li><a href="#code">The code, walked through</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ol>
+</nav>
+
+<p>There is a pleasing recursion in what follows. The page you are reading was produced by the skill that PR&nbsp;#4 added, run against PR&nbsp;#4 itself, and published by the very script the pull request introduces. If the explanation is wrong, the machinery that delivered it to you is the thing it got wrong.</p>
+
+<h2 id="background">1. Background</h2>
+
+<div class="callout skip">
+  <span class="lbl">Skippable</span>
+  <p>The next three subsections explain what a Claude Code skill is, how Git stores a commit, and what this repository is. If you already know all three, jump to <a href="#narrow">§2</a>.</p>
+</div>
+
+<h3>What a skill is</h3>
+
+<p>Claude Code — the coding agent this repository is built around — can be given <em>skills</em>. A skill is not a plugin or an API; it is a Markdown file with a little YAML frontmatter at the top, living at <code>.claude/skills/&lt;name&gt;/SKILL.md</code>. The frontmatter carries a <code>name</code> and a <code>description</code>, and the description is the whole of the loading mechanism: the agent reads the descriptions of every available skill, and when the user's request matches one, it reads that file and follows what it says.</p>
+
+<pre><code><span class="c">---</span>
+<span class="k">name:</span> explain-diff-html
+<span class="k">description:</span> Use when the user asks for a rich explanation of a code
+  change, diff, branch, or PR. Produces a self-contained interactive HTML
+  page, publishes it on the pr-diff-explained branch, and posts the
+  permalink as a comment on the pull request.
+<span class="c">---</span>
+
+<span class="c"># Explain Diff</span>
+
+Please make me a rich, interactive explanation of the specified code change.
+...</code></pre>
+
+<p>So a skill is prose addressed to a reader who happens to be a model. This has an unfamiliar consequence: <strong>the body of the file is not documentation of a program, it <em>is</em> the program</strong>, and the usual review question — does this code do what it says — collapses into: is this instruction unambiguous to something that will try to follow it literally? That is why the files in this repository read the way they do.</p>
+
+<p>A skill may also ship real executable code alongside its prose, in a <code>scripts/</code> directory next to the <code>SKILL.md</code>. The prose tells the agent when to run the script; the script does the part that must be deterministic. PR&nbsp;#4 uses exactly this split, and where the line falls between the two is the most interesting decision in it.</p>
+
+<h3>What Git actually stores</h3>
+
+<p>Three quarters of this pull request is a shell script that builds a commit without using <code>git commit</code>, so it is worth being precise about what a commit is.</p>
+
+<p>Git stores four kinds of object, each addressed by the SHA-1 hash of its contents. Three matter here:</p>
+
+<ul>
+  <li>a <strong>blob</strong> is a file's bytes, with no name and no path;</li>
+  <li>a <strong>tree</strong> is a directory listing: a set of (mode, hash, name) rows, pointing at blobs and other trees;</li>
+  <li>a <strong>commit</strong> is a pointer to one tree, plus zero or more <em>parent</em> commits, plus an author and a message.</li>
+</ul>
+
+<p>A branch is not a container of commits. It is a 41-byte file under <code>.git/refs/heads/</code> holding one commit hash — a sticky note that says "the tip is here". History is the chain of parent pointers hanging off that one commit.</p>
+
+<figure>
+  <div class="graph">
+    <div class="track">
+      <span class="label">objects</span>
+      <span class="cmt new">commit 4f21a9</span>
+      <span class="edge"></span>
+      <span class="cmt">tree c0ffee</span>
+      <span class="edge"></span>
+      <span class="cmt">blob 8ac31d &nbsp;(the html, 61 KB)</span>
+    </div>
+    <div class="track">
+      <span class="label">parent ↓</span>
+      <span class="cmt ghost">commit 9b0e12 &nbsp;(yesterday's page)</span>
+    </div>
+    <div class="gap"></div>
+    <div class="track">
+      <span class="label">refs/heads</span>
+      <span class="cmt pg">pr-diff-explained → 4f21a9</span>
+    </div>
+  </div>
+  <figcaption>A commit is a small object pointing at a tree, which points at blobs. The branch name points at the commit. Everything PR&nbsp;#4's script does is build these four boxes by hand.</figcaption>
+</figure>
+
+<p>Between you and those objects sits the <strong>index</strong> (or "staging area"), the file at <code>.git/index</code> that <code>git add</code> writes to and <code>git commit</code> reads from. And underneath the everyday commands — <em>porcelain</em>, in Git's own vocabulary — sits a layer of <em>plumbing</em> commands that manipulate objects and the index directly: <code>hash-object</code>, <code>read-tree</code>, <code>update-index</code>, <code>write-tree</code>, <code>commit-tree</code>, <code>update-ref</code>. Porcelain is plumbing plus opinions about your working tree. When you do not want those opinions, you can drop a level.</p>
+
+<p>One last piece of vocabulary: an <strong>orphan branch</strong> is a branch whose first commit has no parent. It shares no history with <code>main</code> — no common ancestor, nothing to diff against, nothing to merge. GitHub Pages' <code>gh-pages</code> is the famous example. It is a separate filing cabinet that happens to live in the same repository.</p>
+
+<h3>What this repository is</h3>
+
+<p><code>claude-mobile-boilerplate</code> is two things that are deliberately the same thing. It is a boilerplate — <code>.claude/</code>, <code>scripts/</code>, a <code>Makefile</code>, some workflows — that you copy into a project so that an agent can work there when you are away from a keyboard. And it is a single-page website that explains that workflow, built with the boilerplate it explains.</p>
+
+<p>Its governing rule, stated at the top of <code>CLAUDE.md</code>, is that <strong>the page quotes the repo; it never restates it</strong>. Every file listing on the site is a Vite <code>?raw</code> import of the actual file on disk, resolved at build time:</p>
+
+<pre><code><span class="c">// src/content/files.ts</span>
+<span class="k">import</span> checksSh <span class="k">from</span> <span class="k">'../../scripts/checks.sh?raw'</span>;
+<span class="k">import</span> grillingSkill <span class="k">from</span> <span class="k">'../../.claude/skills/grilling/SKILL.md?raw'</span>;
+
+<span class="k">export const</span> FILES: Record&lt;string, string&gt; = {
+  <span class="k">'scripts/checks.sh'</span>: checksSh,
+  <span class="k">'.claude/skills/grilling/SKILL.md'</span>: grillingSkill,
+};</code></pre>
+
+<p>There is no second copy of any file inside <code>src/</code>. Rename a file and <code>npm run build</code> fails, loudly, rather than the site serving a stale paragraph that nobody will notice for a month. This matters for reading the diff: two of the four files PR&nbsp;#4 touches are there purely to keep that promise.</p>
+
+<h2 id="narrow">2. The system this change lands in</h2>
+
+<p>Before PR&nbsp;#4 the repository shipped two skills, and both were adapted from someone else's published work with the original author's wording preserved:</p>
+
+<table class="pairs">
+  <tr><th>Skill</th><th>What it does</th><th>Adapted from</th></tr>
+  <tr><td>app-screenshots</td><td>Starts the Vite app and photographs it with Playwright, at phone and desktop widths, so a visual change is <em>shown</em> rather than described.</td><td>this repo</td></tr>
+  <tr><td>grilling</td><td>Interrogates a half-formed plan one question at a time — each with a recommended answer attached, so it is answerable with a thumb — and ends by writing a GitHub issue.</td><td>Matt Pocock</td></tr>
+</table>
+
+<p>Notice the shape those two share. Both exist because the person on the other end is holding a phone. <code>app-screenshots</code> exists because that person cannot check out the branch and look; <code>grilling</code> asks one question at a time because a wall of five questions is unanswerable on a train. The repository has a consistent theory of its reader, and PR&nbsp;#4 is the third application of it.</p>
+
+<p>The gap it addresses is the one Geoffrey Litt named in <a href="https://www.geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck">Understanding is the new bottleneck</a>: when an agent can produce a correct 200-line change in ten minutes, the scarce resource stops being the writing and becomes your comprehension of what was written. Litt's response was a skill — the one this PR adapts — that turns a diff into a self-contained interactive HTML page: background, intuition with diagrams, a code walkthrough, and a quiz that catches you skimming.</p>
+
+<p>His version writes that page to <code>/tmp</code> and opens it in a browser. On a laptop that is exactly right. Here it is the one thing that cannot work.</p>
+
+<figure>
+  <div class="phones">
+    <div class="phone sad">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="bar">PR #4 · Files changed</div>
+        <div class="txt">publish.sh</div>
+        <div class="line add w95"></div>
+        <div class="line add w80"></div>
+        <div class="line add w60"></div>
+        <div class="line add w95"></div>
+        <div class="line add w40"></div>
+        <div class="line add w80"></div>
+        <div class="txt" style="margin-top:.4rem">+219 −0</div>
+      </div>
+      <div class="cap">what changed</div>
+    </div>
+    <div class="phone happy">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="bar">Explanation · PR #4</div>
+        <div class="title">A page needs an address</div>
+        <div class="txt">Why plumbing, not checkout →</div>
+        <div class="line w95"></div>
+        <div class="line w80"></div>
+        <div class="txt" style="margin-top:.5rem">Quiz · 5 questions</div>
+        <span class="cta">Q1 ▸ Tap an answer</span>
+      </div>
+      <div class="cap">why it changed</div>
+    </div>
+  </div>
+  <figcaption>The first screen is what a phone can already show you, and it is the <em>what</em>. The second is the artefact this PR produces. The engineering problem is that the second one has to live at a URL — a file in <code>/tmp</code> on a machine that was destroyed when the session ended is not a URL.</figcaption>
+</figure>
+
+<h2 id="intuition">3. Intuition: a page needs an address</h2>
+
+<p>Take the skill's output as given — one self-contained HTML file, perhaps 60 kilobytes, CSS and JavaScript inlined, no external assets. That constraint is not aesthetic; it is what makes the file <em>portable</em>, and portability is what the rest of the design spends.</p>
+
+<p>Now the question the PR really answers: where do you put it?</p>
+
+<h3>Four places to put a file, three of them wrong</h3>
+
+<div class="cmp">
+  <div class="card no">
+    <h5>✗ Leave it in /tmp</h5>
+    <p>Litt's original. The container running a web or mobile session is cloned fresh and reclaimed when the session ends. The file survives about as long as the conversation, and the reader is not at that machine anyway.</p>
+  </div>
+  <div class="card no">
+    <h5>✗ Commit it to the PR branch</h5>
+    <p>Now the diff you are trying to explain contains a 60 KB HTML file explaining itself. Every future explanation adds another one to <code>main</code>. The review gets worse, which is the opposite of the point.</p>
+  </div>
+  <div class="card no">
+    <h5>✗ GitHub Pages</h5>
+    <p>This repo already publishes a Pages site — but from <code>main</code>, on merge. A page about a pull request would have to be merged into <code>main</code> to be readable, which is the previous problem wearing a hat.</p>
+  </div>
+  <div class="card yes">
+    <h5>✓ An orphan branch</h5>
+    <p>A branch called <code>pr-diff-explained</code>, sharing no history with <code>main</code>, holding nothing but these pages. It is never merged and never proposed. It exists only to give each page a permanent URL.</p>
+  </div>
+</div>
+
+<p>The orphan branch is the choice, and the second half of the choice is what makes it stay tidy: <strong>it is a collection, not a proposal.</strong> Nobody ever opens a pull request from it. It accumulates one page per change and stays open indefinitely, and <code>git log origin/pr-diff-explained</code> is its table of contents — which means there is no index file to keep up to date, and therefore no index file to go stale. This is the same instinct as the <code>?raw</code> imports on the website: prefer the structure that cannot drift over the structure that must be maintained.</p>
+
+<figure>
+  <div class="graph">
+    <div class="track">
+      <span class="label">main</span>
+      <span class="cmt">55b9970</span><span class="edge"></span>
+      <span class="cmt">cfef145 add skill</span><span class="edge"></span>
+      <span class="cmt">549dfdc merge #4</span>
+    </div>
+    <div class="nohistory">no common ancestor — nothing to merge, nothing to diff</div>
+    <div class="track">
+      <span class="label">pr-diff-<br>explained</span>
+      <span class="cmt pg">root: 2026-01-12-pr-42-scrollspy.html</span><span class="edge"></span>
+      <span class="cmt pg">2026-03-04-pr-43-nav.html</span><span class="edge"></span>
+      <span class="cmt new">2026-08-21-pr-4-explain-diff-html.html</span>
+    </div>
+  </div>
+  <figcaption>Two histories in one repository. The lower track has a root commit with no parent, so Git sees no relationship at all between them. Each commit adds one page; the filenames are date-first, so <code>git log</code> is a chronological index for free.</figcaption>
+</figure>
+
+<h3>Why you cannot just check the branch out</h3>
+
+<p>Here is the constraint that shapes the script. The obvious way to add a file to another branch is:</p>
+
+<pre><code><span class="c"># the obvious way — and the reason it is wrong</span>
+git stash                       <span class="c"># your half-finished work, somewhere</span>
+git checkout pr-diff-explained  <span class="c"># wipes the working tree, rewrites node_modules' neighbours</span>
+cp /tmp/page.html .
+git add . &amp;&amp; git commit -m "..."
+git checkout -                  <span class="c"># back, probably</span>
+git stash pop                   <span class="c"># conflicts, maybe</span></code></pre>
+
+<p>The skill runs <em>in the middle of the change it is explaining</em>. Your working tree has uncommitted edits; your editor has files open; a dev server may be watching. Five commands, each of which can fail, standing between you and the state you were in — and if step three fails you are now sitting on a stranger branch with your work in a stash you did not ask for. As the script's own header comment puts it: <em>a checkout or a stash at that moment loses somebody's afternoon.</em></p>
+
+<p>So the script drops to plumbing. Each of the objects in the first diagram is created explicitly, and none of the commands involved reads or writes the working tree or the real index:</p>
+
+<figure>
+  <div class="pipe">
+    <div class="step safe"><div class="n">01</div><div class="t">hash-object -w</div><div class="d">Writes the HTML into the object store as a blob. Returns <code>8ac31d…</code>. The working tree is not consulted; the file is read as bytes.</div></div>
+    <div class="step safe"><div class="n">02</div><div class="t">read-tree $parent</div><div class="d">Loads the previous page-collection tree into a <em>temporary</em> index, chosen by the <code>GIT_INDEX_FILE</code> environment variable.</div></div>
+    <div class="step safe"><div class="n">03</div><div class="t">update-index<br>--cacheinfo</div><div class="d">Adds the row <code>100644 8ac31d 2026-08-21-pr-4-….html</code> to that temporary index — from the hash, never from a path on disk.</div></div>
+    <div class="step safe"><div class="n">04</div><div class="t">write-tree</div><div class="d">Turns the temporary index into a tree object: the full new listing of the collection.</div></div>
+    <div class="step safe"><div class="n">05</div><div class="t">commit-tree -p</div><div class="d">Wraps that tree in a commit whose parent is the old tip. Returns the new commit hash. Still no ref has moved.</div></div>
+    <div class="step safe"><div class="n">06</div><div class="t">update-ref</div><div class="d">Moves <code>refs/heads/pr-diff-explained</code> to the new commit — a one-line write — then pushes.</div></div>
+  </div>
+  <figcaption>Six plumbing commands, all of them additive: they create new objects and move one ref. <code>HEAD</code> never moves, the real index is never touched, and no file in your working tree changes. You can run this with a dirty tree mid-rebase and nothing notices.</figcaption>
+</figure>
+
+<div class="callout">
+  <span class="lbl">The trick worth stealing</span>
+  <p>How do you give Git a scratch index? You set <code>GIT_INDEX_FILE</code> to a path that <em>does not exist</em>. The script does <code>tmp_index=$(mktemp) &amp;&amp; rm -f "$tmp_index"</code> — it wants the unique <em>name</em>, not the empty file. Git refuses to read a zero-byte index (<em>"index file smaller than expected"</em>) but happily creates its own the moment it is handed a path that is absent.</p>
+</div>
+
+<h3>Two failure modes the script was built around</h3>
+
+<p><strong>The fresh container.</strong> Every mobile session starts in a new container that has never seen this repository, let alone this branch. If the script had parented its commit to whatever <em>local</em> <code>refs/heads/pr-diff-explained</code> happened to be — which, in a fresh clone, is nothing — it would confidently start a <em>second</em> root commit. Two unrelated histories, and a push that can only succeed by force, overwriting every page anyone else had published.</p>
+
+<figure>
+  <div class="graph">
+    <div class="track">
+      <span class="label">remote</span>
+      <span class="cmt pg">page A</span><span class="edge"></span>
+      <span class="cmt pg">page B</span><span class="edge"></span>
+      <span class="cmt pg">page C</span>
+    </div>
+    <div class="gap"></div>
+    <div class="track">
+      <span class="label">✗ local ref</span>
+      <span class="cmt ghost" style="border-color:var(--bad); color:var(--bad)">new root: page D</span>
+      <span class="edge none"></span>
+      <span style="font:.7rem/1.3 var(--mono); color:var(--bad); padding-left:.6rem">push rejected → force → A, B, C gone</span>
+    </div>
+    <div class="gap"></div>
+    <div class="track">
+      <span class="label">✓ remote tip</span>
+      <span class="cmt pg">page C</span><span class="edge"></span>
+      <span class="cmt new">page D</span>
+      <span class="edge none"></span>
+      <span style="font:.7rem/1.3 var(--mono); color:var(--good); padding-left:.6rem">fast-forward</span>
+    </div>
+  </div>
+  <figcaption>The script fetches first and parents to <code>refs/remotes/origin/pr-diff-explained</code>, never to a local ref. This is why its push retry loop is honest about itself: retries are for the network. A <em>rejected</em> push, after parenting to the remote tip, is a real conflict and should not be retried into submission.</figcaption>
+</figure>
+
+<p><strong>The wrong link.</strong> The second failure is subtler and purely about the reader. GitHub does not render a <code>.html</code> file in a repository — it serves it as source, syntax-highlighted, which on a phone is a wall of escaped angle brackets. So the script prints three URLs for the same commit, and the skill is explicit about the order they go in the comment:</p>
+
+<table class="pairs">
+  <tr><th>Key</th><th>Shape</th><th>Purpose</th></tr>
+  <tr><td>preview</td><td><code>htmlpreview.github.io/?…</code></td><td>The one a human taps. A third party that fetches the raw file and renders it. Public repos only.</td></tr>
+  <tr><td>permalink</td><td><code>github.com/…/blob/&lt;sha&gt;/…</code></td><td>Canonical and first-party, pinned to the commit. Shows source, so it goes second.</td></tr>
+  <tr><td>raw</td><td><code>raw.githubusercontent.com/…</code></td><td>For fetching the page back programmatically.</td></tr>
+</table>
+
+<p>Note the SHA in the permalink rather than the branch name. The branch tip moves every time anyone publishes; the commit hash does not. A link posted on PR&nbsp;#4 in August still points at exactly the bytes that were written for PR&nbsp;#4.</p>
+
+<h2 id="code">4. The code, walked through</h2>
+
+<p>Four files, +219 lines, and they fall into three groups: the instructions, the script, and the two lines that keep the website honest.</p>
+
+<h3>Group 1 — <code>.claude/skills/explain-diff-html/SKILL.md</code> (+117)</h3>
+
+<p>The new skill. Litt's wording is kept verbatim for the part that specifies the explanation itself — the four sections, the Kleppmann-ish register, "don't use ASCII diagrams", the warning that a custom-styled code block without <code>white-space: pre-wrap</code> will collapse every newline into one line. Three things are added, and each is about this repository's particular reader.</p>
+
+<p><strong>It asks, when it does not know.</strong> A skill can be invoked with nothing in context — <code>/explain-diff-html</code> typed cold. The addition tells the agent not to guess:</p>
+
+<pre><code><span class="c">**If you were invoked cold, with no change in context, do not guess.** Ask</span>
+<span class="c">which pull request to explain, and offer the recent ones as the choices</span>
+<span class="c">rather than asking an open question:</span>
+
+gh pr list --limit 10 --state all   <span class="c"># or: mcp__github__list_pull_requests</span></code></pre>
+
+<p>Two details in six lines. Offering the recent PRs as choices rather than asking an open question is the <code>grilling</code> skill's thumb-answerable principle applied again. And the second half insists on reading the PR body and its files at their current state, not only the diff — because <em>"an explanation written from a diff alone gets the</em> what <em>right and the</em> why <em>wrong."</em></p>
+
+<p><strong>It writes the draft outside the repository</strong>, in the scratchpad or <code>/tmp</code>, so that the tree you are mid-change in stays clean — and it names the file <code>YYYY-MM-DD-pr-&lt;number&gt;-&lt;slug&gt;.html</code>, date first. That naming is not decoration; the next section enforces it.</p>
+
+<p><strong>It publishes and then comments</strong>, with a ready-made comment body and a note that a web session has no <code>gh</code> and should use <code>mcp__github__add_issue_comment</code> instead — a PR comment being, in GitHub's data model, an issue comment. The section closes on the reader again: <em>"Lead with the rendered link. <code>permalink</code> shows HTML source on a phone, which is not what anybody clicked for."</em></p>
+
+<h3>Group 2 — <code>.claude/skills/explain-diff-html/scripts/publish.sh</code> (+89)</h3>
+
+<p>The deterministic half. Read top to bottom it is the six-step pipeline from §3, wrapped in four guards.</p>
+
+<h4>Guard: the filename</h4>
+
+<pre><code>name=$(basename "$src")
+<span class="c"># The date prefix is what keeps the branch listing time-sorted; a page that</span>
+<span class="c"># arrives without one sorts into the middle of last year and is never seen.</span>
+[[ $name =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}- ]] || {
+  echo "filename must start with YYYY-MM-DD-: $name" >&amp;2; exit 2
+}</code></pre>
+
+<p>Because <code>git log</code> is the index, and a tree listing sorts by name, the date prefix <em>is</em> the sort order of the collection. A page called <code>explanation.html</code> would not be broken, just permanently misfiled — the kind of failure that is invisible until the collection is large enough to matter. So it is rejected at the door, with exit code 2, the script's code for "you called this wrong" as against 1 for "something failed".</p>
+
+<h4>Guard: parent to the remote</h4>
+
+<pre><code>parent=""
+<span class="k">if</span> git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&amp;1; <span class="k">then</span>
+  git fetch --quiet origin "+refs/heads/$branch:refs/remotes/origin/$branch" || exit 1
+  parent=$(git rev-parse "refs/remotes/origin/$branch")
+<span class="k">fi</span></code></pre>
+
+<p>The <code>ls-remote</code> is what makes the first run work at all: if the branch does not exist upstream, <code>parent</code> stays empty, and every later use of it is written to tolerate that. <code>${parent:+-p "$parent"}</code> in the <code>commit-tree</code> call expands to nothing when <code>parent</code> is empty — no <code>-p</code> flag, no parent, and the commit that results is a root commit. <strong>That single Bash expansion is the entire orphan-branch creation logic.</strong> There is no <code>git checkout --orphan</code> anywhere in the file.</p>
+
+<h4>The commit, built by hand</h4>
+
+<pre><code><span class="c"># The name, not the file: git rejects a zero-byte index ("index file smaller</span>
+<span class="c"># than expected"), and it writes its own the moment it is handed a path.</span>
+tmp_index=$(mktemp) &amp;&amp; rm -f "$tmp_index"
+trap 'rm -f "$tmp_index"' EXIT
+
+blob=$(git hash-object -w -- "$src") || exit 1
+
+<span class="c"># A file of the same name is replaced rather than duplicated, so re-running</span>
+<span class="c"># for the same PR on the same day publishes a correction, not a second page.</span>
+<span class="k">export</span> GIT_INDEX_FILE="$tmp_index"
+[[ -n $parent ]] &amp;&amp; { git read-tree "$parent" || exit 1; }
+git update-index --add --cacheinfo "100644,$blob,$name" || exit 1
+tree=$(git write-tree) || exit 1
+<span class="k">unset</span> GIT_INDEX_FILE
+
+subject="explain${pr:+ PR #$pr}: $name"
+commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$subject") || exit 1
+git update-ref "refs/heads/$branch" "$commit" || exit 1</code></pre>
+
+<p>Three things to notice. The <code>export</code>/<code>unset</code> pair brackets exactly the three commands that touch an index, so nothing after line four can reach the scratch file by accident. <code>--cacheinfo</code> takes a mode, a hash and a name — it stages <em>from the object store</em>, which is what lets a file in <code>/tmp</code> outside the repository become a tree entry without ever being copied into the working tree. And the replacement behaviour in the second comment is not implemented anywhere: it falls out of <code>read-tree</code> loading the old listing and <code>update-index</code> overwriting the row with a matching name. Re-run the skill for the same PR on the same day and you publish a correction, not a duplicate.</p>
+
+<p>The same <code>${var:+...}</code> pattern gives the commit message its shape: <code>explain PR #4: 2026-08-21-…html</code> when a PR number is passed, and <code>explain: …</code> when it is not.</p>
+
+<h4>Guard: the push, and the URLs</h4>
+
+<pre><code><span class="c"># Retries are for the network, not for a rejected push: parenting to the</span>
+<span class="c"># remote tip above means this is a fast-forward or it is a real conflict.</span>
+delay=2
+<span class="k">for</span> attempt <span class="k">in</span> 1 2 3 4 5; <span class="k">do</span>
+  git push -u origin "$branch" &amp;&amp; <span class="k">break</span>
+  [[ $attempt -eq 5 ]] &amp;&amp; { echo "push failed after 5 attempts" >&amp;2; exit 1; }
+  sleep "$delay"; delay=$((delay * 2))
+<span class="k">done</span></code></pre>
+
+<p>Exponential backoff, 2·4·8·16 seconds, matching the repository's convention for flaky mobile networks — with a comment that is careful to say what the retry is <em>not</em> for. The URL section then refuses to guess:</p>
+
+<pre><code><span class="k">if</span> [[ $origin_url != *github.com* ]]; <span class="k">then</span>
+  echo "origin is not GitHub, no permalink: $origin_url" >&amp;2
+  exit 0
+<span class="k">fi</span>
+slug=$(sed -E 's#^git@github\.com:#https://github.com/#; s#\.git$##; s#^https://github\.com/##' &lt;&lt;&lt;"$origin_url")</code></pre>
+
+<p>The page is pushed either way — that is why the early exit is <code>0</code> and not an error. What is withheld is a link, because a plausible-looking URL that 404s from a pull request comment is worse than an honest warning. The <code>sed</code> normalises the three shapes a GitHub remote takes (<code>git@github.com:o/r.git</code>, <code>https://github.com/o/r</code>, and the same with <code>.git</code>) down to <code>owner/repo</code>.</p>
+
+<h3>Group 3 — the site follows the repo (+11 in <code>index.html</code>, +2 in <code>src/content/files.ts</code>)</h3>
+
+<p>Because the boilerplate is also the website's subject matter, adding a skill to the repository means the page describing the repository has to change too. Three edits in <code>index.html</code>: the file tree gains <code>explain-diff-html/</code>; the "What each part is for" list gains an entry whose title is the argument in one line — <em>"A merged branch is not an understood one"</em>; and the listings section gains a <code>&lt;details&gt;</code> block.</p>
+
+<p>That last one is where the invariant bites. The block does not contain the skill's text:</p>
+
+<pre><code>&lt;details class="file"&gt;
+  &lt;summary&gt;.claude/skills/explain-diff-html/SKILL.md — adapted from Geoffrey Litt's skill&lt;/summary&gt;
+  &lt;div class="code" data-file=".claude/skills/explain-diff-html/SKILL.md"&gt;&lt;/div&gt;
+&lt;/details&gt;</code></pre>
+
+<p>An empty div with a repo path on it. At runtime <code>src/code.ts</code> walks every <code>[data-file]</code> placeholder, looks the path up in the <code>FILES</code> map, highlights it and fills it in — which is why the change to <code>files.ts</code> is exactly two lines, an <code>import … ?raw</code> and a map entry. The build resolves the import, so the page can only ever show what is actually on disk, and renaming the file breaks <code>npm run build</code> instead of quietly serving a paragraph about a file that no longer exists.</p>
+
+<div class="callout">
+  <span class="lbl">What the PR left out, on purpose</span>
+  <p>The skill gets no section of its own on the site, and the author says why in the PR body: a new section changes the shape of the workflow the page argues for, and <code>CLAUDE.md</code> says to ask first about those. Adding a skill is building; adding a section is a proposal. Worth noting because the boundary is stated in the repository's own instructions and then actually observed.</p>
+</div>
+
+<h2 id="quiz">5. Quiz</h2>
+
+<p>Five questions. None is a trick; each one is answerable only if you followed the reasoning rather than the diff.</p>
+
+<div class="quiz" id="quiz"></div>
+<div id="score">Answer the five questions to see how you did.</div>
+
+<footer>
+  <p>Written by Claude Code using the <code>explain-diff-html</code> skill added in the pull request it describes, and published by that PR's <code>publish.sh</code> onto the <code>pr-diff-explained</code> branch.</p>
+</footer>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "publish.sh builds its commit with hash-object, read-tree, write-tree and commit-tree instead of git add and git commit. What is the primary reason?",
+    options: [
+      "Plumbing commands are significantly faster than porcelain on large repositories",
+      "The script runs while you are mid-change on the branch being explained, and a checkout or stash at that moment would disturb your working tree",
+      "git commit cannot create a commit on a branch that is not currently checked out under any circumstances",
+      "Plumbing avoids triggering the repository's PreToolUse commit hook, which would otherwise run the checks"
+    ],
+    answer: 1,
+    why: {
+      right: "Exactly. The whole point is that HEAD never moves, the real index is never written, and no file in the working tree changes — so the script is safe to run with a dirty tree in the middle of the very change it is explaining.",
+      wrong: "Speed is not the issue, and the hook is a side note the PR mentions only in passing. The constraint is that the skill runs mid-change: the alternative — stash, checkout, copy, commit, checkout back, stash pop — is five fallible steps between you and the state you were in. As the script's header puts it, that 'loses somebody's afternoon.'"
+    }
+  },
+  {
+    q: "The script fetches the branch and parents its new commit to refs/remotes/origin/pr-diff-explained rather than to the local ref. What goes wrong without that?",
+    options: [
+      "The commit would be created without an author, since a local ref carries no identity",
+      "The push would succeed but the page would be committed to main instead",
+      "In a fresh container the local ref does not exist, so the script would start a second orphan root — and the push could then only succeed by force, destroying pages someone else published",
+      "Git would refuse to write a tree whose parent commit is not reachable from HEAD"
+    ],
+    answer: 2,
+    why: {
+      right: "Right. Every mobile session gets a container that has never seen the branch. Parenting to the remote tip after a fetch makes the push a fast-forward — which is also why the retry loop's comment insists retries are for the network, not for a rejected push.",
+      wrong: "The failure is about fresh containers. A newly cloned container has no local refs/heads/pr-diff-explained, so an empty parent means commit-tree makes a *root* commit — a second, unrelated history. The push is then rejected as non-fast-forward, and forcing it would overwrite every page already on the branch."
+    }
+  },
+  {
+    q: "The script runs tmp_index=$(mktemp) && rm -f \"$tmp_index\", deleting the file it just created. Why?",
+    options: [
+      "To reserve a unique path while leaving it absent — Git refuses to read a zero-byte index file, but creates its own when handed a path that does not exist",
+      "To make sure the temporary index is not readable by other users on a shared machine",
+      "Because mktemp files are created in /tmp, which the script cannot write to inside a container",
+      "To force Git to fall back to the repository's real index at .git/index, which is what read-tree needs"
+    ],
+    answer: 0,
+    why: {
+      right: "Yes — the script wants the unique *name*, not the empty file. An empty file makes Git complain 'index file smaller than expected'; an absent path makes it write a fresh index of its own.",
+      wrong: "Read the comment above that line: 'The name, not the file.' A zero-byte file is a hard error for Git ('index file smaller than expected'), whereas a path that does not yet exist is exactly what GIT_INDEX_FILE wants — Git creates it. Falling back to the real index is the one outcome the script is built to avoid."
+    }
+  },
+  {
+    q: "You publish an explanation, spot a mistake in it, regenerate the page under the same filename and run publish.sh again the same day. What lands on pr-diff-explained?",
+    options: [
+      "The push is rejected, because a tree entry with that name already exists in the parent commit",
+      "Two files, the second with a numeric suffix appended to keep the names distinct",
+      "A new commit whose tree carries the corrected file at the same path — the old blob stays in history, but the branch tip has only the correction",
+      "The branch is reset to a new root commit containing only the corrected page"
+    ],
+    answer: 2,
+    why: {
+      right: "Correct, and note that nothing implements it. read-tree loads the previous listing and update-index overwrites the row with a matching name; the result is a normal follow-up commit whose tree has one file changed.",
+      wrong: "Nothing is rejected and nothing is renamed. read-tree loads the parent's listing into the temporary index and update-index --add replaces the entry with the same name, so the new commit's tree carries the correction at the same path. The old version remains reachable through the previous commit — which is why the SHA-pinned permalink matters."
+    }
+  },
+  {
+    q: "Adding the skill to the website took +11 lines in index.html and +2 in src/content/files.ts, and none of those lines contains any of the skill's text. Why is the text absent, and what does that buy?",
+    options: [
+      "The text is fetched from GitHub at runtime, so the page always shows the version on main rather than the one in the build",
+      "index.html carries an empty [data-file] placeholder filled at runtime from a build-time ?raw import — so the page can only show what is on disk, and renaming the file breaks the build instead of serving a stale copy",
+      "The skill file is too long to inline, so the site shows a truncated excerpt via data-from and data-to anchors",
+      "Markdown cannot be embedded in index.html without escaping, so it is loaded from a generated JSON bundle instead"
+    ],
+    answer: 1,
+    why: {
+      right: "That is the repository's first invariant: the page quotes the repo, it never restates it. A rename becomes a loud build failure rather than a paragraph that is quietly wrong for a month.",
+      wrong: "There is no runtime fetch and no truncation here. The placeholder is <div class=\"code\" data-file=\"…\"></div>; src/code.ts fills it from the FILES map, whose entries are Vite ?raw imports resolved at build time. That is why files.ts needed exactly two lines — and why a renamed file fails npm run build rather than silently serving something stale."
+    }
+  }
+];
+
+const quiz = document.getElementById('quiz');
+const scoreEl = document.getElementById('score');
+let answered = 0, correct = 0;
+
+QUESTIONS.forEach((item, i) => {
+  const card = document.createElement('div');
+  card.className = 'q';
+
+  const n = document.createElement('div');
+  n.className = 'qn';
+  n.textContent = 'QUESTION ' + (i + 1) + ' OF ' + QUESTIONS.length;
+  card.appendChild(n);
+
+  const t = document.createElement('div');
+  t.className = 'qt';
+  t.textContent = item.q;
+  card.appendChild(t);
+
+  const fb = document.createElement('div');
+  fb.className = 'fb';
+
+  item.options.forEach((opt, j) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.textContent = String.fromCharCode(65 + j) + '.  ' + opt;
+    b.addEventListener('click', () => {
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      answered++;
+      const ok = j === item.answer;
+      if (ok) correct++;
+      card.querySelectorAll('button.opt').forEach((other, k) => {
+        other.disabled = true;
+        if (k === item.answer) other.classList.add('right');
+        else if (k === j) other.classList.add('wrong');
+      });
+      fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = '';
+      const lead = document.createElement('b');
+      lead.textContent = ok ? 'Correct — ' : 'Not quite — ';
+      fb.appendChild(lead);
+      fb.appendChild(document.createTextNode(ok ? item.why.right : item.why.wrong));
+      updateScore();
+    });
+    card.appendChild(b);
+  });
+
+  card.appendChild(fb);
+  quiz.appendChild(card);
+});
+
+function updateScore() {
+  if (answered < QUESTIONS.length) {
+    scoreEl.textContent = correct + ' / ' + answered + ' so far — ' +
+      (QUESTIONS.length - answered) + ' left';
+    return;
+  }
+  const verdict = correct === 5 ? 'You read it.'
+    : correct >= 4 ? 'Close enough to review the branch.'
+    : correct >= 3 ? 'Worth a second pass over §3.'
+    : 'Try §3 and §4 again — the reasoning is all there.';
+  scoreEl.textContent = correct + ' / ' + QUESTIONS.length + ' — ' + verdict;
+}
+</script>
+</body>
+</html>
