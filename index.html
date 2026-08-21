@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Claude mobile workflow</title>
-  <meta name="description" content="A boilerplate for driving a repository from a phone: two workflows, and the dozen files that make them work." />
+  <meta name="description" content="A boilerplate for driving a repository from a phone: two workflows, three skills, and the dozen files that make them work." />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta property="og:title" content="The Claude mobile workflow" />
@@ -41,7 +41,8 @@
 
       <p>
         There are two ways people work this way, and they are almost the same
-        one. Both are below, then the dozen files that make them work.
+        one. Both are below, then the three skills they lean on, then the
+        dozen files that make them work.
       </p>
 
       <p class="hero-note">
@@ -183,31 +184,11 @@
         <li>Read the issue before firing a session at it. It's the whole brief, and the container that gets it has never seen your conversation.</li>
       </ul>
 
-      <h3>Letting it grill you</h3>
-
       <p>
         Pushing back is the part that decides whether the issue is any good,
-        and it is the first part to go when you are typing with a thumb. The
-        <code>grilling</code> skill turns it around: it interviews
-        <em>you</em>, one question at a time, each with its recommended answer
-        attached — so a reply is a tap and a sentence, and the branches you
-        would have left implicit get asked out loud.
-      </p>
-
-      <pre class="plain"><code>grill me on this</code></pre>
-
-      <ul class="tight">
-        <li>It maps the decision as a tree and asks whichever question reshapes the most of it.</li>
-        <li>Facts are its job: it reads the repo rather than asking you what the code does.</li>
-        <li>It stops when nothing is left silently assumed — not when you sound convinced.</li>
-        <li>Then it offers to write the whole thing up as an issue, self-contained enough for a container that never saw the conversation.</li>
-      </ul>
-
-      <p class="hero-note">
-        Adapted from <a href="https://github.com/mattpocock/skills">Matt
-        Pocock's skills</a> (MIT). The design tree and the recommended answer
-        are his; asking one question at a time instead of a round of them, and
-        landing on a GitHub issue, are the changes for this loop.
+        and it is the first part to go when you are typing with a thumb. That
+        is what the <code>grilling</code> skill is for — <a href="#skills">the
+        next section</a>.
       </p>
 
       <details class="file">
@@ -221,6 +202,132 @@
       <details class="file">
         <summary>The pull request template</summary>
         <div class="code" data-file=".github/pull_request_template.md"></div>
+      </details>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="skills">
+      <h2 data-short="Skills">The three skills</h2>
+      <p class="section-note">One the agent runs on its own. Two you ask for by name.</p>
+
+      <p>
+        A skill is a folder under <code>.claude/skills/</code> with a
+        <code>SKILL.md</code> in it — instructions the agent loads when the
+        moment matches, instead of carrying them in every session. These three
+        cover the three moments where a loop driven from a phone falls over:
+        deciding what to build, proving it works, and understanding what came
+        back.
+      </p>
+
+      <div class="phases">
+        <div class="phase">
+          <h5><code>grilling</code> — before
+            <small>You have a rough idea and no issue yet. You invoke it.</small>
+          </h5>
+          <div class="chips"><span class="chip">grill me on this</span></div>
+        </div>
+        <div class="phase blocking">
+          <h5><code>app-screenshots</code> — during
+            <small>The agent is checking its own work. It invokes it, unasked.</small>
+          </h5>
+          <div class="chips"><span class="chip">automatic</span></div>
+        </div>
+        <div class="phase">
+          <h5><code>explain-diff-html</code> — after
+            <small>The pull request is open and the diff isn't telling you why. You invoke it.</small>
+          </h5>
+          <div class="chips"><span class="chip">explain this PR</span></div>
+        </div>
+      </div>
+
+      <h3><code>app-screenshots</code> — how the agent checks its own work</h3>
+
+      <p>
+        This is the one you never type. Spacing and overflow are exactly what
+        typechecks clean and looks broken, and unit tests have nothing to say
+        about either — so a green gate is not evidence that a UI change
+        worked. The skill closes that hole: it starts the app, drives a real
+        browser at it, and photographs the result.
+      </p>
+
+      <p>
+        It runs itself because <code>CLAUDE.md</code> says
+        <strong>done means seen, not green</strong>: a visual change that has
+        not been photographed is not finished, so the agent takes the shots
+        before it opens the pull request, in the same way it runs the tests.
+      </p>
+
+      <ul class="tight">
+        <li>Phone and desktop widths in one command, because the bug is usually at one of them only.</li>
+        <li>Any screen: a <code>#fragment</code>, a forced theme, clicks applied first to open a menu or expand a section.</li>
+        <li>The images are sent into the chat, not left in a folder — you are reading this on a phone, and a path is not a picture.</li>
+        <li>You can still ask directly when you want a specific view: <em>“screenshot the settings screen on a phone, dark.”</em></li>
+      </ul>
+
+      <h3><code>grilling</code> — for thinking out loud, and landing an issue</h3>
+
+      <p>
+        Run it when you know something is wrong and not yet what to do about
+        it. It interviews <em>you</em>, one question at a time, each with its
+        recommended answer attached — so a reply is a tap and a sentence, and
+        the branches you would have left implicit get asked out loud.
+      </p>
+
+      <pre class="plain"><code>grill me on this</code></pre>
+
+      <ul class="tight">
+        <li>It maps the decision as a tree and asks whichever question reshapes the most of it.</li>
+        <li>Facts are its job: it reads the repo rather than asking you what the code does.</li>
+        <li>It stops when nothing is left silently assumed — not when you sound convinced.</li>
+        <li>Then it offers to write the whole thing up as an issue, self-contained enough for a container that never saw the conversation — which is <a href="#issues">workflow 2</a>'s first step, done properly.</li>
+      </ul>
+
+      <p class="hero-note">
+        Adapted from <a href="https://github.com/mattpocock/skills">Matt
+        Pocock's skills</a> (MIT). The design tree and the recommended answer
+        are his; asking one question at a time instead of a round of them, and
+        landing on a GitHub issue, are the changes for this loop.
+      </p>
+
+      <h3><code>explain-diff-html</code> — for understanding what came back</h3>
+
+      <p>
+        Run it after the pull request is open, when you want more than the
+        merge button. A diff on a phone tells you what changed and never why:
+        the files are alphabetical, the interesting three lines are somewhere
+        inside eleven files, and the reasoning was in a session you have
+        already scrolled past.
+      </p>
+
+      <pre class="plain"><code>explain PR 42</code></pre>
+
+      <ul class="tight">
+        <li>It writes one page per pull request: the background, the intuition with diagrams, a walkthrough of the change, and a quiz that catches you skimming.</li>
+        <li>The page is published on a <code>pr-diff-explained</code> branch that holds nothing else, and the link is posted as a comment on the PR — so you open it where you are already reading, not on a laptop you don't have.</li>
+        <li>Worth it on the changes you will have to live with: a new pattern, a migration, anything you would otherwise merge on trust.</li>
+      </ul>
+
+      <p class="hero-note">
+        Adapted from <a href="https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524">Geoffrey
+        Litt's skill</a>. His page, and his argument that understanding is the
+        bottleneck; publishing it to a branch and commenting the link, rather
+        than leaving it in <code>/tmp</code> on a laptop, is the change for
+        this loop.
+      </p>
+
+      <h3>The files</h3>
+
+      <details class="file">
+        <summary>.claude/skills/app-screenshots/SKILL.md</summary>
+        <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
+      </details>
+      <details class="file">
+        <summary>.claude/skills/grilling/SKILL.md — adapted from Matt Pocock's skills (MIT)</summary>
+        <div class="code" data-file=".claude/skills/grilling/SKILL.md"></div>
+      </details>
+      <details class="file">
+        <summary>.claude/skills/explain-diff-html/SKILL.md — adapted from Geoffrey Litt's skill</summary>
+        <div class="code" data-file=".claude/skills/explain-diff-html/SKILL.md"></div>
       </details>
     </section>
 
@@ -281,16 +388,8 @@
           <dd><code>checks.sh</code> is the fast gate — types and unit tests, nothing needing a database or a minute. <code>commit-checks.sh</code> is a hook that <em>denies</em> <code>git commit</code> until it passes, and hands the failure back as the reason. An instruction is followed most of the time; a denied tool call is followed every time.</dd>
         </div>
         <div>
-          <dt>Changes come back as pictures</dt>
-          <dd>Spacing and overflow are exactly what typechecks clean and looks broken, and you can't check out the branch. The <code>app-screenshots</code> skill starts the app and photographs it at phone and desktop widths, and the rule is to send the images into the chat — a path is not a picture.</dd>
-        </div>
-        <div>
-          <dt>Deciding what to build is an interview</dt>
-          <dd>A brief written alone is a brief full of assumptions nobody said out loud. The <code>grilling</code> skill asks one question at a time with its recommended answer attached — answerable with a thumb — and ends by capturing what you settled as a self-contained issue. Adapted from <a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a>.</dd>
-        </div>
-        <div>
-          <dt>A merged branch is not an understood one</dt>
-          <dd>Reading a diff on a phone tells you what changed and never why. The <code>explain-diff-html</code> skill writes one page per pull request — background, the intuition with diagrams, a walkthrough, and a quiz that catches you skimming — publishes it on a branch that holds nothing else, and comments the link on the PR. Adapted from <a href="https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524">Geoffrey Litt's skill</a>.</dd>
+          <dt>The three skills carry the rest</dt>
+          <dd>One <code>SKILL.md</code> each, in <code>.claude/skills/</code>. <code>app-screenshots</code> is how the agent proves a UI change and is run unasked; <code>grilling</code> and <code>explain-diff-html</code> are yours to invoke, before the work and after it. <a href="#skills">What each one does</a>, and the files, are a section up.</dd>
         </div>
         <div>
           <dt><code>CLAUDE.md</code> answers what you're not there to answer</dt>
@@ -347,18 +446,7 @@
       </details>
 
       <h4>The skills</h4>
-      <details class="file">
-        <summary>.claude/skills/app-screenshots/SKILL.md</summary>
-        <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
-      </details>
-      <details class="file">
-        <summary>.claude/skills/grilling/SKILL.md — adapted from Matt Pocock's skills (MIT)</summary>
-        <div class="code" data-file=".claude/skills/grilling/SKILL.md"></div>
-      </details>
-      <details class="file">
-        <summary>.claude/skills/explain-diff-html/SKILL.md — adapted from Geoffrey Litt's skill</summary>
-        <div class="code" data-file=".claude/skills/explain-diff-html/SKILL.md"></div>
-      </details>
+      <p class="section-note">All three are listed in <a href="#skills">the skills section</a>.</p>
 
       <h4>The rest</h4>
       <details class="file">
