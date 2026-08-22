@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The Claude app menu open on a phone: Chats, Projects, Artifacts, Code, Cowork and Dispatch, a list of recent sessions, and a New chat button.">
+  <rect class="s-bg" width="360" height="740"/>
+
+  <!-- status bar -->
+  <text class="s-t sm b" x="16" y="22">02:09</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+
+  <!-- wordmark and the two corner icons -->
+  <text class="s-t serif" x="16" y="76" font-size="34">Claude</text>
+  <g class="s-ic" transform="translate(268,50)">
+    <rect x="1" y="7" width="18" height="12" rx="2"/><path d="M1 11h18M10 7v12"/>
+    <path d="M10 7c-4 0-6-6-1-6 2 0 1 6 1 6zm0 0c4 0 6-6 1-6-2 0-1 6-1 6z"/>
+  </g>
+  <g class="s-ic" transform="translate(316,50)">
+    <path d="M2 18V9a8 8 0 0 1 16 0v9l-3-2-2.5 2-2.5-2-2.5 2z"/>
+  </g>
+
+  <!-- menu -->
+  <g class="s-ic" transform="translate(18,102)"><path d="M3 6a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H8l-5 4z"/></g>
+  <text class="s-t lg" x="54" y="120">Chats</text>
+
+  <g class="s-ic" transform="translate(18,150)"><path d="M4 4h16v3H4z"/><path d="M5 9h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></g>
+  <text class="s-t lg" x="54" y="168">Projects</text>
+
+  <g class="s-ic" transform="translate(18,198)"><circle cx="9" cy="9" r="5"/><path d="M13 12l5 5a2 2 0 0 1-3 3l-5-5"/></g>
+  <text class="s-t lg" x="54" y="216">Artifacts</text>
+
+  <g class="s-ic" transform="translate(18,246)"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></g>
+  <text class="s-t lg" x="54" y="264">Code</text>
+
+  <g class="s-ic" transform="translate(18,294)"><rect x="3" y="5" width="4" height="4" rx="1"/><rect x="3" y="15" width="4" height="4" rx="1"/><path d="M11 7h10M11 17h10"/></g>
+  <text class="s-t lg" x="54" y="312">Cowork</text>
+
+  <g class="s-ic" transform="translate(18,342)"><rect x="3" y="5" width="18" height="14" rx="3"/><rect x="8" y="10" width="8" height="4" rx="1"/></g>
+  <text class="s-t lg" x="54" y="360">Dispatch</text>
+
+  <rect class="s-hair" x="16" y="392" width="328" height="1"/>
+
+  <text class="s-d md" x="16" y="422">Recents</text>
+
+  <text class="s-t md" x="16" y="462">Weeknight pasta, three ways</text>
+  <text class="s-t md" x="16" y="502">Shelf brackets for a sloped wall</text>
+  <text class="s-t md" x="16" y="542">A CLI for renaming photos</text>
+  <text class="s-t md" x="16" y="582">Summary of a book on habits</text>
+  <text class="s-t md" x="16" y="622">Training plan for a half mara…</text>
+  <text class="s-f md" x="16" y="662">Captions for the launch post</text>
+
+  <!-- account, and the button everything starts from -->
+  <circle class="s-avatar" cx="40" cy="694" r="22"/>
+  <text class="s-avatar-t md b" x="40" y="699" text-anchor="middle">S</text>
+  <rect class="s-btn" x="186" y="670" width="158" height="48" rx="24"/>
+  <text class="s-btn-t md b" x="265" y="700" text-anchor="middle">+  New chat</text>
+</svg>

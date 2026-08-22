@@ -57,6 +57,49 @@
       <h2 data-short="From chat">Workflow 1 — straight from chat</h2>
       <p class="section-note">No issue, no ceremony. One message.</p>
 
+      <!-- The loop as it actually looks, before the same loop written out as
+           steps underneath. Every screen is an SVG in src/illustrations/. -->
+      <div class="carousel" data-carousel role="region" aria-label="The loop, screen by screen">
+        <div class="carousel-viewport" data-track>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="open-app"></div>
+            <p class="frame-cap"><b><i>1</i> Open Claude Code</b>The app on your phone, or <code>claude.ai/code</code> in a browser.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="sessions"></div>
+            <p class="frame-cap"><b><i>2</i> Start a session</b>Every session says which repository it is running against, and stays there.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="new-session"></div>
+            <p class="frame-cap"><b><i>3</i> Pick the repository</b>A container clones it fresh — no <code>node_modules</code>, nothing built.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="describe-task"></div>
+            <p class="frame-cap"><b><i>4</i> Describe the task</b>A sentence or two, thumbed in. That is the whole brief. Put the phone away.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="screenshots-back"></div>
+            <p class="frame-cap"><b><i>5</i> It works, and shows you</b>Phone and desktop shots arrive in the chat, before the pull request is opened.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="pull-request"></div>
+            <p class="frame-cap"><b><i>6</i> Read the pull request</b>What changed and why, written for the person who was not in the session.</p>
+          </div>
+
+          <div class="frame" data-frame>
+            <div class="screen" data-screen="merge"></div>
+            <p class="frame-cap"><b><i>7</i> Merge it</b>Green tick, one tap. Merging deploys. Then the next task.</p>
+          </div>
+
+        </div>
+      </div>
+
       <div class="flow">
         <div class="flow-step">
           <span class="actor you">You</span>
@@ -125,14 +168,16 @@
 
       <p>Everything after that is identical: it works, it sends screenshots, it opens a PR.</p>
 
-      <div class="boxes">
-        <div class="box">
-          <b>Workflow 1</b>
-          <span>The <em>message</em> describes the task.</span>
+      <!-- The same composer twice. The difference between the two workflows
+           is what is typed in it, so the diagram is the two screens. -->
+      <div class="duo">
+        <div>
+          <div class="screen" data-screen="describe-task"></div>
+          <p class="frame-cap"><b>Workflow 1</b>The <em>message</em> describes the task.</p>
         </div>
-        <div class="box accent">
-          <b>Workflow 2</b>
-          <span>The <em>issue</em> describes the task. The message just points at it.</span>
+        <div>
+          <div class="screen" data-screen="from-issue"></div>
+          <p class="frame-cap"><b>Workflow 2</b>The <em>issue</em> describes the task. The message just points at it.</p>
         </div>
       </div>
 

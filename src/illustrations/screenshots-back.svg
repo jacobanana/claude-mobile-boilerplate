@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The session after the agent has worked: its reply, the phone and desktop screenshots it took, and chips linking the diff and pull request seven.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:11</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,48)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t sm b" x="180" y="60" text-anchor="middle">Fix the nav overlap on iPho…</text>
+  <text class="s-f xs" x="180" y="76" text-anchor="middle">orchard · Default Cl…</text>
+  <g class="s-ic" transform="translate(298,48)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="17" cy="9" r="2.5"/><path d="M6 8.5v7M15 11l-7 5"/></g>
+  <g class="s-sb" transform="translate(330,48)"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="19" r="1.8"/></g>
+  <rect class="s-hair" x="0" y="94" width="360" height="1"/>
+
+  <!-- what it did, in its own words -->
+  <text class="s-t sm" x="20" y="128">Both widths after the fix. The masthead measures</text>
+  <text class="s-t sm" x="20" y="150">its own height now, so an anchored heading clears</text>
+  <text class="s-t sm" x="20" y="172">it at 390 and at 1440 instead of at neither.</text>
+
+  <!-- the pictures, in the chat rather than in a folder -->
+  <rect class="s-shot" x="20" y="196" width="108" height="164" rx="10"/>
+  <rect class="s-shot-bar" x="28" y="204" width="92" height="18" rx="4"/>
+  <rect class="s-shot-line" x="28" y="232" width="76" height="7" rx="3.5"/>
+  <rect class="s-shot-line" x="28" y="246" width="92" height="7" rx="3.5"/>
+  <rect class="s-shot-line" x="28" y="260" width="60" height="7" rx="3.5"/>
+  <rect class="s-shot-block" x="28" y="278" width="92" height="46" rx="6"/>
+  <rect class="s-shot-line" x="28" y="334" width="70" height="7" rx="3.5"/>
+  <text class="s-f xs" x="74" y="376" text-anchor="middle">phone · 390</text>
+
+  <rect class="s-shot" x="140" y="196" width="200" height="164" rx="10"/>
+  <rect class="s-shot-bar" x="148" y="204" width="184" height="16" rx="4"/>
+  <rect class="s-shot-block" x="148" y="230" width="46" height="122" rx="6"/>
+  <rect class="s-shot-line" x="204" y="234" width="128" height="7" rx="3.5"/>
+  <rect class="s-shot-line" x="204" y="248" width="106" height="7" rx="3.5"/>
+  <rect class="s-shot-block" x="204" y="266" width="128" height="42" rx="6"/>
+  <rect class="s-shot-line" x="204" y="318" width="118" height="7" rx="3.5"/>
+  <rect class="s-shot-line" x="204" y="332" width="80" height="7" rx="3.5"/>
+  <text class="s-f xs" x="240" y="376" text-anchor="middle">desktop · 1440</text>
+
+  <text class="s-t sm" x="20" y="410">checks.sh is green, the build passes, and the</text>
+  <text class="s-t sm" x="20" y="432">pull request is open with both shots in it.</text>
+
+  <!-- what came back with it -->
+  <rect class="s-card" x="20" y="456" width="128" height="44" rx="12"/>
+  <text class="s-t sm b" x="40" y="484">Diff</text>
+  <text class="s-green sm b" x="76" y="484">+64</text>
+  <text class="s-red sm b" x="112" y="484">-12</text>
+  <rect class="s-card" x="158" y="456" width="152" height="44" rx="12"/>
+  <g class="s-ic" transform="translate(172,468)"><circle cx="5" cy="4" r="2.5"/><circle cx="5" cy="16" r="2.5"/><circle cx="15" cy="8" r="2.5"/><path d="M5 6.5v7M15 10.5v2a4 4 0 0 1-4 4H8"/></g>
+  <text class="s-d sm" x="198" y="484">#128</text>
+  <text class="s-green sm b" x="230" y="484">+64</text>
+  <text class="s-red sm b" x="264" y="484">-12</text>
+
+  <!-- and the reply that keeps it going -->
+  <rect class="s-card" x="16" y="612" width="328" height="102" rx="18"/>
+  <text class="s-f md" x="34" y="648">Add feedback…</text>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <g class="s-ic" transform="translate(310,679)"><rect x="7" y="2" width="8" height="12" rx="4"/><path d="M4 12a7 7 0 0 0 14 0M11 19v3"/></g>
+</svg>
