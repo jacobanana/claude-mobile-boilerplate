@@ -49,8 +49,11 @@ fine.
   place that knows which repo files the page shows.
 - `src/content/screens.ts` — the same idea for the phone illustrations: the
   one place that knows which SVG the page can draw.
-- `src/illustrations/*.svg` — the phone screens. Geometry and classes only;
-  see the conventions below.
+- `src/content/diagrams.ts` — the same idea again for the page-level
+  drawings: not a phone, no app label, the page's own palette.
+- `src/illustrations/*.svg` — the phone screens, and `system.svg`, the one
+  drawing of the whole wiring. Geometry and classes only; see the conventions
+  below.
 - `src/screens.ts` — fills the `[data-screen]` placeholders in `index.html`,
   and draws the `data-tap` ring on the control that step tells you to press.
 - `src/motion.ts` — the scroll reveals. The one place that decides *what*
@@ -58,6 +61,8 @@ fine.
 - `src/observe.ts` — the two observers `motion.ts` and `nav.ts` need, written
   out rather than imported: Motion's own `inView` and `scroll` live in its
   full build and drag the whole engine in behind them.
+- `src/diagram.ts` — fills the `[data-diagram]` placeholders in `index.html`
+  by inlining the SVG, so it inherits the page's tokens in both themes.
 - `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
   highlights the inline samples written directly in it.
 - `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
