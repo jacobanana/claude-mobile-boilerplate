@@ -54,116 +54,70 @@
 
     <!-- ================================================================== -->
     <section id="system">
-      <h2 data-short="The system">The whole thing on one screen</h2>
-      <p class="section-note">Five stages. Every block links to the section that explains it.</p>
-
-      <p>
-        You are in two of these stages — the first and the last. Everything
-        between them happens in a container you never see, and it only works
-        because a handful of files in the repository tell it what to do.
-      </p>
+      <h2 data-short="The system">The loop</h2>
+      <p class="section-note">Seven blocks. Tap any one for the section that explains it.</p>
 
       <div class="system">
-
-        <div class="sys-row">
-          <p class="sys-label">1 · You, on a phone</p>
-          <div class="sys-blocks two">
-            <a class="sys-block" href="#chat">
-              <b>A message</b>
-              <span>“The nav overlaps the header on iPhone — fix it.”</span>
-              <em>Workflow 1 ↓</em>
-            </a>
-            <a class="sys-block" href="#issues">
-              <b>An issue, then a pointer to it</b>
-              <span><code>implement issue 42</code></span>
-              <em>Workflow 2 ↓</em>
-            </a>
-          </div>
+        <div class="sys-blocks two">
+          <a class="sys-block" href="#chat">
+            <b>A message</b>
+            <span>You describe the task in the Claude app.</span>
+            <em>Workflow 1 &darr;</em>
+          </a>
+          <a class="sys-block" href="#issues">
+            <b>An issue</b>
+            <span>Or you write it down first, and point at it.</span>
+            <em>Workflow 2 &darr;</em>
+          </a>
         </div>
 
         <p class="arrow"><span>starts a session</span></p>
 
-        <div class="sys-row">
-          <p class="sys-label">2 · A container, cloned fresh</p>
-          <div class="sys-blocks two">
-            <a class="sys-block" href="#setup">
-              <b>It prepares itself</b>
-              <span><code>session-start.sh</code> installs in the background;
-                <code>await_ready.sh</code> blocks the first check until it's done.</span>
-              <em>Setup ↓</em>
-            </a>
-            <a class="sys-block" href="#setup">
-              <b>It reads <code>CLAUDE.md</code></b>
-              <span>What the project is, which commands to use, and when to build rather than ask.</span>
-              <em>Setup ↓</em>
-            </a>
-          </div>
-        </div>
+        <a class="sys-block" href="#setup">
+          <b>A fresh container</b>
+          <span>Clones the repo and prepares itself before the first check.</span>
+          <em>Setup &darr;</em>
+        </a>
 
-        <p class="arrow"><span>the agent works — and checks itself as it goes</span></p>
+        <p class="arrow"><span>the agent works</span></p>
 
-        <div class="sys-row accent">
-          <p class="sys-label">3 · The loop inside the session</p>
-          <div class="sys-blocks two">
-            <a class="sys-block" href="#setup">
-              <b>The gate</b>
-              <span><code>checks.sh</code> — types and unit tests. A hook <strong>denies</strong>
-                <code>git commit</code> until it passes.</span>
-              <em>Setup ↓</em>
-            </a>
-            <a class="sys-block" href="#skills">
-              <b>The proof</b>
-              <span><code>app-screenshots</code> photographs the change at phone and
-                desktop widths, unasked, and sends the pictures to the chat.</span>
-              <em>Skills ↓</em>
-            </a>
-          </div>
-        </div>
+        <a class="sys-block" href="#skills">
+          <b>It builds the change</b>
+          <span>Then photographs it, at phone and desktop widths, unasked.</span>
+          <em>Skills &darr;</em>
+        </a>
 
-        <p class="arrow"><span>pushes a branch and opens a pull request</span></p>
+        <p class="arrow"><span>every commit passes through</span></p>
 
-        <div class="sys-row">
-          <p class="sys-label">4 · GitHub</p>
-          <div class="sys-blocks two">
-            <a class="sys-block" href="#deploy">
-              <b>CI runs the same gate</b>
-              <span><code>ci.yml</code> calls the same <code>checks.sh</code> the hook
-                ran. One list of commands, not two.</span>
-              <em>Deployment ↓</em>
-            </a>
-            <a class="sys-block" href="#skills">
-              <b>You read it on the phone</b>
-              <span>Prose, screenshots, a green tick — and <code>explain-diff-html</code>
-                when the diff isn't telling you why.</span>
-              <em>Skills ↓</em>
-            </a>
-          </div>
-        </div>
+        <a class="sys-block accent" href="#setup">
+          <b>The gate</b>
+          <span>A hook denies the commit until types and tests pass.</span>
+          <em>Setup &darr;</em>
+        </a>
+
+        <p class="arrow"><span>opens a pull request</span></p>
+
+        <a class="sys-block" href="#skills">
+          <b>You read it on the phone</b>
+          <span>Prose, screenshots, and a green tick from the same checks.</span>
+          <em>Skills &darr;</em>
+        </a>
 
         <p class="arrow"><span>you merge</span></p>
 
-        <div class="sys-row">
-          <p class="sys-label">5 · Deployed</p>
-          <div class="sys-blocks">
-            <a class="sys-block" href="#deploy">
-              <b>Merging to <code>main</code> ships it</b>
-              <span>Here that's a static build to GitHub Pages. In your repo it is
-                whatever your real deployment is — this is the stage to replace first.</span>
-              <em>Deployment ↓</em>
-            </a>
-          </div>
-        </div>
+        <a class="sys-block" href="#deploy">
+          <b>Deployed</b>
+          <span>Merging is the deploy &mdash; here to GitHub Pages, in your repo to something else.</span>
+          <em>Deployment &darr;</em>
+        </a>
 
-        <p class="flow-loop">↻ &nbsp;Next task</p>
+        <p class="flow-loop">&#8635; &nbsp;Next task</p>
       </div>
 
       <p>
-        Two of those blocks are the ones people skip, and they are the two that
-        make the rest safe to run from a phone: <strong>the gate is a denied
-        tool call, not an instruction</strong>, and <strong>the screenshots
-        arrive as pictures, not as a claim that it works</strong>. Without
-        them, a session from a train ends with a pull request you have no way
-        to judge until you are back at a desk.
+        You are in three of those blocks. The rest happens in a container you
+        never see, and works because a handful of files in the repository tell
+        it what to do.
       </p>
     </section>
 

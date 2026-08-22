@@ -426,49 +426,34 @@ hr {
 }
 
 /* --- system block diagram ------------------------------------------------- */
-/* The whole loop as five stacked stages, each block a link into the section
-   that explains it. Stacked at every width for the same reason .flow is: a
-   graph wide enough to show edges sideways is a horizontal scrub at 390px,
-   and 390px is where this page is read. The edges are .arrow labels instead,
-   so the reader gets each transition's meaning without a legend. */
+/* The whole loop as seven blocks, each a link into the section that explains
+   it. A block carries a name and one sentence and nothing else: this is the
+   diagram someone reads before they know any of the vocabulary, so a second
+   sentence in it is a second thing to hold. Stacked at every width for the
+   same reason .flow is — a graph wide enough to draw its edges sideways is a
+   horizontal scrub at 390px. The edges are .arrow labels instead, so each
+   transition carries its meaning without a legend. */
 
 .system { margin: 2rem 0 2.5rem; }
 
-.sys-row {
-  border: 1px solid var(--rule-strong);
-  border-radius: 10px;
-  background: var(--paper-raised);
-  padding: 0.75rem 0.85rem 0.85rem;
-}
-/* The stage the rest of the page is really about. */
-.sys-row.accent { border-color: var(--accent); }
-
-.sys-label {
-  font: 600 10px/1.3 var(--sans);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0 0 0.6rem;
-}
-
-.sys-blocks { display: grid; gap: 0.5rem; }
-@media (min-width: 34rem) { .sys-blocks.two { grid-template-columns: 1fr 1fr; } }
+.sys-blocks { display: grid; gap: 0.6rem; }
+@media (min-width: 30rem) { .sys-blocks.two { grid-template-columns: 1fr 1fr; } }
 
 .sys-block {
   display: block;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--paper);
-  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  padding: 0.8rem 0.95rem;
   color: var(--ink);
   text-decoration: none;
 }
 .sys-block:hover { border-color: var(--accent); }
-.sys-block b { display: block; font: 600 0.95em/1.35 var(--sans); }
-.sys-block span { display: block; color: var(--ink-soft); font-size: 0.86em; margin-top: 0.15rem; }
-/* Direct child only: an <em> inside the description is emphasis, not a
-   destination, and would otherwise be pulled onto its own accent line. */
-.sys-block > em { display: block; margin-top: 0.4rem; color: var(--accent-ink); font: 500 11px/1 var(--sans); }
+/* The one block the other six exist to protect. */
+.sys-block.accent { border-color: var(--accent); }
+.sys-block b { display: block; font: 600 1em/1.3 var(--sans); }
+.sys-block span { display: block; color: var(--ink-soft); font-size: 0.9em; margin-top: 0.2rem; }
+.sys-block em { display: block; margin-top: 0.5rem; color: var(--accent-ink); font: 500 11px/1 var(--sans); }
 
 /* --- box diagrams --------------------------------------------------------- */
 
