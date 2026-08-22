@@ -135,6 +135,13 @@ differently from the one it is copied from.
   shaped differently. There are two `[data-toc]` containers — the phone strip
   and the desktop rail — and both get filled; a `querySelector` there leaves
   one of them empty at one width only.
+- **Six sections, and two of them are several parts long.** *How it works* and
+  *Use it* carry their parts as `section > h3` — serif, ruled above, and
+  anchored (`#hooks`, `#skills`, `#deploy`, `#parts`, `#adopt-skill`), because
+  the rest of the page links into them by name. A chapter inside one of those
+  parts is therefore an `<h4>`, styled back up to chapter weight by
+  `.chapter > h4`. Demote either level and the page keeps six headings that
+  all look alike.
 - **Grid children need their placement spelled out, twice over.** In `.flow`
   every child says `grid-column: 2`, because auto-placement otherwise drops the
   next element into the 1.6rem dot column and sets a heading one letter per
@@ -176,8 +183,10 @@ differently from the one it is copied from.
 - **`.bd` is a block diagram, so its nodes hold labels, not sentences.** Four
   to six words, no filenames, no code spans. It is the first thing on the
   page and it is read before the reader has any of the vocabulary, so a node
-  that has to explain itself belongs in a section instead — which is what the
-  node links to. It chains down the page at every width; it was a row above
+  that has to explain itself belongs in a section instead. Its nodes are not
+  links: the overview is read before the reader has any of the page's
+  vocabulary, and a tap out of it lands mid-page in a section whose first
+  sentence assumes the four before it. It chains down the page at every width; it was a row above
   78rem while there were five nodes, and a diagram that has to reach outside
   the column the rest of the page is set in has one node too many for that
   shape. An optional step is `li.opt`: an unfilled hexagon, a dotted
