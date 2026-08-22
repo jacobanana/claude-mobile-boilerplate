@@ -63,7 +63,7 @@
           </a>
         </li>
         <li>
-          <a href="#adapt">
+          <a href="#hooks">
             <span class="bd-hex"><i>2</i></span>
             <b>It builds</b>
             <span>Environment up, change, gate, screenshots.</span>
@@ -288,6 +288,192 @@
     </section>
 
     <!-- ================================================================== -->
+    <section id="hooks">
+      <h2 data-short="Hooks">The two hooks</h2>
+      <p class="section-note">The part that runs whether the agent wants it to or not.</p>
+
+      <p>
+        A skill is a capability the agent may reach for. A hook is a command
+        Claude Code runs on its own schedule — at a fixed moment, with the
+        power to put a sentence into the session or to refuse a tool call
+        outright. Two of them are wired in
+        <code>.claude/settings.json</code>, and between them they cover the
+        two failures a phone cannot recover from: a container that is not
+        ready, and a commit that is red.
+      </p>
+
+      <div class="rw">
+        <div class="ok"><i>✓</i><div>A hook<em>Runs every time, including at 2am from a train, and hands its output back as the reason.</em></div></div>
+        <div class="no"><i>✗</i><div>A line in <code>CLAUDE.md</code> asking nicely<em>Followed most of the time, which is the same as sometimes not.</em></div></div>
+      </div>
+
+      <div class="code" data-file=".claude/settings.json"></div>
+
+      <p class="hero-note">
+        <code>$CLAUDE_PROJECT_DIR</code> rather than a relative path, because
+        a hook runs with whatever working directory the tool call had. The two
+        timeouts are the numbers worth reading twice: thirty seconds in front
+        of your first prompt, five minutes in front of a commit.
+      </p>
+
+      <div class="tabs" data-tabs="hook" aria-label="The two hooks">
+
+        <div class="tab-panel" data-tab="On session start">
+          <h3><code>SessionStart</code> — the container is not ready yet</h3>
+
+          <p>
+            Every session is a fresh clone: no <code>node_modules</code>,
+            nothing built, no database. An agent that meets that cold does not
+            see an unprepared container — it sees <code>npm test</code>
+            failing on a missing module, and starts debugging. What arrives on
+            your phone twenty minutes later is a solved problem, solved again.
+          </p>
+
+          <div class="boxes">
+            <div class="box">
+              <b>The session opens</b>
+              <span>The container has just been cloned. You have not typed anything yet.</span>
+            </div>
+            <p class="arrow"><span><code>SessionStart</code> → <code>session-start.sh</code></span></p>
+            <div class="box mono">
+              <b>setsid nohup await_ready.sh &amp;</b>
+              <span>Detached from the session's process group, so the hook returns in milliseconds and the install outlives it. Nothing slow may ever run in front of this return; it is in front of your first prompt.</span>
+            </div>
+            <p class="arrow"><span>and its real payload — one sentence of <code>additionalContext</code></span></p>
+            <div class="box">
+              <b>“Before any check, run <code>await_ready.sh</code>. Do not diagnose a missing module before it has returned.”</b>
+              <span>The install is only half the fix. The other half is the model knowing it is happening.</span>
+            </div>
+            <p class="arrow"><span>minutes later, at the first check</span></p>
+            <div class="box mono">
+              <b>await_ready.sh</b>
+              <span>Prepared → returns instantly. Preparation running → joins it under <code>flock</code> rather than racing it. Never started → runs it inline.</span>
+            </div>
+          </div>
+
+          <p>What to change when you copy it:</p>
+
+          <dl class="pairs">
+            <div>
+              <dt><code>session-start.sh</code> <span class="chip">as-is</span></dt>
+              <dd>Only the sentence at the bottom is yours, and only if your first step is not <code>await_ready.sh</code>. Leave <code>jq -n</code> to build the JSON — a quote in a hand-rolled payload is a hook that silently emits nothing.</dd>
+            </div>
+            <div>
+              <dt><code>await_ready.sh</code> <span class="chip">as-is</span></dt>
+              <dd>A marker file and a lock, and nothing else. The preparation it waits on is not in here: it delegates to <code>start_app.sh --prepare-only</code>, which is the file that knows what your project needs.</dd>
+            </div>
+            <div>
+              <dt><code>start_app.sh</code> <span class="chip accent">adapt</span></dt>
+              <dd><code>prepare()</code> is the one function you rewrite — your install, your migrations, your seed data. And the URL it polls has to be the one your app actually answers on, or every session waits out the timeout before doing anything.</dd>
+            </div>
+            <div>
+              <dt><code>"timeout": 30</code> <span class="chip accent">check</span></dt>
+              <dd>What the <em>hook</em> is allowed, not what the install is allowed. If you ever find yourself raising it, the thing to fix is that preparation has crept in front of the detach.</dd>
+            </div>
+          </dl>
+
+          <p class="hero-note">
+            Then tell <code>CLAUDE.md</code> to run <code>await_ready.sh</code>
+            before any check. A script nothing calls is a script that does not
+            exist.
+          </p>
+
+          <details class="file">
+            <summary>.claude/hooks/session-start.sh</summary>
+            <div class="code" data-file=".claude/hooks/session-start.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/await_ready.sh</summary>
+            <div class="code" data-file="scripts/await_ready.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/start_app.sh — your database and migrations go in prepare()</summary>
+            <div class="code" data-file="scripts/start_app.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/stop_app.sh</summary>
+            <div class="code" data-file="scripts/stop_app.sh"></div>
+          </details>
+        </div>
+
+        <div class="tab-panel" data-tab="Before a commit">
+          <h3><code>PreToolUse</code> — nothing red gets committed</h3>
+
+          <p>
+            This hook sees every <code>Bash</code> call before it runs and
+            leaves all but one kind alone. When the command is a
+            <code>git commit</code> it runs the gate first and answers with a
+            permission decision — so the rule is not advice the agent weighs
+            against finishing. It is the reason the tool call did not happen.
+          </p>
+
+          <div class="boxes">
+            <div class="box mono">
+              <b>Bash: git add -A &amp;&amp; git commit -m "…"</b>
+              <span>The agent is three minutes from opening a pull request.</span>
+            </div>
+            <p class="arrow"><span><code>PreToolUse</code>, matcher <code>Bash</code> → <code>commit-checks.sh</code></span></p>
+            <div class="box">
+              <b>Is this really a commit, and does it touch checkable files?</b>
+              <span>A <code>git status</code>, a <code>--dry-run</code>, a docs-only change: exit 0, no decision, nothing paid. The commit is matched wherever it sits in the line — after a <code>cd</code>, after an <code>&amp;&amp;</code>, with flags in between — because that is how it is nearly always written.</span>
+            </div>
+            <p class="arrow"><span><code>scripts/checks.sh</code> — typecheck, unit tests</span></p>
+            <div class="branch">
+              <div class="box pass">
+                <b>Silence → the commit runs</b>
+                <span>Seconds, and no ceremony. Silence is the pass.</span>
+              </div>
+              <div class="box deny">
+                <b>Output → <code>"permissionDecision": "deny"</code></b>
+                <span>The failure report comes back as the reason the call was refused — which is also exactly the text the agent needs in order to fix it and commit again.</span>
+              </div>
+            </div>
+
+            <!-- Inside .boxes, not after it: the note is the diagram's last
+                 line, and .boxes owns the space beneath it. -->
+            <p class="gate-note">
+              There is no branch of that diagram where a red commit reaches
+              the pull request you are about to read on a train.
+            </p>
+          </div>
+
+          <p>What to change when you copy it:</p>
+
+          <dl class="pairs">
+            <div>
+              <dt><code>checks.sh</code> <span class="chip accent">adapt</span></dt>
+              <dd>The two <code>run</code> lines are the whole of it — your fast checks, under labels you will recognise in a failure report. Everything above them is machinery you keep.</dd>
+            </div>
+            <div>
+              <dt>The file filter <span class="chip accent">adapt</span></dt>
+              <dd>The <code>grep</code> below names this repository's checkable paths. Too narrow and a change to your source commits unchecked; too wide and a typo fix in a README pays for a typecheck. It is the one line of the hook that is about your project.</dd>
+            </div>
+            <div>
+              <dt><code>"timeout": 300</code> <span class="chip accent">check</span></dt>
+              <dd>The gate is killed at the timeout, and a killed hook is an allowed commit. If your checks need longer than five minutes they are not commit checks — move the slow half to CI.</dd>
+            </div>
+            <div>
+              <dt><code>CLAUDE_SKIP_COMMIT_CHECKS=1</code> <span class="chip">as-is</span></dt>
+              <dd>The escape hatch, for the commit you mean to be red: a failing test committed on purpose, a branch you want saved before you stop. Keep it. A gate with no way out gets deleted the first evening it is wrong.</dd>
+            </div>
+          </dl>
+
+          <div class="code" data-file=".claude/hooks/commit-checks.sh" data-from="# Staged plus unstaged" data-to="^grep -Eq"></div>
+
+          <details class="file">
+            <summary>scripts/checks.sh — replace the run lines with your own</summary>
+            <div class="code" data-file="scripts/checks.sh"></div>
+          </details>
+          <details class="file">
+            <summary>.claude/hooks/commit-checks.sh</summary>
+            <div class="code" data-file=".claude/hooks/commit-checks.sh"></div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
     <section id="skills">
       <h2 data-short="Skills">Three skills</h2>
       <p class="section-note">Before the work, during it, after it.</p>
@@ -419,6 +605,73 @@
     </section>
 
     <!-- ================================================================== -->
+    <section id="make">
+      <h2 data-short="Makefile">One entry point per verb</h2>
+      <p class="section-note">Optional for the loop. It is what stops your desk and your phone being two different projects.</p>
+
+      <p>
+        Nothing in the mobile loop needs this file. The hooks call
+        <code>scripts/*.sh</code> by path, and so does the screenshots skill —
+        a hook cannot assume <code>make</code> exists. The
+        <code>Makefile</code> earns its place the moment somebody wants those
+        same scripts <em>by name</em>: you, on the day you sit down at a
+        laptop, and CI, on every run.
+      </p>
+
+      <dl class="pairs">
+        <div>
+          <dt>You, at a desk</dt>
+          <dd><code>make install</code>, <code>make dev</code>, <code>make checks</code>, <code>make shots</code>. The dev setup a cloud session builds for itself, reproduced by hand — without first reading three scripts to work out which one starts the server and which one only waits for it.</dd>
+        </div>
+        <div>
+          <dt>CI</dt>
+          <dd><code>checks.yml</code> runs <code>make checks</code>, then <code>make build</code>. The tick on the pull request therefore means what your terminal meant, rather than something adjacent to it.</dd>
+        </div>
+        <div>
+          <dt>The agent</dt>
+          <dd>Reaches the scripts directly, because the hooks do. It types <code>make checks</code> when you do — and the point is that neither of you has to know which of the two paths it took.</dd>
+        </div>
+        <div>
+          <dt>Whoever arrives next</dt>
+          <dd><code>make</code> with no target prints the list. It is the one file a newcomer reads to find out what this repository can do, and unlike a README section it is the same file that does it.</dd>
+        </div>
+      </dl>
+
+      <h3>Every target is one line</h3>
+
+      <div class="rw">
+        <div class="ok"><i>✓</i><div><code>checks:</code> → <code>bash scripts/checks.sh</code><em>The script stays the truth. Make only gives it a name — and the name is what your shell and CI agree on.</em></div></div>
+        <div class="no"><i>✗</i><div><code>checks:</code> → <code>npm run typecheck &amp;&amp; npx vitest run</code><em>Now there are two gates, and the one the <a href="#hooks">commit hook</a> enforces is not this one.</em></div></div>
+      </div>
+
+      <div class="code" data-file="Makefile" data-from="# --- Quality" data-to="npm run build"></div>
+
+      <p>
+        Which is also why the install step in CI is the one verb that is
+        <em>not</em> a target. <code>make install</code> is
+        <code>npm install</code>; CI wants <code>npm ci</code> — the lockfile
+        honoured exactly, and a lockfile that has drifted from
+        <code>package.json</code> failing there rather than being quietly
+        resolved into something nobody has ever run.
+      </p>
+
+      <details class="file">
+        <summary>Makefile — the whole of it</summary>
+        <div class="code" data-file="Makefile"></div>
+      </details>
+      <details class="file">
+        <summary>.github/workflows/checks.yml — CI typing the same words you do</summary>
+        <div class="code" data-file=".github/workflows/checks.yml"></div>
+      </details>
+
+      <p class="hero-note">
+        Delete it and the loop still works; the phone never types
+        <code>make</code>. Keep it and “how do I run this locally” stops being
+        a paragraph somebody has to remember to maintain.
+      </p>
+    </section>
+
+    <!-- ================================================================== -->
     <section id="deploy">
       <h2 data-short="Deploy">Deployment and CI</h2>
       <p class="section-note">Two triggers, one gate. Merging is the deploy.</p>
@@ -430,8 +683,8 @@
         </div>
         <p class="arrow"><span><code>ci.yml</code> — <code>on: pull_request</code></span></p>
         <div class="box mono">
-          <b>checks.yml → scripts/checks.sh → npm run build</b>
-          <span>The same script the commit hook ran in the container, and the same one <code>make checks</code> runs at your desk.</span>
+          <b>make checks → scripts/checks.sh, then make build</b>
+          <span>The same script the <a href="#hooks">commit hook</a> ran in the container, reached by the same verb you type at your desk. <a href="#make">One entry point per verb</a>.</span>
         </div>
         <p class="arrow"><span>a green tick on the pull request you are reading</span></p>
         <div class="box accent">
@@ -454,12 +707,14 @@
 
       <p>
         <code>scripts/checks.sh</code> has three callers and no copies: the
-        Claude commit hook, <code>make checks</code>, and CI. That is the only
-        reason a branch that went green on a phone is green here too.
+        <a href="#hooks">commit hook</a> inside the session, your shell at a
+        desk, and this workflow — and the last two reach it by the same name,
+        <code>make checks</code>. That is the only reason a branch that went
+        green on a phone is green here too.
       </p>
 
       <div class="rw">
-        <div class="ok"><i>✓</i><div><code>ci.yml</code> calls <code>checks.yml</code> calls <code>checks.sh</code><em>One home for the command list.</em></div></div>
+        <div class="ok"><i>✓</i><div><code>ci.yml</code> → <code>checks.yml</code> → <code>make checks</code> → <code>checks.sh</code><em>Four names for one command list, and only one place it is written down.</em></div></div>
         <div class="no"><i>✗</i><div><code>ci.yml</code> with its own <code>npm test</code> steps<em>A second list, which nobody remembers to update — and the drift is only ever found by a PR that passed locally.</em></div></div>
       </div>
 
@@ -474,9 +729,46 @@
         that is you, on a train.
       </p>
 
+      <h3>When the deploy is not a static site</h3>
+
+      <p>
+        <code>ci.yml</code> and <code>checks.yml</code> copy over almost
+        verbatim — they only call the gate. <code>pages.yml</code> is the one
+        to rewrite. The left column is what this repository does; the right is
+        the question it stands in for.
+      </p>
+
+      <dl class="pairs">
+        <div>
+          <dt>Build: <code>make build</code></dt>
+          <dd>Whatever produces your deployable artefact — an image, a bundle, a binary. If it takes minutes it belongs here and <em>not</em> in <code>checks.sh</code>.</dd>
+        </div>
+        <div>
+          <dt>Deploy: <code>deploy-pages</code></dt>
+          <dd>A registry push, a Terraform apply, a platform CLI, a release tag. Rewrite this job first; it is the only one that needs credentials.</dd>
+        </div>
+        <div>
+          <dt>Secrets: none</dt>
+          <dd>Put yours in a GitHub Environment with the approvals you want, so “merge deploys” stays true without meaning “anyone's merge deploys to production”.</dd>
+        </div>
+        <div>
+          <dt>Environments: one</dt>
+          <dd>Most projects want staging on merge and a promotion to production. The loop doesn't change — only which job the merge triggers.</dd>
+        </div>
+        <div>
+          <dt>Migrations: none</dt>
+          <dd>A database means the deploy is no longer instant to undo. That is a reason to gate it behind an approval, not to keep the agent out of the repo.</dd>
+        </div>
+        <div>
+          <dt>Rollback: re-run the last green build</dt>
+          <dd>Decide what yours is <em>before</em> you start merging from a phone. It is the thing you will want at the moment you have the least ability to type.</dd>
+        </div>
+      </dl>
+
       <p class="hero-note">
-        Your stack is not this one. What to change, and what survives the
-        change, is <a href="#adapt">the last section</a>.
+        What survives every swap: one gate script run everywhere, and a merge
+        that deploys. Copying the whole tree into your own repository is
+        <a href="#adapt">the last section</a>.
       </p>
 
       <details class="file">
@@ -511,7 +803,7 @@
 
       <pre class="tree"><code><b>your-project/</b>
 ├── <b>CLAUDE.md</b>          <i>← write this</i>
-├── <b>Makefile</b>
+├── <b>Makefile</b>          <i>← optional</i>
 ├── <b>.claude/</b>
 │   ├── settings.json
 │   ├── <b>hooks/</b>
@@ -535,139 +827,32 @@
 │   └── pull_request_template.md
 └── <b>src/</b> <i>… your app</i></code></pre>
 
-      <div class="tabs" data-tabs="adapt" aria-label="The three files to adapt">
+      <h3>The three files that are about your project</h3>
 
-        <div class="tab-panel" data-tab="Startup">
-          <h3>Startup — get the container usable</h3>
+      <p>
+        Everything else in that tree is machinery, and copies over unchanged.
+        These are the ones that describe <em>your</em> stack — each explained
+        in the section it belongs to.
+      </p>
 
-          <p>
-            Every session is a fresh clone: no <code>node_modules</code>,
-            nothing built, no database. Three scripts fix that, and only the
-            middle one is yours.
-          </p>
-
-          <dl class="pairs">
-            <div>
-              <dt><code>session-start.sh</code> <span class="chip">as-is</span></dt>
-              <dd>Fires the install in the background the moment the session opens, detached, so the hook returns and the work survives.</dd>
-            </div>
-            <div>
-              <dt><code>await_ready.sh</code> <span class="chip">as-is</span></dt>
-              <dd>Blocks the first check until that install has finished, and returns instantly when it already has. Without it the agent spends twenty minutes debugging a missing module.</dd>
-            </div>
-            <div>
-              <dt><code>start_app.sh</code> <span class="chip accent">adapt</span></dt>
-              <dd>Its <code>prepare()</code> is where your database, migrations and seed data go, and the URL it polls is where your app actually answers.</dd>
-            </div>
-          </dl>
-
-          <p class="hero-note">
-            Then tell <code>CLAUDE.md</code> to run <code>await_ready.sh</code>
-            before any check. A script nothing calls is a script that does not
-            exist.
-          </p>
-
-          <details class="file">
-            <summary>.claude/hooks/session-start.sh</summary>
-            <div class="code" data-file=".claude/hooks/session-start.sh"></div>
-          </details>
-          <details class="file">
-            <summary>scripts/await_ready.sh</summary>
-            <div class="code" data-file="scripts/await_ready.sh"></div>
-          </details>
-          <details class="file">
-            <summary>scripts/start_app.sh — your database and migrations go in prepare()</summary>
-            <div class="code" data-file="scripts/start_app.sh"></div>
-          </details>
-          <details class="file">
-            <summary>scripts/stop_app.sh</summary>
-            <div class="code" data-file="scripts/stop_app.sh"></div>
-          </details>
+      <dl class="pairs">
+        <div>
+          <dt><code>scripts/start_app.sh</code> <span class="chip accent">adapt</span></dt>
+          <dd>Its <code>prepare()</code> is your install, your migrations and your seed data; the URL it polls is where your app answers. <a href="#hooks">Getting the container ready</a>.</dd>
         </div>
-
-        <div class="tab-panel" data-tab="The gate">
-          <h3>The gate — nothing red gets committed</h3>
-
-          <p>
-            <code>checks.sh</code> is the one file you replace the body of, and
-            the one everything else points at. <code>commit-checks.sh</code>
-            is a hook that <em>denies</em> <code>git commit</code> until it
-            passes, and hands the failure back as the reason.
-          </p>
-
-          <div class="rw">
-            <div class="ok"><i>✓</i><div>A hook that denies the tool call<em>Followed every time, including at 2am on a phone.</em></div></div>
-            <div class="no"><i>✗</i><div>A line in <code>CLAUDE.md</code> asking nicely<em>Followed most of the time, which is the same as sometimes not.</em></div></div>
-          </div>
-
-          <p>What belongs in it:</p>
-
-          <ul class="tight">
-            <li><strong>Fast.</strong> It runs between a change and a commit, several times a session. Typecheck and unit tests, not the full suite.</li>
-            <li><strong>No network, no database, no browser.</strong> Anything that needs those belongs in CI, or in the screenshots skill.</li>
-            <li><strong>Silence is the pass.</strong> Output only on failure, and the output is what the agent reads to fix itself.</li>
-            <li><strong>One file, three callers</strong> — the hook, <code>make checks</code>, and CI. Never a second list of commands.</li>
-          </ul>
-
-          <details class="file">
-            <summary>scripts/checks.sh — replace the run lines with your own</summary>
-            <div class="code" data-file="scripts/checks.sh"></div>
-          </details>
-          <details class="file">
-            <summary>.claude/hooks/commit-checks.sh</summary>
-            <div class="code" data-file=".claude/hooks/commit-checks.sh"></div>
-          </details>
-          <details class="file">
-            <summary>.claude/settings.json — wires both hooks</summary>
-            <div class="code" data-file=".claude/settings.json"></div>
-          </details>
+        <div>
+          <dt><code>scripts/checks.sh</code> <span class="chip accent">adapt</span></dt>
+          <dd>Two <code>run</code> lines — your fast checks. Then the file filter in <code>commit-checks.sh</code>, which names the paths worth checking. <a href="#hooks">Enforcing the gate</a>.</dd>
         </div>
-
-        <div class="tab-panel" data-tab="CI/CD">
-          <h3>CI/CD — the shape, not the content</h3>
-
-          <p>
-            Keep <code>ci.yml</code> and <code>checks.yml</code> almost
-            verbatim: they only call the gate. <code>pages.yml</code> is the
-            one to rewrite. The left column is what this repository does; the
-            right is the question it stands in for.
-          </p>
-
-          <dl class="pairs">
-            <div>
-              <dt>Build: <code>npm run build</code></dt>
-              <dd>Whatever produces your deployable artefact — an image, a bundle, a binary. If it takes minutes it belongs here and <em>not</em> in <code>checks.sh</code>.</dd>
-            </div>
-            <div>
-              <dt>Deploy: <code>deploy-pages</code></dt>
-              <dd>A registry push, a Terraform apply, a platform CLI, a release tag. Rewrite this job first; it is the only one that needs credentials.</dd>
-            </div>
-            <div>
-              <dt>Secrets: none</dt>
-              <dd>Put yours in a GitHub Environment with the approvals you want, so “merge deploys” stays true without meaning “anyone's merge deploys to production”.</dd>
-            </div>
-            <div>
-              <dt>Environments: one</dt>
-              <dd>Most projects want staging on merge and a promotion to production. The loop doesn't change — only which job the merge triggers.</dd>
-            </div>
-            <div>
-              <dt>Migrations: none</dt>
-              <dd>A database means the deploy is no longer instant to undo. That is a reason to gate it behind an approval, not to keep the agent out of the repo.</dd>
-            </div>
-            <div>
-              <dt>Rollback: re-run the last green build</dt>
-              <dd>Decide what yours is <em>before</em> you start merging from a phone. It is the thing you will want at the moment you have the least ability to type.</dd>
-            </div>
-          </dl>
-
-          <p class="hero-note">
-            What survives every swap: one gate script run everywhere, and a
-            merge that deploys. The workflow files are in
-            <a href="#deploy">the section above</a>.
-          </p>
+        <div>
+          <dt><code>pages.yml</code> <span class="chip accent">adapt</span></dt>
+          <dd>The deploy job in <code>.github/workflows/</code>, and only that job — its two neighbours there just call the gate. <a href="#deploy">What to swap it for</a>.</dd>
         </div>
-
-      </div>
+        <div>
+          <dt><code>CLAUDE.md</code> <span class="chip accent">write</span></dt>
+          <dd>The one file with no starting point in the tree, because it is the one that is only about your project. Below.</dd>
+        </div>
+      </dl>
 
       <h3>The one you write yourself</h3>
 
@@ -683,21 +868,23 @@
         <summary>template/CLAUDE.md — an annotated skeleton</summary>
         <div class="code" data-file="template/CLAUDE.md"></div>
       </details>
-      <details class="file">
-        <summary>Makefile — one entry point per verb, so you and the agent use the same words</summary>
-        <div class="code" data-file="Makefile"></div>
-      </details>
 
       <h3>The order to do it in</h3>
 
       <ol>
         <li><strong>The gate.</strong> Worth having with no agent involved; everything else refers to it.</li>
-        <li><strong>The hooks.</strong> Four lines of JSON. Turns the gate from an instruction into a fact.</li>
+        <li><strong><a href="#hooks">The hooks.</a></strong> A dozen lines of JSON. Turns the gate from an instruction into a fact.</li>
         <li><strong>The startup scripts</strong>, the first time a session wastes ten minutes on a missing dependency.</li>
         <li><strong><code>CLAUDE.md</code></strong>, shortest useful version. The rest fills itself in.</li>
         <li><strong>The screenshots skill</strong>, the first time you review a UI change on a phone and can't tell.</li>
         <li><strong>Issue templates last</strong>, once you know which headings you keep repeating.</li>
       </ol>
+
+      <p>
+        Then <a href="#make">the Makefile</a>, whenever you next work at a
+        desk. It is not part of the loop; it is how you and CI reach the same
+        scripts the session reaches:
+      </p>
 
       <pre class="plain" data-lang="bash"><code>make install
 make dev        # http://127.0.0.1:5173
