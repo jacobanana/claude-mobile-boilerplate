@@ -138,10 +138,17 @@ differently from the one it is copied from.
   real — the example account is `sam-dev/orchard`, the recents are made up.
   A real handle, repo or chat title in an illustration is somebody's data
   published on a public page.
-- **The page is built to be scanned.** Diagrams (`.flow`, `.boxes`, `.phases`,
-  `.rw`), tables (`.pairs`) and tight bullets carry the argument; prose is the
-  connective tissue between them, not the substance. A section that has grown
-  three consecutive paragraphs has a diagram missing.
+- **The page is built to be scanned.** Diagrams (`.bd`, `.flow`, `.boxes`,
+  `.phases`, `.rw`), tables (`.pairs`) and tight bullets carry the argument;
+  prose is the connective tissue between them, not the substance. A section
+  that has grown three consecutive paragraphs has a diagram missing.
+- **`.bd` is a block diagram, so its nodes hold labels, not sentences.** Four
+  to six words, no filenames, no code spans. It is the first thing on the
+  page and it is read before the reader has any of the vocabulary, so a node
+  that has to explain itself belongs in a section instead — which is what the
+  node links to. It chains down the page at every width and only becomes a
+  row above 78rem, where the content column is wide enough to step outside
+  the 40rem measure; five columns at 390px is six words apiece.
 - **No runtime dependencies.** The site ships `vite`, `typescript` and
   `vitest` as devDependencies and nothing else. A boilerplate that arrives
   with a framework is a framework recommendation, and that is not what anybody
