@@ -40,9 +40,9 @@
       </ul>
 
       <p>
-        There are two ways people work this way, and they are almost the same
-        one. Both are below, then the three skills they lean on, then the
-        dozen files that make them work.
+        The whole loop is one diagram below. Then the two ways people start it
+        — they are almost the same one — the three skills they lean on, the
+        dozen files that make them work, and what happens after you merge.
       </p>
 
       <p class="hero-note">
@@ -51,6 +51,56 @@
         drift from the repo.
       </p>
     </div>
+
+    <!-- ================================================================== -->
+    <section id="system">
+      <h2 data-short="The system">The loop</h2>
+      <p class="section-note">Five blocks. Tap one for the section that explains it.</p>
+
+      <ol class="bd">
+        <li>
+          <a href="#chat">
+            <span class="bd-hex"><i>1</i></span>
+            <b>You ask</b>
+            <span>A message, from your phone.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#issues">
+            <span class="bd-hex"><i>2</i></span>
+            <b>Or you file it</b>
+            <span>An issue, and a line pointing at it.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#setup">
+            <span class="bd-hex"><i>3</i></span>
+            <b>It can't commit red</b>
+            <span>A hook runs the checks first.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#skills">
+            <span class="bd-hex"><i>4</i></span>
+            <b>It shows you</b>
+            <span>Screenshots, before the pull request.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#deploy">
+            <span class="bd-hex"><i>5</i></span>
+            <b>You merge</b>
+            <span>Merging is the deploy.</span>
+          </a>
+        </li>
+      </ol>
+
+      <p>
+        You are at the two ends: block 1 <em>or</em> 2, and block 5. Everything
+        between them happens in a container you never see, and works because a
+        handful of files in the repository tell it what to do.
+      </p>
+    </section>
 
     <!-- ================================================================== -->
     <section id="chat">
@@ -443,7 +493,7 @@
         </div>
         <div>
           <dt>The <code>Makefile</code> and <code>.github/</code></dt>
-          <dd>One entry point per verb, so you and the agent use the same words. CI runs the same <code>checks.sh</code> the hook does, and a merge to <code>main</code> deploys.</dd>
+          <dd>One entry point per verb, so you and the agent use the same words. CI runs the same <code>checks.sh</code> the hook does, and a merge to <code>main</code> deploys — <a href="#deploy">the last section</a>, including what to change for a stack that isn't a static site.</dd>
         </div>
       </dl>
 
@@ -499,14 +549,7 @@
         <summary>Makefile</summary>
         <div class="code" data-file="Makefile"></div>
       </details>
-      <details class="file">
-        <summary>.github/workflows/pages.yml — merge to main deploys</summary>
-        <div class="code" data-file=".github/workflows/pages.yml"></div>
-      </details>
-      <details class="file">
-        <summary>vite.config.ts — base: './', because Pages serves from a subpath</summary>
-        <div class="code" data-file="vite.config.ts" data-from="// base './' is the whole" data-to="base: './',"></div>
-      </details>
+      <p class="section-note">The deploy workflows are in <a href="#deploy">Deployment and CI</a>.</p>
 
       <h3>The order to do it in</h3>
 
@@ -533,6 +576,147 @@ make shots      # phone + desktop widths</code></pre>
           better than the first.
         </p>
       </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="deploy">
+      <h2 data-short="Deployment">Deployment and CI</h2>
+      <p class="section-note">The last stage of the loop — and the one you have to replace.</p>
+
+      <div class="callout bite">
+        <p class="callout-title">Read this before copying the workflows</p>
+        <p>
+          This repository is a <strong>deliberately simple example</strong>: a
+          frontend-only static site, built by Vite, published to GitHub Pages.
+          It has no server, no database, no migrations, no secrets and no
+          staging environment, which is exactly why it fits on this page.
+        </p>
+        <p>
+          Almost nothing about that will match your stack.
+          <strong>Treat <code>pages.yml</code> as the shape, not the
+          content</strong> — swap the build and the deploy for whatever
+          shipping actually means in your project. What survives the swap is
+          the part above it: one gate script, run everywhere, and a merge that
+          deploys.
+        </p>
+      </div>
+
+      <h3>What actually happens</h3>
+
+      <p>
+        Two triggers, one gate. A pull request runs the checks so the merge
+        button knows; a push to <code>main</code> runs them again and then
+        ships.
+      </p>
+
+      <div class="boxes">
+        <div class="box">
+          <b>The agent pushes a branch and opens a pull request</b>
+          <span>From inside the session, on your phone. <a href="#chat">Workflow 1</a>'s last step.</span>
+        </div>
+        <p class="arrow"><span><code>.github/workflows/ci.yml</code> — <code>on: pull_request</code></span></p>
+        <div class="box mono">
+          <b>checks.yml → scripts/checks.sh → npm run build</b>
+          <span>The same script the commit hook ran in the container, and the same one <code>make checks</code> runs at your desk.</span>
+        </div>
+        <p class="arrow"><span>a green tick on the pull request you are reading</span></p>
+        <div class="box accent">
+          <b>You merge</b>
+          <span>The only manual step, and the only one that needs your judgement.</span>
+        </div>
+        <p class="arrow"><span><code>.github/workflows/pages.yml</code> — <code>on: push</code> to <code>main</code></span></p>
+        <div class="box mono">
+          <b>checks → build → deploy</b>
+          <span>The checks run once more and the deploy <code>needs:</code> them, so the site is only ever published from a green commit.</span>
+        </div>
+        <p class="arrow"><span>one rollout at a time, never cancelled</span></p>
+        <div class="box">
+          <b>The live site</b>
+          <span>This page. Merging is the deploy — there is no other button.</span>
+        </div>
+      </div>
+
+      <h3>Why the gate is one file</h3>
+
+      <p>
+        <code>scripts/checks.sh</code> has three callers and no copies: the
+        Claude commit hook, <code>make checks</code>, and CI. That is the only
+        reason a branch that went green on a phone is green here too — a
+        workflow with its own inline list of commands drifts from the hook
+        within a fortnight, and the drift is only ever discovered by a pull
+        request that passed locally.
+      </p>
+
+      <div class="rw">
+        <div class="ok"><i>✓</i><div><code>ci.yml</code> calls <code>checks.yml</code> calls <code>checks.sh</code><em>One home for the command list.</em></div></div>
+        <div class="no"><i>✗</i><div><code>ci.yml</code> with its own <code>npm test</code> steps<em>A second list, which nobody remembers to update.</em></div></div>
+      </div>
+
+      <p>
+        <code>checks.yml</code> is a <code>workflow_call</code> file — a
+        reusable job both pipelines <code>uses:</code>. It's listed with the
+        rest of the gate in <a href="#setup">Setting it up</a>.
+      </p>
+
+      <h3>Adapting it to your stack</h3>
+
+      <p>
+        The left column is what this repository does. The right is the
+        question it stands in for.
+      </p>
+
+      <dl class="pairs">
+        <div>
+          <dt>Build: <code>npm run build</code></dt>
+          <dd>Whatever produces your deployable artefact — a container image, a bundle, a binary, a package. If it takes more than a few minutes, it belongs here in CI and <em>not</em> in <code>checks.sh</code>, which sits between a change and a commit.</dd>
+        </div>
+        <div>
+          <dt>Deploy: <code>deploy-pages</code></dt>
+          <dd>Your real target: a registry push, a Terraform apply, a platform CLI, a release tag. This is the job to rewrite first and the only one that needs credentials.</dd>
+        </div>
+        <div>
+          <dt>Secrets: none</dt>
+          <dd>Pages needs no secrets — <code>id-token: write</code> and the <code>github-pages</code> environment are the whole story. Yours will need real ones. Put them in a GitHub Environment with the approvals you want, so “merge deploys” stays true without meaning “anyone's merge deploys to production”.</dd>
+        </div>
+        <div>
+          <dt>Environments: one</dt>
+          <dd>Most projects want at least a staging deploy on merge and a promotion step to production. The loop doesn't change — only which job the merge triggers.</dd>
+        </div>
+        <div>
+          <dt>Migrations: none</dt>
+          <dd>A database means the deploy is no longer idempotent and no longer instant to undo. That's a reason to gate it behind an environment approval, not a reason to keep the agent out of the repository.</dd>
+        </div>
+        <div>
+          <dt>Rollback: re-run the last green build</dt>
+          <dd>Cheap here because the artefact is a folder of files. Decide what yours is <em>before</em> you start merging from a phone — it is the thing you will want at the moment you have the least ability to type.</dd>
+        </div>
+      </dl>
+
+      <p>
+        One piece of this repository's deploy is worth stealing verbatim even
+        if you never use Pages: <code>vite.config.ts</code> sets
+        <code>base: './'</code>, so the built site is correct at
+        <code>/&lt;repo&gt;/</code> on <code>github.io</code>, at a custom
+        domain, and at <code>/</code> in dev — with no per-target
+        configuration. An absolute path there is the classic bug that works
+        perfectly on localhost and 404s in production, which is to say it is
+        found by whoever opens the deployed link, and that is you, on a train.
+      </p>
+
+      <h3>The files</h3>
+
+      <details class="file">
+        <summary>.github/workflows/ci.yml — pull requests run the same gate</summary>
+        <div class="code" data-file=".github/workflows/ci.yml"></div>
+      </details>
+      <details class="file">
+        <summary>.github/workflows/pages.yml — merge to main deploys</summary>
+        <div class="code" data-file=".github/workflows/pages.yml"></div>
+      </details>
+      <details class="file">
+        <summary>vite.config.ts — base: './', because Pages serves from a subpath</summary>
+        <div class="code" data-file="vite.config.ts" data-from="// base './' is the whole" data-to="base: './',"></div>
+      </details>
     </section>
 
     <footer class="foot">
