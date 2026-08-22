@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="Issue 42 on GitHub for mobile: the title, an Open badge, its parent epic, and the What happens section written by the owner six days ago.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:08</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,44)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <g class="s-blue-ic" transform="translate(292,44)"><circle cx="17" cy="5" r="3"/><circle cx="17" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M14.5 6.5l-7 4M7.5 13.5l7 4"/></g>
+  <g class="s-blue-ic" transform="translate(330,44)"><circle cx="6" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="20" r="1.8"/></g>
+
+  <circle class="s-d-f" cx="24" cy="98" r="8"/>
+  <text class="s-d xs" x="40" y="102">sam-dev / orchard #42</text>
+
+  <text class="s-t lg b" x="16" y="142">Nav overlaps the header</text>
+  <text class="s-t lg b" x="16" y="168">on iPhone</text>
+
+  <rect class="s-open" x="16" y="186" width="82" height="30" rx="15"/>
+  <circle class="s-open-ic" cx="34" cy="201" r="5"/>
+  <circle class="s-open-t" cx="34" cy="201" r="1.8"/>
+  <text class="s-open-t xs b" x="72" y="206" text-anchor="middle">Open</text>
+  <rect class="s-chip" x="106" y="186" width="238" height="30" rx="15"/>
+  <text class="s-d xs" x="122" y="205">Parent: Epic: mobile UX pass</text>
+
+  <circle class="s-avatar" cx="34" cy="256" r="16"/>
+  <text class="s-avatar-t md b" x="34" y="261" text-anchor="middle">S</text>
+  <text class="s-t sm b" x="60" y="250">sam-dev</text>
+  <text class="s-f xs" x="126" y="250">· 6d</text>
+  <rect class="s-chip" x="60" y="260" width="52" height="20" rx="6"/>
+  <text class="s-d xs" x="86" y="274" text-anchor="middle">Owner</text>
+
+  <text class="s-t lg b" x="16" y="318">What happens</text>
+  <rect class="s-hair-f" x="16" y="332" width="328" height="1"/>
+  <text class="s-t sm" x="16" y="358">The masthead is sticky, and on a phone it is</text>
+  <text class="s-t sm" x="16" y="380">the bar plus the section strip beneath it. Only</text>
+  <text class="s-t sm" x="16" y="402">the bar is measured, so every anchored</text>
+  <text class="s-t sm" x="16" y="424">heading lands half underneath the strip.</text>
+
+  <text class="s-t lg b" x="16" y="474">Done when</text>
+  <rect class="s-hair-f" x="16" y="488" width="328" height="1"/>
+  <circle class="s-d-f" cx="22" cy="510" r="2.5"/>
+  <text class="s-t sm" x="34" y="514">A heading anchored from the nav clears it</text>
+  <text class="s-t sm" x="34" y="536">at 390 and at 1440.</text>
+  <circle class="s-d-f" cx="22" cy="558" r="2.5"/>
+  <text class="s-t sm" x="34" y="562">Screenshots at both widths on the PR.</text>
+
+  <rect class="s-card" x="158" y="606" width="146" height="46" rx="8"/>
+  <g class="s-ic" transform="translate(176,618)"><path d="M3 5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-6 4z"/></g>
+  <text class="s-t sm b" x="238" y="635" text-anchor="middle">COMMENT</text>
+  <rect class="s-card" x="312" y="606" width="46" height="46" rx="8"/>
+  <g class="s-ic" transform="translate(322,618)"><circle cx="11" cy="11" r="9"/><path d="M11 10v6M11 6.5v.5"/></g>
+
+  <rect class="s-hair" x="0" y="672" width="360" height="1"/>
+  <rect class="s-tab-on" x="24" y="686" width="72" height="34" rx="17"/>
+  <g class="s-tab-ic-on" transform="translate(48,690)"><path d="M2 9l10-8 10 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-t xs" x="60" y="736" text-anchor="middle">Home</text>
+  <g class="s-tab-ic" transform="translate(138,690)"><path d="M2 12h6l2 4h4l2-4h6M2 12l3-9h14l3 9v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-d xs" x="150" y="736" text-anchor="middle">Inbox</text>
+  <g class="s-tab-ic" transform="translate(228,690)"><path d="M3 21l4-10 10-4-4 10zM17 3l4 4"/></g>
+  <text class="s-d xs" x="240" y="736" text-anchor="middle">Explore</text>
+  <g class="s-tab-ic" transform="translate(308,690)"><rect x="2" y="8" width="20" height="12" rx="6"/><circle cx="8" cy="14" r="1.6"/><circle cx="16" cy="14" r="1.6"/><path d="M12 8V4"/></g>
+  <text class="s-d xs" x="320" y="736" text-anchor="middle">Copilot</text>
+</svg>

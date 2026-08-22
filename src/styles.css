@@ -36,6 +36,23 @@
   --dev-red: #cf222e;
   --dev-on-solid: #ffffff;
 
+  /* The deployed site's own palette. Every other drawing on this page is a
+     tool — Claude, GitHub — and shares one --dev-* set on purpose, so they
+     read as one workflow. The thing you shipped is not part of that workflow,
+     and a reader has to see that before reading a word of the caption. */
+  --app-bg: #ffffff;
+  --app-brand: #0f766e;
+  --app-brand-t: #ecfdf5;
+  --app-ink: #0f172a;
+  --app-dim: #64748b;
+  --app-card: #f1f5f9;
+  --app-1: #99f6e4;
+  --app-1-ink: #115e59;
+  --app-2: #fde68a;
+  --app-2-ink: #92400e;
+  --app-3: #c7d2fe;
+  --app-3-ink: #3730a3;
+
   --tok-comment: #8a837a;
   --tok-string: #4a7a4e;
   --tok-keyword: #a0472a;
@@ -79,6 +96,19 @@
     --dev-green: #238636;
     --dev-red: #f85149;
     --dev-on-solid: #ffffff;
+
+    --app-bg: #0b1220;
+    --app-brand: #115e59;
+    --app-brand-t: #ecfdf5;
+    --app-ink: #e2e8f0;
+    --app-dim: #94a3b8;
+    --app-card: #16202e;
+    --app-1: #134e4a;
+    --app-1-ink: #5eead4;
+    --app-2: #4a3410;
+    --app-2-ink: #fcd34d;
+    --app-3: #2c2f66;
+    --app-3-ink: #a5b4fc;
 
     --tok-comment: #7d766d;
     --tok-string: #8fbf8a;
@@ -978,6 +1008,57 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-shot-bar { fill: var(--dev-line); }
 .screen svg .s-shot-line { fill: var(--dev-line); }
 .screen svg .s-shot-block { fill: var(--dev-line); opacity: 0.6; }
+
+/* The deployed site, and only that drawing: an a-* class instead of an s-*
+   one. Same rule underneath — no colour lives in the SVG — but a second
+   palette, so the thing you shipped cannot be mistaken for another tool. */
+.screen svg .a-bg { fill: var(--app-bg); }
+.screen svg .a-brand { fill: var(--app-brand); }
+.screen svg .a-brand-t { fill: var(--app-brand-t); }
+.screen svg .a-brand-ic {
+  fill: none;
+  stroke: var(--app-brand-t);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.screen svg .a-ink { fill: var(--app-ink); }
+.screen svg .a-dim { fill: var(--app-dim); }
+.screen svg .a-card { fill: var(--app-card); }
+.screen svg .a-t1,
+.screen svg .a-pill1,
+.screen svg .a-thumb1 { fill: var(--app-1); }
+.screen svg .a-t2,
+.screen svg .a-pill2,
+.screen svg .a-thumb2 { fill: var(--app-2); }
+.screen svg .a-t3,
+.screen svg .a-pill3,
+.screen svg .a-thumb3 { fill: var(--app-3); }
+.screen svg .a-t1-ink,
+.screen svg .a-pill1-ink { fill: var(--app-1-ink); }
+.screen svg .a-t2-ink,
+.screen svg .a-pill2-ink { fill: var(--app-2-ink); }
+.screen svg .a-t3-ink,
+.screen svg .a-pill3-ink { fill: var(--app-3-ink); }
+
+/* --- which app am I looking at ------------------------------------------- */
+/* Above the phone rather than on it: a chip drawn inside the frame is one
+   more piece of interface a reader has to decide is real, and every other
+   pixel in there is a claim about what the app actually looks like. */
+
+.screen-app {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem 0.2rem;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.screen-app svg { width: 14px; height: 14px; flex: none; }
+.screen-app[data-app="Claude"] svg { color: var(--accent); }
+.screen-app[data-app="GitHub"] svg { color: var(--ink); }
+.screen-app[data-app="Browser"] svg { color: var(--app-brand); }
 
 /* The tap ring: where the caption is telling you to put your thumb. Drawn by
    screens.ts from the placeholder's data-tap, in the drawing's own viewBox

@@ -141,6 +141,18 @@ differently from the one it is copied from.
   real — the example account is `sam-dev/orchard`, the recents are made up.
   A real handle, repo or chat title in an illustration is somebody's data
   published on a public page.
+- **The tools share one palette; the thing you shipped does not.** Claude and
+  GitHub are both `--dev-*`, because they are two halves of one workflow and
+  should read that way. `deployed.svg` is `--app-*` — a teal header, coloured
+  tiles, status pills — because a reader has to see it is not a third tool
+  before reading a word of the caption. Same rule underneath: no colour in
+  the SVG, only classes.
+- **Every screen says which app it is.** `SCREEN_APPS` in
+  `src/content/screens.ts` maps the drawing to `Claude`, `GitHub` or
+  `Browser`, and `screens.ts` puts that name and its mark *above* the phone.
+  Above rather than on it: a chip drawn inside the frame is one more piece of
+  interface a reader has to decide is real. Add a screen without an entry
+  there and it silently loses its label.
 - **The page is built to be scanned.** Diagrams (`.bd`, `.flow`, `.boxes`,
   `.phases`, `.rw`), tables (`.pairs`) and tight bullets carry the argument;
   prose is the connective tissue between them, not the substance. A section
