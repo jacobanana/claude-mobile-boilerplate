@@ -127,7 +127,11 @@ html { scroll-behavior: smooth; }
    masthead is the bar PLUS the section strip under it, and hard-coding that
    sum is how a heading ends up half-covered at exactly one breakpoint. The
    fallback covers the moment before the script runs, and no-JS entirely. */
-section[id] { scroll-margin-top: calc(var(--masthead-h, 96px) + 1rem); }
+/* Anything anchored, not only a section: How it works and Use it are one
+   section each with several linked sub-headings, and a heading that lands
+   under the sticky masthead is a link that reads as broken. */
+section[id],
+.prose :is(h3, h4)[id] { scroll-margin-top: calc(var(--masthead-h, 96px) + 1rem); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -335,10 +339,42 @@ h3 {
   margin: 2.5rem 0 0.6rem;
 }
 
+/* A section's own h3 carries the weight an h2 carries elsewhere: How it works
+   and Use it are each several parts long, and their parts have to read as
+   parts of a section rather than as paragraphs with a bold first line. The
+   rule above one is what a reader scrolling past actually sees. */
+.prose > section > h3 {
+  font: 600 clamp(1.15rem, 3.2vw, 1.32rem)/1.25 var(--serif);
+  letter-spacing: -0.01em;
+  margin: 3.5rem 0 0.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--rule);
+}
+.prose > section > h3 + .section-note { margin-bottom: 1.25rem; }
+
+/* Except the first, which the h2 has already introduced: a rule directly
+   under a section note draws a second divider across a heading that has not
+   finished opening yet. */
+.prose > section > h3:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 2.75rem;
+}
+
 h4 {
   font: 600 0.9em/1.4 var(--sans);
   margin: 1.75rem 0 0.4rem;
   color: var(--ink-soft);
+}
+
+/* A chapter title is a chapter title at whatever depth the chapter sits.
+   Inside How it works the chapters are one level lower than they used to be,
+   and h4's smaller, softer default reads as a footnote to the paragraph above
+   it rather than as the start of the next one. */
+.chapter > h4 {
+  font: 600 1.05em/1.35 var(--sans);
+  letter-spacing: -0.005em;
+  color: var(--ink);
 }
 
 p { margin: 0 0 1.1rem; }
@@ -427,19 +463,21 @@ hr {
 }
 .bd > li { position: relative; margin: 0; }
 
-.bd a {
+/* A node, not a link. The overview is read before the reader has any of the
+   page's vocabulary, and a row of eight links invites a tap that lands
+   mid-page in a section whose first sentence assumes the four before it. */
+.bd-node {
   display: grid;
   grid-template-columns: 3.4rem minmax(0, 1fr);
   gap: 0.15rem 1rem;
   align-items: start;
   color: var(--ink);
-  text-decoration: none;
 }
 /* Spelled out rather than auto-placed: the hexagon spans both text rows, and
    auto-placement would otherwise push the sentence into a third row under it. */
 .bd-hex { grid-column: 1; grid-row: 1 / span 2; }
-.bd a b { grid-column: 2; grid-row: 1; font: 600 1.02em/1.3 var(--sans); }
-.bd a > span:not(.bd-hex) { grid-column: 2; grid-row: 2; color: var(--ink-soft); font-size: 0.92em; }
+.bd-node b { grid-column: 2; grid-row: 1; font: 600 1.02em/1.3 var(--sans); }
+.bd-node > span:not(.bd-hex) { grid-column: 2; grid-row: 2; color: var(--ink-soft); font-size: 0.92em; }
 
 /* The ring is the outer hexagon and the number sits in an inner one, the same
    shape at 80%. Two elements because clip-path clips its own children — a
@@ -464,8 +502,6 @@ hr {
   color: var(--paper);
   font: 600 1.05rem/1 var(--sans);
 }
-.bd a:hover .bd-hex { background: var(--accent); }
-.bd a:hover b { color: var(--accent-ink); }
 
 /* The optional steps. An unfilled hexagon rather than a filled one: the ring
    is the outer hex and the inner one is paper, which is the only way to draw
@@ -473,9 +509,7 @@ hr {
    with the corners it was meant to trace. */
 .bd > li.opt .bd-hex { background: var(--rule-strong); }
 .bd > li.opt .bd-hex i { background: var(--paper); color: var(--ink-faint); }
-.bd > li.opt a b { color: var(--ink-soft); }
-.bd > li.opt a:hover .bd-hex i { color: var(--accent-ink); }
-.bd > li.opt a:hover b { color: var(--accent-ink); }
+.bd > li.opt .bd-node b { color: var(--ink-soft); }
 
 /* Dotted, to say the same thing a third time — after the unfilled hex and the
    dotted connector — for the reader who is scanning the labels only. Its own

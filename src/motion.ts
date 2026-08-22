@@ -23,7 +23,12 @@ import { onceInView } from './observe';
 const REVEAL = [
   'section > h2',
   'section > .section-note',
+  // A section's own h3 is a sub-section heading — How it works and Use it are
+  // several parts long — and a chapter's heading is h3 or h4 depending on how
+  // deep the chapter sits.
+  'section > h3',
   '.chapter > h3',
+  '.chapter > h4',
   '.pairs',
   '.rw',
   '.code-block',
