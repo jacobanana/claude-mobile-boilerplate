@@ -12,6 +12,8 @@ import openApp from '../illustrations/open-app.svg?raw';
 import sessions from '../illustrations/sessions.svg?raw';
 import newSession from '../illustrations/new-session.svg?raw';
 import describeTask from '../illustrations/describe-task.svg?raw';
+import grillStart from '../illustrations/grill-start.svg?raw';
+import grilling from '../illustrations/grilling.svg?raw';
 import screenshotsBack from '../illustrations/screenshots-back.svg?raw';
 import issue from '../illustrations/issue.svg?raw';
 import pullRequest from '../illustrations/pull-request.svg?raw';
@@ -30,6 +32,8 @@ export const SCREENS: Record<string, string> = {
   'sessions': sessions,
   'new-session': newSession,
   'describe-task': describeTask,
+  'grill-start': grillStart,
+  'grilling': grilling,
   'screenshots-back': screenshotsBack,
   'issue': issue,
   'pull-request': pullRequest,
@@ -52,6 +56,8 @@ export const SCREEN_APPS: Record<string, string> = {
   'sessions': 'Claude',
   'new-session': 'Claude',
   'describe-task': 'Claude',
+  'grill-start': 'Claude',
+  'grilling': 'Claude',
   'from-issue': 'Claude',
   'screenshots-back': 'Claude',
   'feedback': 'Claude',

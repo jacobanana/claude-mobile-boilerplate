@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 744" role="img"
-     aria-label="Two apps on your phone, the GitHub side, and the deployment. Claude Code reads the issue, clones and pushes the repository — hooks, skills and CI config inside it — and opens the pull request. You write the issue and review and merge it from the GitHub app. The branch goes issue, repository, pull request, Actions, deployment server, and the deployed site comes back to your phone.">
+     aria-label="Two apps on your phone, the GitHub side, and the deployment. Claude Code reads the issue and writes one too, clones and pushes the repository — hooks, skills and CI config inside it — and opens the pull request. You write the issue and review and merge it from the GitHub app. The branch goes issue, repository, pull request, Actions, deployment server, and the deployed site comes back to your phone.">
 
   <!-- ============ your phone ============ -->
   <text class="d-cap" x="12" y="18" font-size="11">your phone</text>
@@ -70,14 +70,15 @@
 
   <!-- ============ what each app touches ============ -->
   <g class="d-rail-claude">
-    <path d="M32 218h54"/>
-    <path class="d-head-claude" d="M86 213v10l8-5Z"/>
+    <path d="M42 218h44"/>
+    <path class="d-head-claude" d="M86 213v10l8-5ZM42 213v10l-8-5Z"/>
     <path d="M42 352h44"/>
     <path class="d-head-claude" d="M86 347v10l8-5ZM42 347v10l-8-5Z"/>
     <path d="M32 478h54"/>
     <path class="d-head-claude" d="M86 473v10l8-5Z"/>
   </g>
-  <text class="d-lab" x="60" y="210" font-size="11.5" text-anchor="middle">reads</text>
+  <text class="d-lab" x="64" y="210" font-size="11.5" text-anchor="middle">reads</text>
+  <text class="d-lab" x="64" y="236" font-size="11.5" text-anchor="middle">writes</text>
   <text class="d-lab" x="64" y="344" font-size="11.5" text-anchor="middle">clone</text>
   <text class="d-lab" x="64" y="370" font-size="11.5" text-anchor="middle">push</text>
   <text class="d-lab" x="60" y="470" font-size="11.5" text-anchor="middle">opens</text>

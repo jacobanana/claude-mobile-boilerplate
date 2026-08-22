@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="A new session with a grilling asked for in the composer: slash grilling, the nav overlap on iPhone. No attachment and no brief, because working out the brief is the point. The send button is lit.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:04</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,50)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t md b" x="180" y="62" text-anchor="middle">New Session</text>
+  <text class="s-d xs" x="180" y="80" text-anchor="middle">sam-dev/orchard</text>
+  <rect class="s-outline" x="80" y="96" width="200" height="34" rx="17"/>
+  <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
+  <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
+
+  <!-- No suggestions, same as any other composed session: the app drops them
+       the moment there is anything typed. -->
+
+  <circle class="s-card-s" cx="36" cy="532" r="21"/>
+  <text class="s-d lg" x="36" y="539" text-anchor="middle">+</text>
+  <rect class="s-card" x="66" y="511" width="278" height="42" rx="21"/>
+  <circle class="s-d-f" cx="90" cy="532" r="8"/>
+  <text class="s-t sm" x="106" y="537">sam-dev/orchard</text>
+
+  <!-- No attachment and no brief. There is nothing to describe yet — the
+       whole point of this session is that you do not know the fix, and the
+       composer holds a subject rather than an instruction. -->
+  <rect class="s-card" x="16" y="560" width="328" height="154" rx="18"/>
+  <text class="s-t md serif" x="34" y="600">/grilling — the nav overlap</text>
+  <text class="s-t md serif" x="34" y="626">on iPhone.</text>
+  <rect class="s-caret" x="95" y="612" width="1.5" height="17"/>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <circle class="s-send" cx="320" cy="691" r="17"/>
+  <g class="s-send-ic" transform="translate(308,679)"><path d="M12 18V6M6 12l6-6 6 6"/></g>
+</svg>
