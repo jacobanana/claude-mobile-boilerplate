@@ -486,6 +486,32 @@ hr {
 .bd a:hover .bd-hex { background: var(--accent); }
 .bd a:hover b { color: var(--accent-ink); }
 
+/* The optional steps. An unfilled hexagon rather than a filled one: the ring
+   is the outer hex and the inner one is paper, which is the only way to draw
+   an outline through a clip-path — a border on either element is clipped away
+   with the corners it was meant to trace. */
+.bd > li.opt .bd-hex { background: var(--rule-strong); }
+.bd > li.opt .bd-hex i { background: var(--paper); color: var(--ink-faint); }
+.bd > li.opt a b { color: var(--ink-soft); }
+.bd > li.opt a:hover .bd-hex i { color: var(--accent-ink); }
+.bd > li.opt a:hover b { color: var(--accent-ink); }
+
+/* Dotted, to say the same thing a third time — after the unfilled hex and the
+   dotted connector — for the reader who is scanning the labels only. */
+.bd a b em {
+  font: 600 9.5px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-faint);
+  border: 1px dotted var(--rule-strong);
+  border-radius: 4px;
+  padding: 0.25em 0.4em;
+  margin-left: 0.35rem;
+  vertical-align: 0.12em;
+}
+
 /* The connector. top/bottom rather than a height, so it still reaches the next
    node when a label wraps and makes its own node taller than the hexagon. */
 .bd > li:not(:last-child)::after {
@@ -499,6 +525,15 @@ hr {
   background: var(--rule-strong);
 }
 
+/* Both segments touching an optional node, so a step you can skip is a gap in
+   the line rather than a node with a note on it. :has() picks the segment
+   *into* the optional node; without it that one stays solid, which is a
+   duller diagram and not a broken one. */
+.bd > li.opt::after,
+.bd > li:has(+ .opt)::after {
+  background: repeating-linear-gradient(to bottom, var(--rule-strong) 0 4px, transparent 4px 9px);
+}
+
 @media (min-width: 78rem) {
   /* Auto columns rather than a repeat() count: the node count is decided in
      index.html, and a hardcoded five silently wraps the sixth onto a second
@@ -507,7 +542,7 @@ hr {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: 0;
-    width: 46rem;
+    width: 54rem;
     align-items: start;
   }
   .bd a {
@@ -530,6 +565,10 @@ hr {
     width: calc(100% - 3.8rem);
     height: 2px;
     margin: 0;
+  }
+  .bd > li.opt::after,
+  .bd > li:has(+ .opt)::after {
+    background: repeating-linear-gradient(to right, var(--rule-strong) 0 4px, transparent 4px 9px);
   }
 }
 

@@ -151,7 +151,10 @@ differently from the one it is copied from.
   that has to explain itself belongs in a section instead — which is what the
   node links to. It chains down the page at every width and only becomes a
   row above 78rem, where the content column is wide enough to step outside
-  the 40rem measure; four columns at 390px is six words apiece.
+  the 40rem measure; a row of them at 390px is six words apiece. An optional
+  step is `li.opt`: an unfilled hexagon, a dotted connector on both sides of
+  it, and the tag — three sayings of the same thing, because the diagram is
+  scanned three different ways.
 - **A tap ring is named by the step, not drawn into the picture.** The same
   `open-app.svg` appears in both workflows, and a screen used to illustrate
   rather than instruct gets no ring at all — so the box lives in `data-tap`
