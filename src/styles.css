@@ -427,15 +427,15 @@ hr {
 }
 
 /* --- block diagram -------------------------------------------------------- */
-/* Five numbered nodes and the connector between them. Four to six words per
-   node: this is the first thing on the page, read before the reader has any
-   of the vocabulary, so a node that needs a second sentence is a node that
-   belongs in a section instead.
+/* Numbered nodes and the connector between them. Four to six words per node:
+   this is the first thing on the page, read before the reader has any of the
+   vocabulary, so a node that needs a second sentence is a node that belongs
+   in a section instead.
 
    Two layouts, one markup. A chain down the page everywhere — which is how it
-   is read on the 390px phone this whole repo is about — and a row of five
-   only above 78rem, where the content column is 55rem wide and the diagram
-   can step outside the 40rem measure without overflowing it. */
+   is read on the 390px phone this whole repo is about — and a row only above
+   78rem, where the content column is 55rem wide and the diagram can step
+   outside the 40rem measure without overflowing it. */
 
 .bd {
   list-style: none;
@@ -500,10 +500,14 @@ hr {
 }
 
 @media (min-width: 78rem) {
+  /* Auto columns rather than a repeat() count: the node count is decided in
+     index.html, and a hardcoded five silently wraps the sixth onto a second
+     row that the connector does not follow. */
   .bd {
-    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 0;
-    width: 50rem;
+    width: 46rem;
     align-items: start;
   }
   .bd a {
@@ -590,6 +594,10 @@ hr {
 }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chip {
+  /* inline-block, not the span's default inline: the chip is also used on its
+     own inside a <dt>, where an inline box ignores its own vertical padding
+     and sits on the text baseline half-drawn. */
+  display: inline-block;
   font: 500 12px/1 var(--mono);
   padding: 0.32rem 0.5rem;
   border-radius: 5px;
@@ -597,6 +605,15 @@ hr {
   border: 1px solid var(--rule);
   color: var(--ink-soft);
 }
+/* The one that means "you have to change this", against the two that mean
+   "leave it alone". Same shape, so the difference is only the colour that
+   already means the accent everywhere else on the page. */
+.chip.accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
 .gate-note {
   display: block;
   margin: 0.5rem 0 0;
@@ -937,6 +954,90 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-shot-line { fill: var(--dev-line); }
 .screen svg .s-shot-block { fill: var(--dev-line); opacity: 0.6; }
 
+/* The tap ring: where the caption is telling you to put your thumb. Drawn by
+   screens.ts from the placeholder's data-tap, in the drawing's own viewBox
+   units, so the same illustration can point at a different control in a
+   different step. */
+.screen svg .s-tap-ring {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+/* A second copy of the same box, scaled about its own centre. transform-box:
+   fill-box is what makes "its own centre" mean the rect rather than the
+   740px-tall canvas it sits on. */
+.screen svg .s-tap-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap-pulse 2.4s ease-out infinite;
+}
+@keyframes tap-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen svg .s-tap-halo { animation: none; opacity: 0.3; transform: none; }
+}
+
+/* --- tabs ----------------------------------------------------------------- */
+/* Same bargain as the carousel: with no script every panel is on the page,
+   under its own <h3>, and the strip below simply does not exist. tabs.ts adds
+   the buttons and hides all but one. */
+
+.tabs { margin: 1.75rem 0 2.5rem; }
+
+.tablist {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  border-radius: 999px;
+  /* Three labels at 390px are wider than the phone; scrolling the strip beats
+     wrapping it into a second row that moves the panel down half a screen. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tablist::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 1 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+/* The inset ring, not just the lighter fill: in dark mode --paper-raised is
+   barely a shade off the strip behind it, and a selected tab that is only a
+   shade is a selected tab nobody can find. */
+.tab[aria-selected="true"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), inset 0 0 0 1px var(--rule-strong);
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* The panel is focusable so the arrow keys can reach the carousel inside it;
+   it should not therefore grow a ring of its own on a mouse click. */
+.tab-panel:focus { outline: none; }
+.tab-panel > :first-child { margin-top: 0; }
+
+/* Only once enhanced: the heading is the panel's label when there are no
+   buttons, and the first thing the buttons make redundant when there are. */
+.tabs.is-enhanced .tab-panel > h3 {
+  margin-top: 0;
+  font-size: 1em;
+}
+
 /* --- the workflow carousel ------------------------------------------------ */
 /* Useful before the script runs: an overflowing row of screens that a touch
    device already scrolls and snaps. carousel.ts adds the arrows, the dots and
@@ -1069,21 +1170,6 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 @media (min-width: 60rem) {
   .carousel { --frame-w: 258px; }
 }
-
-/* --- two screens, side by side -------------------------------------------- */
-/* The workflow-2 comparison: the same composer twice, and the only difference
-   is what is typed in it. Which is the entire point of that section. */
-
-.duo {
-  display: grid;
-  gap: 1.75rem;
-  margin: 2rem 0 2.5rem;
-}
-@media (min-width: 34rem) {
-  .duo { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-}
-.duo > div { max-width: 250px; width: 100%; margin: 0 auto; }
-.duo .frame-cap { margin-top: 0.8rem; }
 
 /* --- footer --------------------------------------------------------------- */
 

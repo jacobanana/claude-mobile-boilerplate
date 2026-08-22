@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Claude mobile workflow</title>
-  <meta name="description" content="A boilerplate for driving a repository from a phone: two workflows, three skills, and the dozen files that make them work." />
+  <meta name="description" content="A boilerplate for driving a repository from a phone: one loop, two ways in, three skills, and the dozen files that make them work." />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta property="og:title" content="The Claude mobile workflow" />
@@ -34,16 +34,10 @@
       <h1>Driving a repository from a phone</h1>
 
       <ul class="lede-list">
-        <li>Describe the task in the Claude app. Put the phone away.</li>
+        <li>Type the task into the Claude app. Put the phone away.</li>
         <li>A pull request comes back — with screenshots.</li>
-        <li>Read it, comment, merge.</li>
+        <li>Read it, merge it. Merging deploys.</li>
       </ul>
-
-      <p>
-        The whole loop is one diagram below. Then the two ways people start it
-        — they are almost the same one — the three skills they lean on, the
-        dozen files that make them work, and what happens after you merge.
-      </p>
 
       <p class="hero-note">
         This page is built with the boilerplate it describes: every file
@@ -53,140 +47,203 @@
     </div>
 
     <!-- ================================================================== -->
-    <section id="system">
-      <h2 data-short="The system">The loop</h2>
-      <p class="section-note">Five blocks. Tap one for the section that explains it.</p>
+    <section id="tldr">
+      <h2 data-short="TL;DR">The loop</h2>
+      <p class="section-note">Four blocks. Tap one for the section that explains it.</p>
 
       <ol class="bd">
         <li>
-          <a href="#chat">
+          <a href="#workflows">
             <span class="bd-hex"><i>1</i></span>
             <b>You ask</b>
-            <span>A message, from your phone.</span>
+            <span>One message, from your phone.</span>
           </a>
         </li>
         <li>
-          <a href="#issues">
+          <a href="#adapt">
             <span class="bd-hex"><i>2</i></span>
-            <b>Or you file it</b>
-            <span>An issue, and a line pointing at it.</span>
-          </a>
-        </li>
-        <li>
-          <a href="#setup">
-            <span class="bd-hex"><i>3</i></span>
-            <b>It can't commit red</b>
-            <span>A hook runs the checks first.</span>
+            <b>It builds</b>
+            <span>A hook blocks a red commit.</span>
           </a>
         </li>
         <li>
           <a href="#skills">
-            <span class="bd-hex"><i>4</i></span>
+            <span class="bd-hex"><i>3</i></span>
             <b>It shows you</b>
-            <span>Screenshots, before the pull request.</span>
+            <span>Screenshots, then a pull request.</span>
           </a>
         </li>
         <li>
           <a href="#deploy">
-            <span class="bd-hex"><i>5</i></span>
+            <span class="bd-hex"><i>4</i></span>
             <b>You merge</b>
             <span>Merging is the deploy.</span>
           </a>
         </li>
       </ol>
 
+      <p class="flow-loop">↻ &nbsp;Then the next task</p>
+
       <p>
-        You are at the two ends: block 1 <em>or</em> 2, and block 5. Everything
-        between them happens in a container you never see, and works because a
-        handful of files in the repository tell it what to do.
+        That is the whole thing. You are at both ends — the ask and the merge.
+        Everything between happens in a container you never see, and works
+        because a dozen files in the repository tell it what to do.
+      </p>
+
+      <p>
+        Asking in chat and pointing at an issue are the <em>same</em> loop.
+        The only difference is where the brief is written down.
       </p>
     </section>
 
     <!-- ================================================================== -->
-    <section id="chat">
-      <h2 data-short="From chat">Workflow 1 — straight from chat</h2>
-      <p class="section-note">No issue, no ceremony. One message.</p>
+    <section id="workflows">
+      <h2 data-short="Workflows">The two ways in</h2>
+      <p class="section-note">Same seven screens. Only step 4 changes.</p>
 
-      <!-- The loop as it actually looks, before the same loop written out as
-           steps underneath. Every screen is an SVG in src/illustrations/. -->
-      <div class="carousel" data-carousel role="region" aria-label="The loop, screen by screen">
-        <div class="carousel-viewport" data-track>
+      <!-- Two tabs, two carousels. The frames are duplicated rather than
+           generated, because the captions are prose and prose lives here —
+           and they genuinely diverge from step 4 on. The ring on each screen
+           is data-tap, in the drawing's own viewBox units: see screens.ts. -->
+      <div class="tabs" data-tabs="workflow" aria-label="Ways to start the loop">
 
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="open-app"></div>
-            <p class="frame-cap"><b><i>1</i> Open Claude Code</b>The app on your phone, or <code>claude.ai/code</code> in a browser.</p>
+        <div class="tab-panel" data-tab="From chat">
+          <h3>From chat — the message is the brief</h3>
+          <p>No issue, no ceremony. Say what you want in a sentence.</p>
+
+          <div class="carousel" data-carousel role="region" aria-label="Starting from chat, screen by screen">
+            <div class="carousel-viewport" data-track>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="open-app" data-tap="8 238 140 40"></div>
+                <p class="frame-cap"><b><i>1</i> Open Code</b>The Claude app on your phone, or <code>claude.ai/code</code> in a browser.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="sessions" data-tap="181 665 168 58 29"></div>
+                <p class="frame-cap"><b><i>2</i> New chat</b>One session per task. Older ones stay here, still answerable.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="new-session" data-tap="61 550 288 52 26"></div>
+                <p class="frame-cap"><b><i>3</i> Pick the repository</b>A container clones it fresh — no <code>node_modules</code>, nothing built.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="describe-task" data-tap="298 669 44 44 22"></div>
+                <p class="frame-cap"><b><i>4</i> Type it and send</b>A sentence or two, thumbed in. That is the whole brief. Put the phone away.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="screenshots-back" data-tap="153 451 162 54 14"></div>
+                <p class="frame-cap"><b><i>5</i> It shows you</b>Phone and desktop shots land in the chat, before the pull request is opened.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="pull-request"></div>
+                <p class="frame-cap"><b><i>6</i> Read the pull request</b>What changed and why, written for the person who was not in the session.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
+                <p class="frame-cap"><b><i>7</i> Merge it</b>Green tick, one tap. Merging deploys. Then the next task.</p>
+              </div>
+
+            </div>
           </div>
 
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="sessions"></div>
-            <p class="frame-cap"><b><i>2</i> Start a session</b>Every session says which repository it is running against, and stays there.</p>
-          </div>
-
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="new-session"></div>
-            <p class="frame-cap"><b><i>3</i> Pick the repository</b>A container clones it fresh — no <code>node_modules</code>, nothing built.</p>
-          </div>
-
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="describe-task"></div>
-            <p class="frame-cap"><b><i>4</i> Describe the task</b>A sentence or two, thumbed in. That is the whole brief. Put the phone away.</p>
-          </div>
-
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="screenshots-back"></div>
-            <p class="frame-cap"><b><i>5</i> It works, and shows you</b>Phone and desktop shots arrive in the chat, before the pull request is opened.</p>
-          </div>
-
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="pull-request"></div>
-            <p class="frame-cap"><b><i>6</i> Read the pull request</b>What changed and why, written for the person who was not in the session.</p>
-          </div>
-
-          <div class="frame" data-frame>
-            <div class="screen" data-screen="merge"></div>
-            <p class="frame-cap"><b><i>7</i> Merge it</b>Green tick, one tap. Merging deploys. Then the next task.</p>
-          </div>
-
+          <p>Use it when you can say the task in a sentence — which is most of them.</p>
         </div>
+
+        <div class="tab-panel" data-tab="From an issue">
+          <h3>From an issue — the issue is the brief</h3>
+          <p>The task is written down in GitHub first. So the message is one line:</p>
+
+          <pre class="plain"><code>implement issue 42</code></pre>
+
+          <div class="carousel" data-carousel role="region" aria-label="Starting from an issue, screen by screen">
+            <div class="carousel-viewport" data-track>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="open-app" data-tap="8 238 140 40"></div>
+                <p class="frame-cap"><b><i>1</i> Open Code</b>Identical. Nothing about the setup changes.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="sessions" data-tap="181 665 168 58 29"></div>
+                <p class="frame-cap"><b><i>2</i> New chat</b>One session per issue, so the session ends when the issue closes.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="new-session" data-tap="61 550 288 52 26"></div>
+                <p class="frame-cap"><b><i>3</i> Pick the repository</b>The same repository the issue is filed in — that is how it can read it.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="from-issue" data-tap="298 669 44 44 22"></div>
+                <p class="frame-cap"><b><i>4</i> Point at the issue</b>The only step that differs. It reads #42 for the brief instead of the message.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="screenshots-back" data-tap="153 451 162 54 14"></div>
+                <p class="frame-cap"><b><i>5</i> It shows you</b>Identical from here on: shots in the chat, before the pull request.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="pull-request"></div>
+                <p class="frame-cap"><b><i>6</i> Read the pull request</b>Its body says <code>Closes #42</code>, so the board keeps itself.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
+                <p class="frame-cap"><b><i>7</i> Merge it</b>The issue closes with it. Merging deploys.</p>
+              </div>
+
+            </div>
+          </div>
+
+          <p>Worth the extra step when the thinking is worth keeping, the work is bigger than one session, or someone else might pick it up.</p>
+
+          <p>
+            <strong>One keyword per issue, one per line.</strong>
+            <code>Closes #42, #43</code> links the first and silently drops the
+            second — which is how a board looks half-done a fortnight later.
+          </p>
+        </div>
+
       </div>
+
+      <h3>Writing the issue with Claude, not before it</h3>
+
+      <p>You don't have to know what the issue says before you open the chat.</p>
 
       <div class="flow">
         <div class="flow-step">
           <span class="actor you">You</span>
-          <b>Open Claude Code on your phone</b>
-          <p>The mobile app, or <code>claude.ai/code</code> in the browser.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Start a new session</b>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Pick the repository</b>
-          <p>A container clones it fresh.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Describe the task</b>
-          <p>A sentence or two. <em>“The nav overlaps the header on iPhone — fix it.”</em></p>
+          <b>Describe the smell, not the fix</b>
+          <p><em>“The settings screen feels wrong on mobile — have a look and tell me what's actually going on.”</em></p>
         </div>
         <div class="flow-step">
           <span class="actor">Agent</span>
-          <b>It works</b>
-          <p>Sets the container up, makes the change, runs the checks, opens a pull request.</p>
+          <b>It reads the code and answers</b>
+          <p>Grounded in the real files, because it is in the repository.</p>
         </div>
         <div class="flow-step">
           <span class="actor you">You</span>
-          <b>Look at the screenshots in the app</b>
-          <p>Sent into the chat as pictures, phone and desktop widths.</p>
+          <b>Push back until the shape is right</b>
+          <p>Narrow it, drop half of it, decide the order. The <a href="#skills"><code>grilling</code> skill</a> does this to you properly.</p>
         </div>
         <div class="flow-step">
           <span class="actor you">You</span>
-          <b>Review the pull request. Merge it.</b>
-          <p>Prose, pictures, green tick. Merging deploys.</p>
+          <b>“Capture this as a GitHub issue.”</b>
+          <p>Ask for several when it's bigger — one issue should be one session's work.</p>
         </div>
-        <p class="flow-loop">↻ &nbsp;Next task</p>
       </div>
+
+      <p class="hero-note">
+        Read the issue before firing a session at it. It is the whole brief,
+        and the container that gets it has never seen your conversation.
+      </p>
 
       <h3>Giving feedback</h3>
 
@@ -195,252 +252,301 @@
       <dl class="pairs">
         <div>
           <dt>In the chat session</dt>
-          <dd>Reply and it keeps going, with everything it already knows still loaded. Best while the session is live — a screenshot that looks wrong is cheapest to fix in the turn it arrives.</dd>
+          <dd>Keeps going with everything it already knows loaded. Cheapest while the session is live — a screenshot that looks wrong is cheapest to fix in the turn it arrives.</dd>
         </div>
         <div>
           <dt>As a comment on the PR</dt>
           <dd>Works later, from anywhere, and stays attached to the change. Best once the session is done, or when someone else is reviewing.</dd>
         </div>
       </dl>
-    </section>
-
-    <!-- ================================================================== -->
-    <section id="issues">
-      <h2 data-short="From issues">Workflow 2 — from an issue</h2>
-      <p class="section-note">The same loop. Only the first step moves.</p>
-
-      <p>
-        The task is written down in a GitHub issue instead of in the message.
-        So the message is one line:
-      </p>
-
-      <pre class="plain"><code>implement issue 42</code></pre>
-
-      <p>Everything after that is identical: it works, it sends screenshots, it opens a PR.</p>
-
-      <!-- The same composer twice. The difference between the two workflows
-           is what is typed in it, so the diagram is the two screens. -->
-      <div class="duo">
-        <div>
-          <div class="screen" data-screen="describe-task"></div>
-          <p class="frame-cap"><b>Workflow 1</b>The <em>message</em> describes the task.</p>
-        </div>
-        <div>
-          <div class="screen" data-screen="from-issue"></div>
-          <p class="frame-cap"><b>Workflow 2</b>The <em>issue</em> describes the task. The message just points at it.</p>
-        </div>
-      </div>
-
-      <p>Worth the extra step when:</p>
-
-      <ul class="tight">
-        <li>The thinking is worth keeping. A chat scrolls away; an issue doesn't.</li>
-        <li>The work is bigger than one session, so it splits into issues you fire one at a time.</li>
-        <li>Someone else might pick it up.</li>
-      </ul>
-
-      <p>
-        The pull request closes it on merge — <strong>one keyword per issue,
-        one per line</strong>. <code>Closes #42, #43</code> links the first and
-        silently drops the second, which is how a board looks half-done a
-        fortnight later.
-      </p>
-
-      <h3>Making the issues from Claude</h3>
-
-      <p>You don't have to know what the issue says before you open the chat. Talk it out first.</p>
-
-      <div class="flow">
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Start a session and discuss it</b>
-          <p><em>“The settings screen feels wrong on mobile — have a look and tell me what's actually going on.”</em></p>
-        </div>
-        <div class="flow-step">
-          <span class="actor">Agent</span>
-          <b>It reads the code and answers</b>
-          <p>It's in the repo, so this is grounded in the real files, not a guess.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Push back until the shape is right</b>
-          <p>Narrow it, drop half of it, decide the order.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>“Capture this as a GitHub issue.”</b>
-          <p>It writes up the evidence, the change and the done-when from the conversation you just had, and opens it.</p>
-        </div>
-      </div>
-
-      <ul class="tight">
-        <li>Ask for several when it's bigger: <em>“split this into one issue per screen”</em> — one issue should be one session's work.</li>
-        <li>Do this at a desk if you can. It needs your judgement and none of the typing.</li>
-        <li>Read the issue before firing a session at it. It's the whole brief, and the container that gets it has never seen your conversation.</li>
-      </ul>
-
-      <p>
-        Pushing back is the part that decides whether the issue is any good,
-        and it is the first part to go when you are typing with a thumb. That
-        is what the <code>grilling</code> skill is for — <a href="#skills">the
-        next section</a>.
-      </p>
 
       <details class="file">
-        <summary>The issue template that ships with this repo</summary>
+        <summary>.github/ISSUE_TEMPLATE/task.md — one session's work</summary>
         <div class="code" data-file=".github/ISSUE_TEMPLATE/task.md"></div>
       </details>
       <details class="file">
-        <summary>An epic template, for work that spans several issues</summary>
+        <summary>.github/ISSUE_TEMPLATE/epic.md — work that spans several issues</summary>
         <div class="code" data-file=".github/ISSUE_TEMPLATE/epic.md"></div>
       </details>
       <details class="file">
-        <summary>The pull request template</summary>
+        <summary>.github/pull_request_template.md</summary>
         <div class="code" data-file=".github/pull_request_template.md"></div>
       </details>
     </section>
 
     <!-- ================================================================== -->
-    <section id="skills">
-      <h2 data-short="Skills">The three skills</h2>
-      <p class="section-note">One the agent runs on its own. Two you ask for by name.</p>
+    <section id="need">
+      <h2 data-short="What you need">What you need first</h2>
+      <p class="section-note">Five minutes, once. Then never again.</p>
 
-      <p>
-        A skill is a folder under <code>.claude/skills/</code> with a
-        <code>SKILL.md</code> in it — instructions the agent loads when the
-        moment matches, instead of carrying them in every session. These three
-        cover the three moments where a loop driven from a phone falls over:
-        deciding what to build, proving it works, and understanding what came
-        back.
-      </p>
+      <dl class="pairs">
+        <div>
+          <dt>1 · A Claude plan with Claude Code</dt>
+          <dd>Pro or Max. Cloud sessions are the part that matters: a container that keeps working while the phone is in your pocket.</dd>
+        </div>
+        <div>
+          <dt>2 · The Claude app, or a browser</dt>
+          <dd>iOS, Android, or <code>claude.ai/code</code>. Same sessions either way — start one on the phone, read it back at a desk.</dd>
+        </div>
+        <div>
+          <dt>3 · A GitHub repository</dt>
+          <dd>Private is fine. You need to be able to merge into its default branch.</dd>
+        </div>
+        <div>
+          <dt>4 · GitHub connected, and the repo ticked</dt>
+          <dd>In Claude's settings: connect GitHub, then tick the repositories. <strong>An unticked repo does not exist</strong> as far as a session is concerned. This is the step people miss.</dd>
+        </div>
+        <div>
+          <dt>5 · GitHub for mobile</dt>
+          <dd>Optional; get it anyway. It is where you read the diff and press merge, and it beats a browser at both.</dd>
+        </div>
+        <div>
+          <dt>6 · <a href="#adapt">The files in this repo</a></dt>
+          <dd>None of the above makes a session <em>useful</em>. Preparing itself, refusing to commit red and photographing its own work are a dozen files you copy in.</dd>
+        </div>
+      </dl>
+
+      <div class="callout bite">
+        <p class="callout-title">Check it before you need it</p>
+        <p>
+          Start a session against the repo and ask <em>“what does this project
+          do?”</em>. If it answers from your actual files, steps 1–4 are done.
+          Finding that out on a platform, one-handed, is the expensive version.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="skills">
+      <h2 data-short="Skills">Three skills</h2>
+      <p class="section-note">Before the work, during it, after it.</p>
 
       <div class="phases">
         <div class="phase">
           <h5><code>grilling</code> — before
-            <small>You have a rough idea and no issue yet. You invoke it.</small>
+            <small>You have a rough idea and no issue yet.</small>
           </h5>
           <div class="chips"><span class="chip">grill me on this</span></div>
         </div>
         <div class="phase blocking">
           <h5><code>app-screenshots</code> — during
-            <small>The agent is checking its own work. It invokes it, unasked.</small>
+            <small>The agent is checking its own work. It runs this unasked.</small>
           </h5>
           <div class="chips"><span class="chip">automatic</span></div>
         </div>
         <div class="phase">
           <h5><code>explain-diff-html</code> — after
-            <small>The pull request is open and the diff isn't telling you why. You invoke it.</small>
+            <small>The PR is open and the diff isn't telling you why.</small>
           </h5>
-          <div class="chips"><span class="chip">explain this PR</span></div>
+          <div class="chips"><span class="chip">explain PR 42</span></div>
         </div>
       </div>
 
-      <h3><code>app-screenshots</code> — how the agent checks its own work</h3>
-
       <p>
-        This is the one you never type. Spacing and overflow are exactly what
-        typechecks clean and looks broken, and unit tests have nothing to say
-        about either — so a green gate is not evidence that a UI change
-        worked. The skill closes that hole: it starts the app, drives a real
-        browser at it, and photographs the result.
+        A skill is a folder under <code>.claude/skills/</code> with a
+        <code>SKILL.md</code> in it: instructions the agent loads when the
+        moment matches, rather than carrying in every session. These three
+        cover where a phone-driven loop falls over.
       </p>
 
+      <div class="tabs" data-tabs="skill" aria-label="The three skills">
+
+        <div class="tab-panel" data-tab="Before">
+          <h3><code>grilling</code> — thinking out loud, landing an issue</h3>
+
+          <pre class="plain"><code>grill me on this</code></pre>
+
+          <p>
+            Run it when you know something is wrong and not yet what to do
+            about it. It interviews <em>you</em>, one question at a time, each
+            with its recommended answer attached — so a reply is a tap and a
+            sentence, and the branches you would have left implicit get asked
+            out loud.
+          </p>
+
+          <ul class="tight">
+            <li>It maps the decision as a tree and asks whichever question reshapes the most of it.</li>
+            <li>Facts are its job: it reads the repo rather than asking you what the code does.</li>
+            <li>It stops when nothing is left silently assumed — not when you sound convinced.</li>
+            <li>Then it writes the whole thing up as an issue, self-contained enough for a container that never saw the conversation.</li>
+          </ul>
+
+          <p class="hero-note">
+            Adapted from <a href="https://github.com/mattpocock/skills">Matt
+            Pocock's skills</a> (MIT). The design tree and the recommended
+            answer are his; one question at a time instead of a round of them,
+            and landing on a GitHub issue, are the changes for this loop.
+          </p>
+
+          <details class="file">
+            <summary>.claude/skills/grilling/SKILL.md</summary>
+            <div class="code" data-file=".claude/skills/grilling/SKILL.md"></div>
+          </details>
+        </div>
+
+        <div class="tab-panel" data-tab="During">
+          <h3><code>app-screenshots</code> — how the agent checks its own work</h3>
+
+          <div class="chips"><span class="chip">you never type this one</span></div>
+
+          <p>
+            Spacing and overflow are exactly what typechecks clean and looks
+            broken, and unit tests have nothing to say about either — so a
+            green gate is not evidence that a UI change worked. The skill
+            closes that hole: it starts the app, drives a real browser at it,
+            and photographs the result.
+          </p>
+
+          <p>
+            It runs itself because <code>CLAUDE.md</code> says
+            <strong>done means seen, not green</strong>: a visual change that
+            has not been photographed is not finished, so the shots are taken
+            before the pull request is opened, in the same way the tests are
+            run.
+          </p>
+
+          <ul class="tight">
+            <li>Phone and desktop widths in one command, because the bug is usually at one of them only.</li>
+            <li>Any screen: a <code>#fragment</code>, a forced theme, clicks applied first to open a menu or expand a section.</li>
+            <li>The images are sent into the chat, not left in a folder — you are reading this on a phone, and a path is not a picture.</li>
+            <li>You can still ask directly: <em>“screenshot the settings screen on a phone, dark.”</em></li>
+          </ul>
+
+          <details class="file">
+            <summary>.claude/skills/app-screenshots/SKILL.md</summary>
+            <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
+          </details>
+        </div>
+
+        <div class="tab-panel" data-tab="After">
+          <h3><code>explain-diff-html</code> — understanding what came back</h3>
+
+          <pre class="plain"><code>explain PR 42</code></pre>
+
+          <p>
+            A diff on a phone tells you what changed and never why: the files
+            are alphabetical, the interesting three lines are somewhere inside
+            eleven files, and the reasoning was in a session you have already
+            scrolled past.
+          </p>
+
+          <ul class="tight">
+            <li>One page per pull request: the background, the intuition with diagrams, a walkthrough, and a quiz that catches you skimming.</li>
+            <li>The screenshots taken while the change was built are published with it, so the page shows the new layout rather than describing it.</li>
+            <li>It is published on a <code>pr-diff-explained</code> branch that holds nothing else, and the link is posted as a comment on the PR — so you open it where you are already reading.</li>
+            <li>Worth it on the changes you will have to live with: a new pattern, a migration, anything you would otherwise merge on trust.</li>
+          </ul>
+
+          <p class="hero-note">
+            Adapted from <a href="https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524">Geoffrey
+            Litt's skill</a>. His page, and his argument that understanding is
+            the bottleneck; publishing it to a branch and commenting the link,
+            rather than leaving it in <code>/tmp</code> on a laptop, is the
+            change for this loop.
+          </p>
+
+          <details class="file">
+            <summary>.claude/skills/explain-diff-html/SKILL.md</summary>
+            <div class="code" data-file=".claude/skills/explain-diff-html/SKILL.md"></div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <section id="deploy">
+      <h2 data-short="Deploy">Deployment and CI</h2>
+      <p class="section-note">Two triggers, one gate. Merging is the deploy.</p>
+
+      <div class="boxes">
+        <div class="box">
+          <b>The agent pushes a branch and opens a pull request</b>
+          <span>From inside the session, on your phone. <a href="#workflows">Step 6</a>.</span>
+        </div>
+        <p class="arrow"><span><code>ci.yml</code> — <code>on: pull_request</code></span></p>
+        <div class="box mono">
+          <b>checks.yml → scripts/checks.sh → npm run build</b>
+          <span>The same script the commit hook ran in the container, and the same one <code>make checks</code> runs at your desk.</span>
+        </div>
+        <p class="arrow"><span>a green tick on the pull request you are reading</span></p>
+        <div class="box accent">
+          <b>You merge</b>
+          <span>The only manual step, and the only one that needs your judgement.</span>
+        </div>
+        <p class="arrow"><span><code>pages.yml</code> — <code>on: push</code> to <code>main</code></span></p>
+        <div class="box mono">
+          <b>checks → build → deploy</b>
+          <span>The checks run once more and the deploy <code>needs:</code> them, so the site is only ever published from a green commit.</span>
+        </div>
+        <p class="arrow"><span>one rollout at a time, never cancelled</span></p>
+        <div class="box">
+          <b>The live site</b>
+          <span>This page. There is no other button.</span>
+        </div>
+      </div>
+
+      <h3>Why the gate is one file</h3>
+
       <p>
-        It runs itself because <code>CLAUDE.md</code> says
-        <strong>done means seen, not green</strong>: a visual change that has
-        not been photographed is not finished, so the agent takes the shots
-        before it opens the pull request, in the same way it runs the tests.
+        <code>scripts/checks.sh</code> has three callers and no copies: the
+        Claude commit hook, <code>make checks</code>, and CI. That is the only
+        reason a branch that went green on a phone is green here too.
       </p>
 
-      <ul class="tight">
-        <li>Phone and desktop widths in one command, because the bug is usually at one of them only.</li>
-        <li>Any screen: a <code>#fragment</code>, a forced theme, clicks applied first to open a menu or expand a section.</li>
-        <li>The images are sent into the chat, not left in a folder — you are reading this on a phone, and a path is not a picture.</li>
-        <li>You can still ask directly when you want a specific view: <em>“screenshot the settings screen on a phone, dark.”</em></li>
-      </ul>
-
-      <h3><code>grilling</code> — for thinking out loud, and landing an issue</h3>
+      <div class="rw">
+        <div class="ok"><i>✓</i><div><code>ci.yml</code> calls <code>checks.yml</code> calls <code>checks.sh</code><em>One home for the command list.</em></div></div>
+        <div class="no"><i>✗</i><div><code>ci.yml</code> with its own <code>npm test</code> steps<em>A second list, which nobody remembers to update — and the drift is only ever found by a PR that passed locally.</em></div></div>
+      </div>
 
       <p>
-        Run it when you know something is wrong and not yet what to do about
-        it. It interviews <em>you</em>, one question at a time, each with its
-        recommended answer attached — so a reply is a tap and a sentence, and
-        the branches you would have left implicit get asked out loud.
+        One piece of this is worth stealing verbatim even if you never use
+        Pages: <code>vite.config.ts</code> sets <code>base: './'</code>, so the
+        built site is correct at <code>/&lt;repo&gt;/</code> on
+        <code>github.io</code>, at a custom domain, and at <code>/</code> in
+        dev, with no per-target configuration. An absolute path there is the
+        classic bug that works perfectly on localhost and 404s in production —
+        which is to say it is found by whoever opens the deployed link, and
+        that is you, on a train.
       </p>
-
-      <pre class="plain"><code>grill me on this</code></pre>
-
-      <ul class="tight">
-        <li>It maps the decision as a tree and asks whichever question reshapes the most of it.</li>
-        <li>Facts are its job: it reads the repo rather than asking you what the code does.</li>
-        <li>It stops when nothing is left silently assumed — not when you sound convinced.</li>
-        <li>Then it offers to write the whole thing up as an issue, self-contained enough for a container that never saw the conversation — which is <a href="#issues">workflow 2</a>'s first step, done properly.</li>
-      </ul>
 
       <p class="hero-note">
-        Adapted from <a href="https://github.com/mattpocock/skills">Matt
-        Pocock's skills</a> (MIT). The design tree and the recommended answer
-        are his; asking one question at a time instead of a round of them, and
-        landing on a GitHub issue, are the changes for this loop.
+        Your stack is not this one. What to change, and what survives the
+        change, is <a href="#adapt">the last section</a>.
       </p>
-
-      <h3><code>explain-diff-html</code> — for understanding what came back</h3>
-
-      <p>
-        Run it after the pull request is open, when you want more than the
-        merge button. A diff on a phone tells you what changed and never why:
-        the files are alphabetical, the interesting three lines are somewhere
-        inside eleven files, and the reasoning was in a session you have
-        already scrolled past.
-      </p>
-
-      <pre class="plain"><code>explain PR 42</code></pre>
-
-      <ul class="tight">
-        <li>It writes one page per pull request: the background, the intuition with diagrams, a walkthrough of the change, and a quiz that catches you skimming.</li>
-        <li>The screenshots taken while the change was built are published with it, so the page shows the new layout rather than describing it.</li>
-        <li>The page is published on a <code>pr-diff-explained</code> branch that holds nothing else, and the link is posted as a comment on the PR — so you open it where you are already reading, not on a laptop you don't have.</li>
-        <li>Worth it on the changes you will have to live with: a new pattern, a migration, anything you would otherwise merge on trust.</li>
-      </ul>
-
-      <p class="hero-note">
-        Adapted from <a href="https://gist.github.com/geoffreylitt/a29df1b5f9865506e8952488eac3d524">Geoffrey
-        Litt's skill</a>. His page, and his argument that understanding is the
-        bottleneck; publishing it to a branch and commenting the link, rather
-        than leaving it in <code>/tmp</code> on a laptop, is the change for
-        this loop.
-      </p>
-
-      <h3>The files</h3>
 
       <details class="file">
-        <summary>.claude/skills/app-screenshots/SKILL.md</summary>
-        <div class="code" data-file=".claude/skills/app-screenshots/SKILL.md"></div>
+        <summary>.github/workflows/ci.yml — pull requests run the same gate</summary>
+        <div class="code" data-file=".github/workflows/ci.yml"></div>
       </details>
       <details class="file">
-        <summary>.claude/skills/grilling/SKILL.md — adapted from Matt Pocock's skills (MIT)</summary>
-        <div class="code" data-file=".claude/skills/grilling/SKILL.md"></div>
+        <summary>.github/workflows/pages.yml — merge to main deploys</summary>
+        <div class="code" data-file=".github/workflows/pages.yml"></div>
       </details>
       <details class="file">
-        <summary>.claude/skills/explain-diff-html/SKILL.md — adapted from Geoffrey Litt's skill</summary>
-        <div class="code" data-file=".claude/skills/explain-diff-html/SKILL.md"></div>
+        <summary>.github/workflows/checks.yml — the reusable job both call</summary>
+        <div class="code" data-file=".github/workflows/checks.yml"></div>
+      </details>
+      <details class="file">
+        <summary>vite.config.ts — base: './', because Pages serves from a subpath</summary>
+        <div class="code" data-file="vite.config.ts" data-from="// base './' is the whole" data-to="base: './',"></div>
       </details>
     </section>
 
     <!-- ================================================================== -->
-    <section id="setup">
-      <h2 data-short="Setup">Setting it up</h2>
-      <p class="section-note">One GitHub repo and about a dozen files</p>
+    <section id="adapt">
+      <h2 data-short="Use it">Using this in your repo</h2>
+      <p class="section-note">Copy the tree. Adapt three things. The rest works as-is.</p>
 
       <p>
-        None of the above works by default. It works because these files sit in
-        the repository and do the same small jobs every session.
+        This repository is a <strong>deliberately simple example</strong>: a
+        static site, built by Vite, published to GitHub Pages. No server, no
+        database, no secrets — which is exactly why it fits on one page, and
+        exactly why three of its files will not fit your project.
       </p>
 
-      <h3>The repository</h3>
-
       <pre class="tree"><code><b>your-project/</b>
-├── <b>CLAUDE.md</b>
+├── <b>CLAUDE.md</b>          <i>← write this</i>
 ├── <b>Makefile</b>
 ├── <b>.claude/</b>
 │   ├── settings.json
@@ -449,113 +555,181 @@
 │   │   └── commit-checks.sh
 │   └── <b>skills/</b>
 │       ├── <b>app-screenshots/</b>
-│       │   ├── SKILL.md
-│       │   └── scripts/screenshot.mjs
 │       ├── <b>explain-diff-html/</b>
-│       │   ├── SKILL.md
-│       │   └── scripts/publish.sh
 │       └── <b>grilling/</b>
-│           └── SKILL.md
 ├── <b>scripts/</b>
 │   ├── await_ready.sh
-│   ├── start_app.sh
+│   ├── start_app.sh   <i>← adapt</i>
 │   ├── stop_app.sh
-│   └── checks.sh
+│   └── checks.sh      <i>← adapt</i>
 ├── <b>.github/</b>
 │   ├── <b>workflows/</b>
 │   │   ├── checks.yml
 │   │   ├── ci.yml
-│   │   └── pages.yml
+│   │   └── pages.yml  <i>← adapt</i>
 │   ├── <b>ISSUE_TEMPLATE/</b>
-│   │   ├── task.md
-│   │   └── epic.md
 │   └── pull_request_template.md
 └── <b>src/</b> <i>… your app</i></code></pre>
 
-      <h3>What each part is for</h3>
+      <div class="tabs" data-tabs="adapt" aria-label="The three files to adapt">
 
-      <dl class="pairs">
-        <div>
-          <dt>The container prepares itself</dt>
-          <dd>Every session gets a fresh clone: no <code>node_modules</code>, nothing built. <code>session-start.sh</code> installs in the background the moment the session opens; <code>await_ready.sh</code> blocks the first check until that's finished. Without them the agent spends twenty minutes debugging a missing module.</dd>
-        </div>
-        <div>
-          <dt>Nothing red gets committed</dt>
-          <dd><code>checks.sh</code> is the fast gate — types and unit tests, nothing needing a database or a minute. <code>commit-checks.sh</code> is a hook that <em>denies</em> <code>git commit</code> until it passes, and hands the failure back as the reason. An instruction is followed most of the time; a denied tool call is followed every time.</dd>
-        </div>
-        <div>
-          <dt>The three skills carry the rest</dt>
-          <dd>One <code>SKILL.md</code> each, in <code>.claude/skills/</code>. <code>app-screenshots</code> is how the agent proves a UI change and is run unasked; <code>grilling</code> and <code>explain-diff-html</code> are yours to invoke, before the work and after it. <a href="#skills">What each one does</a>, and the files, are a section up.</dd>
-        </div>
-        <div>
-          <dt><code>CLAUDE.md</code> answers what you're not there to answer</dt>
-          <dd>The one file you write yourself. What this project is, the map, the commands, and the conventions people get wrong twice. Above all, the line that says when to just build and when to ask — without it, the default is to ask, and you're on a train.</dd>
-        </div>
-        <div>
-          <dt>The <code>Makefile</code> and <code>.github/</code></dt>
-          <dd>One entry point per verb, so you and the agent use the same words. CI runs the same <code>checks.sh</code> the hook does, and a merge to <code>main</code> deploys — <a href="#deploy">the last section</a>, including what to change for a stack that isn't a static site.</dd>
-        </div>
-      </dl>
+        <div class="tab-panel" data-tab="Startup">
+          <h3>Startup — get the container usable</h3>
 
-      <h3>Every file</h3>
+          <p>
+            Every session is a fresh clone: no <code>node_modules</code>,
+            nothing built, no database. Three scripts fix that, and only the
+            middle one is yours.
+          </p>
 
-      <h4>The one to write yourself</h4>
+          <dl class="pairs">
+            <div>
+              <dt><code>session-start.sh</code> <span class="chip">as-is</span></dt>
+              <dd>Fires the install in the background the moment the session opens, detached, so the hook returns and the work survives.</dd>
+            </div>
+            <div>
+              <dt><code>await_ready.sh</code> <span class="chip">as-is</span></dt>
+              <dd>Blocks the first check until that install has finished, and returns instantly when it already has. Without it the agent spends twenty minutes debugging a missing module.</dd>
+            </div>
+            <div>
+              <dt><code>start_app.sh</code> <span class="chip accent">adapt</span></dt>
+              <dd>Its <code>prepare()</code> is where your database, migrations and seed data go, and the URL it polls is where your app actually answers.</dd>
+            </div>
+          </dl>
+
+          <p class="hero-note">
+            Then tell <code>CLAUDE.md</code> to run <code>await_ready.sh</code>
+            before any check. A script nothing calls is a script that does not
+            exist.
+          </p>
+
+          <details class="file">
+            <summary>.claude/hooks/session-start.sh</summary>
+            <div class="code" data-file=".claude/hooks/session-start.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/await_ready.sh</summary>
+            <div class="code" data-file="scripts/await_ready.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/start_app.sh — your database and migrations go in prepare()</summary>
+            <div class="code" data-file="scripts/start_app.sh"></div>
+          </details>
+          <details class="file">
+            <summary>scripts/stop_app.sh</summary>
+            <div class="code" data-file="scripts/stop_app.sh"></div>
+          </details>
+        </div>
+
+        <div class="tab-panel" data-tab="The gate">
+          <h3>The gate — nothing red gets committed</h3>
+
+          <p>
+            <code>checks.sh</code> is the one file you replace the body of, and
+            the one everything else points at. <code>commit-checks.sh</code>
+            is a hook that <em>denies</em> <code>git commit</code> until it
+            passes, and hands the failure back as the reason.
+          </p>
+
+          <div class="rw">
+            <div class="ok"><i>✓</i><div>A hook that denies the tool call<em>Followed every time, including at 2am on a phone.</em></div></div>
+            <div class="no"><i>✗</i><div>A line in <code>CLAUDE.md</code> asking nicely<em>Followed most of the time, which is the same as sometimes not.</em></div></div>
+          </div>
+
+          <p>What belongs in it:</p>
+
+          <ul class="tight">
+            <li><strong>Fast.</strong> It runs between a change and a commit, several times a session. Typecheck and unit tests, not the full suite.</li>
+            <li><strong>No network, no database, no browser.</strong> Anything that needs those belongs in CI, or in the screenshots skill.</li>
+            <li><strong>Silence is the pass.</strong> Output only on failure, and the output is what the agent reads to fix itself.</li>
+            <li><strong>One file, three callers</strong> — the hook, <code>make checks</code>, and CI. Never a second list of commands.</li>
+          </ul>
+
+          <details class="file">
+            <summary>scripts/checks.sh — replace the run lines with your own</summary>
+            <div class="code" data-file="scripts/checks.sh"></div>
+          </details>
+          <details class="file">
+            <summary>.claude/hooks/commit-checks.sh</summary>
+            <div class="code" data-file=".claude/hooks/commit-checks.sh"></div>
+          </details>
+          <details class="file">
+            <summary>.claude/settings.json — wires both hooks</summary>
+            <div class="code" data-file=".claude/settings.json"></div>
+          </details>
+        </div>
+
+        <div class="tab-panel" data-tab="CI/CD">
+          <h3>CI/CD — the shape, not the content</h3>
+
+          <p>
+            Keep <code>ci.yml</code> and <code>checks.yml</code> almost
+            verbatim: they only call the gate. <code>pages.yml</code> is the
+            one to rewrite. The left column is what this repository does; the
+            right is the question it stands in for.
+          </p>
+
+          <dl class="pairs">
+            <div>
+              <dt>Build: <code>npm run build</code></dt>
+              <dd>Whatever produces your deployable artefact — an image, a bundle, a binary. If it takes minutes it belongs here and <em>not</em> in <code>checks.sh</code>.</dd>
+            </div>
+            <div>
+              <dt>Deploy: <code>deploy-pages</code></dt>
+              <dd>A registry push, a Terraform apply, a platform CLI, a release tag. Rewrite this job first; it is the only one that needs credentials.</dd>
+            </div>
+            <div>
+              <dt>Secrets: none</dt>
+              <dd>Put yours in a GitHub Environment with the approvals you want, so “merge deploys” stays true without meaning “anyone's merge deploys to production”.</dd>
+            </div>
+            <div>
+              <dt>Environments: one</dt>
+              <dd>Most projects want staging on merge and a promotion to production. The loop doesn't change — only which job the merge triggers.</dd>
+            </div>
+            <div>
+              <dt>Migrations: none</dt>
+              <dd>A database means the deploy is no longer instant to undo. That is a reason to gate it behind an approval, not to keep the agent out of the repo.</dd>
+            </div>
+            <div>
+              <dt>Rollback: re-run the last green build</dt>
+              <dd>Decide what yours is <em>before</em> you start merging from a phone. It is the thing you will want at the moment you have the least ability to type.</dd>
+            </div>
+          </dl>
+
+          <p class="hero-note">
+            What survives every swap: one gate script run everywhere, and a
+            merge that deploys. The workflow files are in
+            <a href="#deploy">the section above</a>.
+          </p>
+        </div>
+
+      </div>
+
+      <h3>The one you write yourself</h3>
+
+      <p>
+        <code>CLAUDE.md</code> answers the questions you are not there to
+        answer. What the project is, the map, the commands, and the
+        conventions people get wrong twice. Above all the line that says when
+        to just build and when to ask — without it the default is to ask, and
+        you are on a train.
+      </p>
+
       <details class="file">
         <summary>template/CLAUDE.md — an annotated skeleton</summary>
         <div class="code" data-file="template/CLAUDE.md"></div>
       </details>
-
-      <h4>The container</h4>
       <details class="file">
-        <summary>.claude/hooks/session-start.sh</summary>
-        <div class="code" data-file=".claude/hooks/session-start.sh"></div>
-      </details>
-      <details class="file">
-        <summary>scripts/await_ready.sh</summary>
-        <div class="code" data-file="scripts/await_ready.sh"></div>
-      </details>
-      <details class="file">
-        <summary>scripts/start_app.sh — add your database and migrations to prepare()</summary>
-        <div class="code" data-file="scripts/start_app.sh"></div>
-      </details>
-      <details class="file">
-        <summary>scripts/stop_app.sh</summary>
-        <div class="code" data-file="scripts/stop_app.sh"></div>
-      </details>
-
-      <h4>The gate</h4>
-      <details class="file">
-        <summary>scripts/checks.sh — replace the run lines with your own</summary>
-        <div class="code" data-file="scripts/checks.sh"></div>
-      </details>
-      <details class="file">
-        <summary>.claude/hooks/commit-checks.sh</summary>
-        <div class="code" data-file=".claude/hooks/commit-checks.sh"></div>
-      </details>
-      <details class="file">
-        <summary>.claude/settings.json — wires both hooks</summary>
-        <div class="code" data-file=".claude/settings.json"></div>
-      </details>
-      <details class="file">
-        <summary>.github/workflows/checks.yml — CI runs the same script</summary>
-        <div class="code" data-file=".github/workflows/checks.yml"></div>
-      </details>
-
-      <h4>The skills</h4>
-      <p class="section-note">All three are listed in <a href="#skills">the skills section</a>.</p>
-
-      <h4>The rest</h4>
-      <details class="file">
-        <summary>Makefile</summary>
+        <summary>Makefile — one entry point per verb, so you and the agent use the same words</summary>
         <div class="code" data-file="Makefile"></div>
       </details>
-      <p class="section-note">The deploy workflows are in <a href="#deploy">Deployment and CI</a>.</p>
 
       <h3>The order to do it in</h3>
 
       <ol>
-        <li><strong>Scripts and the gate.</strong> Worth having with no agent involved; everything else refers to them.</li>
+        <li><strong>The gate.</strong> Worth having with no agent involved; everything else refers to it.</li>
         <li><strong>The hooks.</strong> Four lines of JSON. Turns the gate from an instruction into a fact.</li>
+        <li><strong>The startup scripts</strong>, the first time a session wastes ten minutes on a missing dependency.</li>
         <li><strong><code>CLAUDE.md</code></strong>, shortest useful version. The rest fills itself in.</li>
         <li><strong>The screenshots skill</strong>, the first time you review a UI change on a phone and can't tell.</li>
         <li><strong>Issue templates last</strong>, once you know which headings you keep repeating.</li>
@@ -572,151 +746,10 @@ make shots      # phone + desktop widths</code></pre>
           The <em>conventions</em> section of <code>CLAUDE.md</code>, and the
           habit of adding a line every time a review catches the same thing
           twice. Everything else is set up once. That section is the only part
-          that gets better every week — and it's why the tenth session goes
+          that gets better every week — and it is why the tenth session goes
           better than the first.
         </p>
       </div>
-    </section>
-
-    <!-- ================================================================== -->
-    <section id="deploy">
-      <h2 data-short="Deployment">Deployment and CI</h2>
-      <p class="section-note">The last stage of the loop — and the one you have to replace.</p>
-
-      <div class="callout bite">
-        <p class="callout-title">Read this before copying the workflows</p>
-        <p>
-          This repository is a <strong>deliberately simple example</strong>: a
-          frontend-only static site, built by Vite, published to GitHub Pages.
-          It has no server, no database, no migrations, no secrets and no
-          staging environment, which is exactly why it fits on this page.
-        </p>
-        <p>
-          Almost nothing about that will match your stack.
-          <strong>Treat <code>pages.yml</code> as the shape, not the
-          content</strong> — swap the build and the deploy for whatever
-          shipping actually means in your project. What survives the swap is
-          the part above it: one gate script, run everywhere, and a merge that
-          deploys.
-        </p>
-      </div>
-
-      <h3>What actually happens</h3>
-
-      <p>
-        Two triggers, one gate. A pull request runs the checks so the merge
-        button knows; a push to <code>main</code> runs them again and then
-        ships.
-      </p>
-
-      <div class="boxes">
-        <div class="box">
-          <b>The agent pushes a branch and opens a pull request</b>
-          <span>From inside the session, on your phone. <a href="#chat">Workflow 1</a>'s last step.</span>
-        </div>
-        <p class="arrow"><span><code>.github/workflows/ci.yml</code> — <code>on: pull_request</code></span></p>
-        <div class="box mono">
-          <b>checks.yml → scripts/checks.sh → npm run build</b>
-          <span>The same script the commit hook ran in the container, and the same one <code>make checks</code> runs at your desk.</span>
-        </div>
-        <p class="arrow"><span>a green tick on the pull request you are reading</span></p>
-        <div class="box accent">
-          <b>You merge</b>
-          <span>The only manual step, and the only one that needs your judgement.</span>
-        </div>
-        <p class="arrow"><span><code>.github/workflows/pages.yml</code> — <code>on: push</code> to <code>main</code></span></p>
-        <div class="box mono">
-          <b>checks → build → deploy</b>
-          <span>The checks run once more and the deploy <code>needs:</code> them, so the site is only ever published from a green commit.</span>
-        </div>
-        <p class="arrow"><span>one rollout at a time, never cancelled</span></p>
-        <div class="box">
-          <b>The live site</b>
-          <span>This page. Merging is the deploy — there is no other button.</span>
-        </div>
-      </div>
-
-      <h3>Why the gate is one file</h3>
-
-      <p>
-        <code>scripts/checks.sh</code> has three callers and no copies: the
-        Claude commit hook, <code>make checks</code>, and CI. That is the only
-        reason a branch that went green on a phone is green here too — a
-        workflow with its own inline list of commands drifts from the hook
-        within a fortnight, and the drift is only ever discovered by a pull
-        request that passed locally.
-      </p>
-
-      <div class="rw">
-        <div class="ok"><i>✓</i><div><code>ci.yml</code> calls <code>checks.yml</code> calls <code>checks.sh</code><em>One home for the command list.</em></div></div>
-        <div class="no"><i>✗</i><div><code>ci.yml</code> with its own <code>npm test</code> steps<em>A second list, which nobody remembers to update.</em></div></div>
-      </div>
-
-      <p>
-        <code>checks.yml</code> is a <code>workflow_call</code> file — a
-        reusable job both pipelines <code>uses:</code>. It's listed with the
-        rest of the gate in <a href="#setup">Setting it up</a>.
-      </p>
-
-      <h3>Adapting it to your stack</h3>
-
-      <p>
-        The left column is what this repository does. The right is the
-        question it stands in for.
-      </p>
-
-      <dl class="pairs">
-        <div>
-          <dt>Build: <code>npm run build</code></dt>
-          <dd>Whatever produces your deployable artefact — a container image, a bundle, a binary, a package. If it takes more than a few minutes, it belongs here in CI and <em>not</em> in <code>checks.sh</code>, which sits between a change and a commit.</dd>
-        </div>
-        <div>
-          <dt>Deploy: <code>deploy-pages</code></dt>
-          <dd>Your real target: a registry push, a Terraform apply, a platform CLI, a release tag. This is the job to rewrite first and the only one that needs credentials.</dd>
-        </div>
-        <div>
-          <dt>Secrets: none</dt>
-          <dd>Pages needs no secrets — <code>id-token: write</code> and the <code>github-pages</code> environment are the whole story. Yours will need real ones. Put them in a GitHub Environment with the approvals you want, so “merge deploys” stays true without meaning “anyone's merge deploys to production”.</dd>
-        </div>
-        <div>
-          <dt>Environments: one</dt>
-          <dd>Most projects want at least a staging deploy on merge and a promotion step to production. The loop doesn't change — only which job the merge triggers.</dd>
-        </div>
-        <div>
-          <dt>Migrations: none</dt>
-          <dd>A database means the deploy is no longer idempotent and no longer instant to undo. That's a reason to gate it behind an environment approval, not a reason to keep the agent out of the repository.</dd>
-        </div>
-        <div>
-          <dt>Rollback: re-run the last green build</dt>
-          <dd>Cheap here because the artefact is a folder of files. Decide what yours is <em>before</em> you start merging from a phone — it is the thing you will want at the moment you have the least ability to type.</dd>
-        </div>
-      </dl>
-
-      <p>
-        One piece of this repository's deploy is worth stealing verbatim even
-        if you never use Pages: <code>vite.config.ts</code> sets
-        <code>base: './'</code>, so the built site is correct at
-        <code>/&lt;repo&gt;/</code> on <code>github.io</code>, at a custom
-        domain, and at <code>/</code> in dev — with no per-target
-        configuration. An absolute path there is the classic bug that works
-        perfectly on localhost and 404s in production, which is to say it is
-        found by whoever opens the deployed link, and that is you, on a train.
-      </p>
-
-      <h3>The files</h3>
-
-      <details class="file">
-        <summary>.github/workflows/ci.yml — pull requests run the same gate</summary>
-        <div class="code" data-file=".github/workflows/ci.yml"></div>
-      </details>
-      <details class="file">
-        <summary>.github/workflows/pages.yml — merge to main deploys</summary>
-        <div class="code" data-file=".github/workflows/pages.yml"></div>
-      </details>
-      <details class="file">
-        <summary>vite.config.ts — base: './', because Pages serves from a subpath</summary>
-        <div class="code" data-file="vite.config.ts" data-from="// base './' is the whole" data-to="base: './',"></div>
-      </details>
     </section>
 
     <footer class="foot">
