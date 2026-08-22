@@ -53,15 +53,18 @@ fine.
   see the conventions below.
 - `src/screens.ts` — fills the `[data-screen]` placeholders in `index.html`,
   and draws the `data-tap` ring on the control that step tells you to press.
-- `src/carousel.ts` — the workflow carousel. The markup works without it; it
-  adds the arrows, the dots, the counter and the arrow keys.
-- `src/tabs.ts` — the tabbed panels. Same bargain: without it every panel is
-  on the page under its own `<h3>`, and the strip simply does not exist.
+- `src/motion.ts` — the scroll reveals. The one place that decides *what*
+  animates; the selectors are here rather than as attributes in the markup.
+- `src/observe.ts` — the two observers `motion.ts` and `nav.ts` need, written
+  out rather than imported: Motion's own `inView` and `scroll` live in its
+  full build and drag the whole engine in behind them.
 - `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
   highlights the inline samples written directly in it.
 - `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
   yaml, make). Pure, and the thing Vitest actually tests.
-- `src/nav.ts` — table of contents, scrollspy, the mobile nav.
+- `src/nav.ts` — table of contents, scrollspy, the mobile nav, and the
+  progress rail: a fill bound to scroll position and a marker on the current
+  section.
 - `src/copy.ts` — copy-to-clipboard on code blocks.
 - `index.html` — all of the prose. Content is HTML because it is content;
   TypeScript is for behaviour.
@@ -153,6 +156,14 @@ differently from the one it is copied from.
   Above rather than on it: a chip drawn inside the frame is one more piece of
   interface a reader has to decide is real. Add a screen without an entry
   there and it silently loses its label.
+- **One scroll, one axis.** No tabs, no carousels, nothing that scrolls
+  sideways. A tab strip hides two thirds of a page behind a control the
+  reader has to know to press, and a horizontal scroller hides the rest
+  behind a gesture nobody makes with a mouse — and both of them read as
+  "finished" to someone who never pressed anything. Sequences are grids;
+  alternatives are `.chapter` blocks stacked under their own `<h3>`. The
+  section rail is how you get somewhere quickly, and it is the only
+  navigation.
 - **The page is built to be scanned.** Diagrams (`.bd`, `.flow`, `.boxes`,
   `.phases`, `.rw`), tables (`.pairs`) and tight bullets carry the argument;
   prose is the connective tissue between them, not the substance. A section
@@ -173,10 +184,14 @@ differently from the one it is copied from.
   on the placeholder, in the drawing's own viewBox units. A malformed one
   draws nothing: a ring in the wrong place points at the wrong control with
   full confidence, which is worse than no ring.
-- **No runtime dependencies.** The site ships `vite`, `typescript` and
-  `vitest` as devDependencies and nothing else. A boilerplate that arrives
-  with a framework is a framework recommendation, and that is not what anybody
-  is here for.
+- **One runtime dependency, and it is `motion/mini`.** A boilerplate that
+  arrives with a framework is a framework recommendation, and that is not what
+  anybody is here for — so the entrance animations import Motion's `mini`
+  build, a ~2.6kB wrapper over the Web Animations API, and nothing else. Not
+  `motion`: its `animate`, `inView` and `scroll` pull a full animation engine
+  behind them and cost more gzipped than the rest of the page's JavaScript
+  put together. `observe.ts` is the twenty lines of `inView` and `scroll` this
+  site actually uses. Check the built size before adding the second import.
 - **Dark mode is `prefers-color-scheme`, with no toggle and no stored
   preference.** Every colour is a token defined on `:root` and redefined once
   in the media query — never a colour whose only definition is inside it.
