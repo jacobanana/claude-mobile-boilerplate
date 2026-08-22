@@ -51,9 +51,12 @@ fine.
   one place that knows which SVG the page can draw.
 - `src/illustrations/*.svg` — the phone screens. Geometry and classes only;
   see the conventions below.
-- `src/screens.ts` — fills the `[data-screen]` placeholders in `index.html`.
+- `src/screens.ts` — fills the `[data-screen]` placeholders in `index.html`,
+  and draws the `data-tap` ring on the control that step tells you to press.
 - `src/carousel.ts` — the workflow carousel. The markup works without it; it
   adds the arrows, the dots, the counter and the arrow keys.
+- `src/tabs.ts` — the tabbed panels. Same bargain: without it every panel is
+  on the page under its own `<h3>`, and the strip simply does not exist.
 - `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
   highlights the inline samples written directly in it.
 - `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
@@ -146,9 +149,18 @@ differently from the one it is copied from.
   to six words, no filenames, no code spans. It is the first thing on the
   page and it is read before the reader has any of the vocabulary, so a node
   that has to explain itself belongs in a section instead — which is what the
-  node links to. It chains down the page at every width and only becomes a
-  row above 78rem, where the content column is wide enough to step outside
-  the 40rem measure; five columns at 390px is six words apiece.
+  node links to. It chains down the page at every width; it was a row above
+  78rem while there were five nodes, and a diagram that has to reach outside
+  the column the rest of the page is set in has one node too many for that
+  shape. An optional step is `li.opt`: an unfilled hexagon, a dotted
+  connector on both sides of it, and the tag — three sayings of the same
+  thing, because the diagram is scanned three different ways.
+- **A tap ring is named by the step, not drawn into the picture.** The same
+  `open-app.svg` appears in both workflows, and a screen used to illustrate
+  rather than instruct gets no ring at all — so the box lives in `data-tap`
+  on the placeholder, in the drawing's own viewBox units. A malformed one
+  draws nothing: a ring in the wrong place points at the wrong control with
+  full confidence, which is worse than no ring.
 - **No runtime dependencies.** The site ships `vite`, `typescript` and
   `vitest` as devDependencies and nothing else. A boilerplate that arrives
   with a framework is a framework recommendation, and that is not what anybody

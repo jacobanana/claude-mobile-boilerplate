@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The same pull request with a review comment being written: the checks have passed, and the reply says the empty state still overlaps at 390, re-shoot after the fix. A Comment button waits below it.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:12</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,44)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <g class="s-blue-ic" transform="translate(330,44)"><circle cx="6" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="20" r="1.8"/></g>
+
+  <circle class="s-d-f" cx="24" cy="102" r="8"/>
+  <text class="s-d xs" x="40" y="106">sam-dev / orchard #128</text>
+
+  <text class="s-t lg b" x="16" y="146">Conversation</text>
+  <rect class="s-hair-f" x="16" y="160" width="328" height="1"/>
+
+  <!-- what it said when it handed the change over -->
+  <rect class="s-card" x="16" y="176" width="328" height="118" rx="14"/>
+  <circle class="s-avatar" cx="42" cy="206" r="15"/>
+  <text class="s-avatar-t md b" x="42" y="211" text-anchor="middle">C</text>
+  <text class="s-t sm b" x="68" y="203">claude</text>
+  <text class="s-f xs" x="122" y="203">· 2m</text>
+  <rect class="s-hair-f" x="30" y="224" width="300" height="1"/>
+  <text class="s-t sm" x="30" y="250">Shots attached, phone and desktop.</text>
+  <text class="s-t sm" x="30" y="272">Both widths clear the header now.</text>
+
+  <circle class="s-green-f" cx="30" cy="330" r="11"/>
+  <g class="s-check" transform="translate(24,324)"><path d="M2 6.5l3 3 5-6"/></g>
+  <text class="s-t sm" x="52" y="335">All checks have passed</text>
+  <rect class="s-hair-f" x="16" y="356" width="328" height="1"/>
+
+  <!-- the correction, before the merge rather than after it -->
+  <rect class="s-card" x="16" y="376" width="328" height="150" rx="14"/>
+  <circle class="s-avatar" cx="42" cy="406" r="15"/>
+  <text class="s-avatar-t md b" x="42" y="411" text-anchor="middle">S</text>
+  <text class="s-t sm b" x="68" y="403">sam-dev</text>
+  <rect class="s-hair-f" x="30" y="424" width="300" height="1"/>
+  <text class="s-t sm" x="30" y="450">the empty state still overlaps at</text>
+  <text class="s-t sm" x="30" y="472">390 — re-shoot after the fix.</text>
+  <rect class="s-caret" x="212" y="459" width="1.5" height="17"/>
+
+  <rect class="s-btn" x="204" y="546" width="140" height="44" rx="8"/>
+  <text class="s-btn-t sm b" x="274" y="573" text-anchor="middle">COMMENT</text>
+
+  <text class="s-f xs" x="16" y="622">Or reply in the chat session — it still has the context.</text>
+
+  <rect class="s-hair" x="0" y="672" width="360" height="1"/>
+  <rect class="s-tab-on" x="24" y="686" width="72" height="34" rx="17"/>
+  <g class="s-tab-ic-on" transform="translate(48,690)"><path d="M2 9l10-8 10 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-t xs" x="60" y="736" text-anchor="middle">Home</text>
+  <g class="s-tab-ic" transform="translate(138,690)"><path d="M2 12h6l2 4h4l2-4h6M2 12l3-9h14l3 9v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-d xs" x="150" y="736" text-anchor="middle">Inbox</text>
+  <g class="s-tab-ic" transform="translate(228,690)"><path d="M3 21l4-10 10-4-4 10zM17 3l4 4"/></g>
+  <text class="s-d xs" x="240" y="736" text-anchor="middle">Explore</text>
+  <g class="s-tab-ic" transform="translate(308,690)"><rect x="2" y="8" width="20" height="12" rx="6"/><circle cx="8" cy="14" r="1.6"/><circle cx="16" cy="14" r="1.6"/><path d="M12 8V4"/></g>
+  <text class="s-d xs" x="320" y="736" text-anchor="middle">Copilot</text>
+</svg>

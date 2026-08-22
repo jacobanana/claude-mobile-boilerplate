@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
-     aria-label="The same composer in workflow two: the issue holds the brief, so the message is one line — implement issue 42.">
+     aria-label="The same new session, and the same screen as workflow one: the only difference is the line in the composer, implement issue 42. The send button is lit.">
   <rect class="s-bg" width="360" height="740"/>
   <text class="s-t sm b" x="16" y="22">02:10</text>
   <g class="s-sb">
@@ -19,18 +19,13 @@
   <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
   <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
 
-  <text class="s-d sm" x="16" y="286">The brief, written down once</text>
-
-  <!-- the issue the one-liner points at -->
-  <rect class="s-card" x="16" y="300" width="328" height="158" rx="14"/>
-  <rect class="s-open" x="34" y="318" width="56" height="24" rx="12"/>
-  <text class="s-open-t xs b" x="62" y="334" text-anchor="middle">Open</text>
-  <text class="s-d xs" x="100" y="334">#42 opened 2 days ago</text>
-  <text class="s-t md b" x="34" y="366">Nav overlaps the header on iPhone</text>
-  <rect class="s-hair-f" x="34" y="380" width="292" height="1"/>
-  <text class="s-d sm" x="34" y="402">Evidence · the masthead is sticky and the</text>
-  <text class="s-d sm" x="34" y="420">section strip is not measured at 390px.</text>
-  <text class="s-d sm" x="34" y="438">Done when · both clear at 390 and 1440.</text>
+  <text class="s-d sm" x="16" y="286">Suggestions</text>
+  <rect class="s-card" x="16" y="300" width="328" height="46" rx="14"/>
+  <text class="s-f md" x="34" y="329">Create or update my CLAUDE.md file</text>
+  <rect class="s-card" x="16" y="356" width="328" height="46" rx="14"/>
+  <text class="s-f md" x="34" y="385">Search for a TODO comment and fix it</text>
+  <rect class="s-card" x="16" y="412" width="328" height="46" rx="14"/>
+  <text class="s-f md" x="34" y="441">Recommend areas to improve our tests</text>
 
   <circle class="s-card-s" cx="36" cy="546" r="21"/>
   <text class="s-d lg" x="36" y="553" text-anchor="middle">+</text>
@@ -38,10 +33,10 @@
   <circle class="s-d-f" cx="90" cy="546" r="8"/>
   <text class="s-t sm" x="106" y="551">sam-dev/orchard</text>
 
-  <!-- one line, because the issue is the brief -->
+  <!-- the whole brief, thumbed in -->
   <rect class="s-card" x="16" y="582" width="328" height="132" rx="18"/>
-  <text class="s-t mono md" x="34" y="616">implement issue 42</text>
-  <rect class="s-caret" x="164" y="602" width="1.5" height="17"/>
+  <text class="s-t md serif" x="34" y="614">implement issue 42</text>
+  <rect class="s-caret" x="152" y="600" width="1.5" height="17"/>
   <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
   <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
   <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>

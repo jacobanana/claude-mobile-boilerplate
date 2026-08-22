@@ -427,15 +427,16 @@ hr {
 }
 
 /* --- block diagram -------------------------------------------------------- */
-/* Five numbered nodes and the connector between them. Four to six words per
-   node: this is the first thing on the page, read before the reader has any
-   of the vocabulary, so a node that needs a second sentence is a node that
-   belongs in a section instead.
+/* Numbered nodes and the connector between them. Four to six words per node:
+   this is the first thing on the page, read before the reader has any of the
+   vocabulary, so a node that needs a second sentence is a node that belongs
+   in a section instead.
 
-   Two layouts, one markup. A chain down the page everywhere — which is how it
-   is read on the 390px phone this whole repo is about — and a row of five
-   only above 78rem, where the content column is 55rem wide and the diagram
-   can step outside the 40rem measure without overflowing it. */
+   A chain down the page at every width. It was a row above 78rem while there
+   were five nodes; six is a column of 9rem inside a 40rem measure, which
+   wraps every label and sets the descriptions one word per line. A diagram
+   that has to reach outside the column the rest of the page is set in is a
+   diagram with one node too many for that shape. */
 
 .bd {
   list-style: none;
@@ -486,6 +487,34 @@ hr {
 .bd a:hover .bd-hex { background: var(--accent); }
 .bd a:hover b { color: var(--accent-ink); }
 
+/* The optional steps. An unfilled hexagon rather than a filled one: the ring
+   is the outer hex and the inner one is paper, which is the only way to draw
+   an outline through a clip-path — a border on either element is clipped away
+   with the corners it was meant to trace. */
+.bd > li.opt .bd-hex { background: var(--rule-strong); }
+.bd > li.opt .bd-hex i { background: var(--paper); color: var(--ink-faint); }
+.bd > li.opt a b { color: var(--ink-soft); }
+.bd > li.opt a:hover .bd-hex i { color: var(--accent-ink); }
+.bd > li.opt a:hover b { color: var(--accent-ink); }
+
+/* Dotted, to say the same thing a third time — after the unfilled hex and the
+   dotted connector — for the reader who is scanning the labels only. Its own
+   class rather than `.bd em`, because the carousel captions mark the same
+   step optional and there is only one way that tag should look. */
+.opt-tag {
+  font: 600 9.5px/1 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-faint);
+  border: 1px dotted var(--rule-strong);
+  border-radius: 4px;
+  padding: 0.25em 0.4em;
+  margin-left: 0.35rem;
+  vertical-align: 0.12em;
+}
+
 /* The connector. top/bottom rather than a height, so it still reaches the next
    node when a label wraps and makes its own node taller than the hexagon. */
 .bd > li:not(:last-child)::after {
@@ -499,34 +528,20 @@ hr {
   background: var(--rule-strong);
 }
 
-@media (min-width: 78rem) {
-  .bd {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0;
-    width: 50rem;
-    align-items: start;
-  }
-  .bd a {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-    padding: 0 0.7rem;
-  }
-  .bd-hex { grid-column: 1; grid-row: 1; margin-bottom: 0.7rem; }
-  .bd a b { grid-column: 1; grid-row: 2; }
-  .bd a > span:not(.bd-hex) { grid-column: 1; grid-row: 3; font-size: 0.88em; }
+/* Both segments touching an optional node, so a step you can skip is a gap in
+   the line rather than a node with a note on it. :has() picks the segment
+   *into* the optional node; without it that one stays solid, which is a
+   duller diagram and not a broken one. */
+.bd > li.opt::after,
+.bd > li:has(+ .opt)::after {
+  background: repeating-linear-gradient(to bottom, var(--rule-strong) 0 4px, transparent 4px 9px);
+}
 
-  /* Starts clear of this node's hexagon and stops at the next one's, so the
-     line never paints over a shape — a ::after is painted after its own
-     node's content and would otherwise cover half of it. */
-  .bd > li:not(:last-child)::after {
-    top: 1.9rem;
-    bottom: auto;
-    left: calc(50% + 1.9rem);
-    width: calc(100% - 3.8rem);
-    height: 2px;
-    margin: 0;
-  }
+/* Tighter at a desk, where the six steps fit on one screen and should read
+   as one block rather than a list you scroll. */
+@media (min-width: 60rem) {
+  .bd { gap: 1.1rem; }
+  .bd > li:not(:last-child)::after { bottom: -1.2rem; }
 }
 
 /* --- box diagrams --------------------------------------------------------- */
@@ -590,6 +605,10 @@ hr {
 }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chip {
+  /* inline-block, not the span's default inline: the chip is also used on its
+     own inside a <dt>, where an inline box ignores its own vertical padding
+     and sits on the text baseline half-drawn. */
+  display: inline-block;
   font: 500 12px/1 var(--mono);
   padding: 0.32rem 0.5rem;
   border-radius: 5px;
@@ -597,6 +616,15 @@ hr {
   border: 1px solid var(--rule);
   color: var(--ink-soft);
 }
+/* The one that means "you have to change this", against the two that mean
+   "leave it alone". Same shape, so the difference is only the colour that
+   already means the accent everywhere else on the page. */
+.chip.accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
 .gate-note {
   display: block;
   margin: 0.5rem 0 0;
@@ -878,6 +906,11 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-card-s { fill: var(--dev-card); stroke: var(--dev-line); }
 .screen svg .s-sunk,
 .screen svg .s-chip { fill: var(--dev-sunk); }
+/* Your own message in a Claude session. Its own name rather than .s-card,
+   because it is the one thing in a transcript that gets a background: the
+   agent's reply is plain text at the full width, and drawing them the same
+   is what made the old screen unreadable as a conversation. */
+.screen svg .s-bubble { fill: var(--dev-card); }
 .screen svg .s-hair { fill: var(--dev-line); }
 .screen svg .s-hair-f { fill: var(--dev-line); opacity: 0.7; }
 .screen svg .s-outline { fill: none; stroke: var(--dev-line); }
@@ -915,6 +948,15 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-send-ic { stroke: var(--dev-on-solid); stroke-width: 2; }
 
 .screen svg .s-btn { fill: var(--dev-btn); }
+/* On top of an --dev-btn shape, so it takes the button's own ink rather than
+   --dev-on-solid: that button is near-black in light mode and near-white in
+   dark, and a white glyph disappears into one of them. */
+.screen svg .s-btn-ic {
+  fill: none;
+  stroke: var(--dev-btn-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
 .screen svg .s-btn-t { fill: var(--dev-btn-ink); }
 .screen svg .s-avatar { fill: var(--accent); }
 .screen svg .s-avatar-t { fill: var(--dev-on-solid); }
@@ -936,6 +978,90 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-shot-bar { fill: var(--dev-line); }
 .screen svg .s-shot-line { fill: var(--dev-line); }
 .screen svg .s-shot-block { fill: var(--dev-line); opacity: 0.6; }
+
+/* The tap ring: where the caption is telling you to put your thumb. Drawn by
+   screens.ts from the placeholder's data-tap, in the drawing's own viewBox
+   units, so the same illustration can point at a different control in a
+   different step. */
+.screen svg .s-tap-ring {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+/* A second copy of the same box, scaled about its own centre. transform-box:
+   fill-box is what makes "its own centre" mean the rect rather than the
+   740px-tall canvas it sits on. */
+.screen svg .s-tap-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tap-pulse 2.4s ease-out infinite;
+}
+@keyframes tap-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen svg .s-tap-halo { animation: none; opacity: 0.3; transform: none; }
+}
+
+/* --- tabs ----------------------------------------------------------------- */
+/* Same bargain as the carousel: with no script every panel is on the page,
+   under its own <h3>, and the strip below simply does not exist. tabs.ts adds
+   the buttons and hides all but one. */
+
+.tabs { margin: 1.75rem 0 2.5rem; }
+
+.tablist {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  border-radius: 999px;
+  /* Three labels at 390px are wider than the phone; scrolling the strip beats
+     wrapping it into a second row that moves the panel down half a screen. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tablist::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 1 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+/* The inset ring, not just the lighter fill: in dark mode --paper-raised is
+   barely a shade off the strip behind it, and a selected tab that is only a
+   shade is a selected tab nobody can find. */
+.tab[aria-selected="true"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), inset 0 0 0 1px var(--rule-strong);
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* The panel is focusable so the arrow keys can reach the carousel inside it;
+   it should not therefore grow a ring of its own on a mouse click. */
+.tab-panel:focus { outline: none; }
+.tab-panel > :first-child { margin-top: 0; }
+
+/* Only once enhanced: the heading is the panel's label when there are no
+   buttons, and the first thing the buttons make redundant when there are. */
+.tabs.is-enhanced .tab-panel > h3 {
+  margin-top: 0;
+  font-size: 1em;
+}
 
 /* --- the workflow carousel ------------------------------------------------ */
 /* Useful before the script runs: an overflowing row of screens that a touch
@@ -1069,21 +1195,6 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 @media (min-width: 60rem) {
   .carousel { --frame-w: 258px; }
 }
-
-/* --- two screens, side by side -------------------------------------------- */
-/* The workflow-2 comparison: the same composer twice, and the only difference
-   is what is typed in it. Which is the entire point of that section. */
-
-.duo {
-  display: grid;
-  gap: 1.75rem;
-  margin: 2rem 0 2.5rem;
-}
-@media (min-width: 34rem) {
-  .duo { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-}
-.duo > div { max-width: 250px; width: 100%; margin: 0 auto; }
-.duo .frame-cap { margin-top: 0.8rem; }
 
 /* --- footer --------------------------------------------------------------- */
 
