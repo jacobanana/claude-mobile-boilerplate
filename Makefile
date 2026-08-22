@@ -1,6 +1,15 @@
-# One entry point per verb — the same commands a human types and an agent
-# types. A verb that only exists in someone's shell history is a verb that
+# One entry point per verb — the same words a human types, an agent types and
+# CI runs. A verb that only exists in someone's shell history is a verb that
 # gets re-derived, differently, in every session.
+#
+# Nothing in the mobile loop depends on this file: the hooks and the skills
+# call scripts/*.sh by path, because a hook cannot rely on make being
+# installed. It exists so that a session at a desk and a run in CI reach those
+# same scripts by the same name you do — and so that `make` on its own is the
+# one file a newcomer reads to learn what this repository can do.
+#
+# Every target is one line that shells out. The script stays the truth; make
+# only gives it a name.
 .DEFAULT_GOAL := help
 
 .PHONY: help install ready dev build preview stop checks test typecheck shots clean
@@ -54,7 +63,8 @@ shots:
 
 # --- Quality -----------------------------------------------------------------
 
-# The same script the commit hook and CI run. There is no second list.
+# The same script the commit hook runs on a phone, reached here by the name
+# CI uses. There is no second list.
 checks:
 	bash scripts/checks.sh
 

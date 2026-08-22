@@ -1,8 +1,10 @@
 # The fast gate, shared by every pipeline via workflow_call.
 #
-# It runs scripts/checks.sh — the same script the Claude commit hook runs and
-# the same script `make checks` runs. One home for the command list is the
-# only reason a branch that was green on a phone is green here too.
+# The steps are `make` targets rather than a second list of commands.
+# `make checks` is the verb the Claude commit hook runs inside a phone
+# session and the verb you type at your desk, so a green tick here means the
+# same thing it meant in both of those places. One home for the command list
+# is the only reason a branch that was green on a phone is green here too.
 name: Checks (reusable)
 
 on:
@@ -20,11 +22,17 @@ jobs:
           node-version: 22
           cache: npm
 
+      # The one step that is not `make install`: CI wants the lockfile
+      # honoured exactly, and a lockfile that has drifted from package.json to
+      # fail here rather than be silently resolved into something nobody has
+      # run.
       - name: Install dependencies
         run: npm ci
 
+      # Two steps rather than one, so the Actions UI names which of them went
+      # red before anybody opens a log.
       - name: Checks (typecheck + unit tests)
-        run: bash scripts/checks.sh
+        run: make checks
 
       - name: Build
-        run: npm run build
+        run: make build

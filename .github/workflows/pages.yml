@@ -33,7 +33,7 @@ jobs:
       # vite.config.ts sets base './', so this build is correct at
       # /<repo>/ on github.io, at a custom domain, and at / locally —
       # with no per-target configuration and no repository name anywhere.
-      - run: npm run build
+      - run: make build
 
       - uses: actions/configure-pages@v5
         with:
