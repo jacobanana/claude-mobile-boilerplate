@@ -728,9 +728,16 @@ ul.tight li { margin-bottom: 0.35rem; }
 .copy:hover { color: var(--ink); border-color: var(--ink-faint); }
 .copy.is-done { color: var(--accent); border-color: var(--accent); }
 
-/* A code block with no head: the button floats in the corner instead. */
-pre.plain { position: relative; }
+/* A code block with no head: the button floats in the corner instead — so the
+   block reserves the room rather than letting the first line run underneath
+   it, which is the line most worth reading. */
+pre.plain { position: relative; padding-right: 5rem; }
 pre.plain > .copy { position: absolute; top: 0.5rem; right: 0.5rem; }
+
+/* A prompt is prose with a URL in it, not code, so it wraps. One scroll, one
+   axis: a line whose end is off the right edge is one nobody copies with any
+   confidence that they got all of it. */
+pre.prompt code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 pre {
   margin: 0;

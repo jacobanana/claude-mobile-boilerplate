@@ -65,7 +65,7 @@ fine.
 - `src/nav.ts` — table of contents, scrollspy, the mobile nav, and the
   progress rail: a fill bound to scroll position and a marker on the current
   section.
-- `src/copy.ts` — copy-to-clipboard on code blocks.
+- `src/copy.ts` — copy-to-clipboard on every code block, `pre.plain` included.
 - `index.html` — all of the prose. Content is HTML because it is content;
   TypeScript is for behaviour.
 - `scripts/`, `.claude/`, `.github/`, `Makefile` — the boilerplate itself, and

@@ -19,6 +19,7 @@ This repo is those files, and the site that explains them is built with them.
 | `.claude/hooks/session-start.sh` | Prepares a fresh container in the background before the first prompt is answered. |
 | `.claude/hooks/commit-checks.sh` | Denies `git commit` until the checks pass, with the failure report attached. |
 | `.claude/skills/app-screenshots/` | Photographs the running app at phone and desktop widths. |
+| `.claude/skills/adopt-loop/` | Installs all of the above into an existing repo, adapted to the stack that is actually there. |
 | `scripts/await_ready.sh` | Blocks until the environment is ready; returns instantly when it is. |
 | `scripts/start_app.sh` | The one entry point to a running app, idempotent and detached. |
 | `scripts/checks.sh` | The fast gate. One home, shared by the hook, CI and `make checks`. |
