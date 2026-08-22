@@ -790,65 +790,102 @@
     </section>
 
     <!-- ================================================================== -->
+    <!-- Two ways in, and they are not a procedure and a shorter procedure:
+         one is a message you send, the other is the parts list of what that
+         message installs. Stacked as chapters under their own <h3>, because
+         alternatives on this page are never a tab strip. -->
     <section id="adapt">
       <h2 data-short="Use it">Using this in your repo</h2>
-      <p class="section-note">Send one prompt and it adapts itself. Or copy the tree and do the four files by hand.</p>
+      <p class="section-note">Send it a prompt, or read what that prompt is going to do. Only one of them is work.</p>
 
       <p>
         This repository is a <strong>deliberately simple example</strong>: a
         static site, built by Vite, published to GitHub Pages. No server, no
         database, no secrets — which is exactly why it fits on one page, and
-        exactly why four of its files will not fit your project.
+        exactly why four of its files will not fit your project. Adopting the
+        loop is mostly those four.
       </p>
-
-      <h3>Send it a prompt</h3>
 
       <p>
-        Nothing to install, nothing to clone first. Open a Claude session in
-        <em>your</em> repository — from the phone is fine — and send this:
+        There is a skill that does that adapting for you, and there is what it
+        is doing. Take either one:
       </p>
 
-      <pre class="plain prompt"><code>Read https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplate/main/.claude/skills/adopt-loop/SKILL.md and follow it in this repo.</code></pre>
+      <dl class="pairs">
+        <div>
+          <dt><a href="#adopt-skill">Send it a prompt</a></dt>
+          <dd>You want the loop running in your repo this afternoon. One message, sent from inside your project — the phone is fine. It reads the repo before it copies anything and ends on a pull request you review.</dd>
+        </div>
+        <div>
+          <dt><a href="#adopt-parts">Or see what it is made of</a></dt>
+          <dd>You want to know what you are adopting before you adopt it: which pieces are machinery that copies over untouched, which four are about your stack, and the two lines that decide whether the gate works at all.</dd>
+        </div>
+      </dl>
 
-      <p>
-        That file is the <code>adopt-loop</code> skill, and it is written to be
-        run against a repository it has never seen. It reads what is here
-        before it copies anything: the manifests, the directories your commits
-        actually touch, the checks CI already runs. Then it clones this repo to
-        a temp directory, proposes the copy file by file, and rewrites the four
-        that are about your stack rather than about this one.
-      </p>
+      <div class="chapters">
 
-      <ul class="tight">
-        <li>It never overwrites a file you already have — it shows you the diff and asks.</li>
-        <li>It proves the gate red as well as green, because a gate never seen fail is not known to be a gate.</li>
-        <li>It tests the commit filter against paths your repo has really committed. That is the step that catches a hook written for somebody else's layout.</li>
-        <li>It ends on a branch and a pull request, so what it did is a diff you read rather than a transcript you scroll.</li>
-      </ul>
+        <div class="chapter" id="adopt-skill">
+          <h3>Send it a prompt</h3>
 
-      <p>
-        If you would rather have it to hand — the same skill, in your repo, so
-        you can say <em>“adopt the loop here”</em> in any session:
-      </p>
+          <p>
+            Nothing to install, nothing to clone first. Open a Claude session in
+            <em>your</em> repository — from the phone is fine — and send this:
+          </p>
 
-      <pre class="plain" data-lang="bash"><code>mkdir -p .claude/skills/adopt-loop
+          <pre class="plain prompt"><code>Read https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplate/main/.claude/skills/adopt-loop/SKILL.md and follow it in this repo.</code></pre>
+
+          <p>
+            That file is the <code>adopt-loop</code> skill, and it is written to be
+            run against a repository it has never seen. It reads what is here
+            before it copies anything: the manifests, the directories your commits
+            actually touch, the checks CI already runs. Then it clones this repo to
+            a temp directory, proposes the copy file by file, and rewrites the four
+            that are about your stack rather than about this one.
+          </p>
+
+          <ul class="tight">
+            <li>It never overwrites a file you already have — it shows you the diff and asks.</li>
+            <li>It proves the gate red as well as green, because a gate never seen fail is not known to be a gate.</li>
+            <li>It tests the commit filter against paths your repo has really committed. That is the step that catches a hook written for somebody else's layout.</li>
+            <li>It ends on a branch and a pull request, so what it did is a diff you read rather than a transcript you scroll.</li>
+          </ul>
+
+          <p>
+            If you would rather have it to hand — the same skill, in your repo, so
+            you can say <em>“adopt the loop here”</em> in any session:
+          </p>
+
+          <pre class="plain" data-lang="bash"><code>mkdir -p .claude/skills/adopt-loop
 curl -fsSL https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplate/main/.claude/skills/adopt-loop/SKILL.md \
   -o .claude/skills/adopt-loop/SKILL.md</code></pre>
 
-      <details class="file">
-        <summary>.claude/skills/adopt-loop/SKILL.md — what it will do</summary>
-        <div class="code" data-file=".claude/skills/adopt-loop/SKILL.md"></div>
-      </details>
+          <details class="file">
+            <summary>.claude/skills/adopt-loop/SKILL.md — what it will do</summary>
+            <div class="code" data-file=".claude/skills/adopt-loop/SKILL.md"></div>
+          </details>
 
-      <p class="hero-note">
-        It is not one of <a href="#skills">the three skills</a> — those are the
-        loop. This one runs once, before there is a loop, and can be deleted
-        afterwards.
-      </p>
+          <p class="hero-note">
+            It is not one of <a href="#skills">the three skills</a> — those are the
+            loop. This one runs once, before there is a loop, and can be deleted
+            afterwards.
+          </p>
+        </div>
 
-      <h3>Or do it by hand</h3>
+        <div class="chapter" id="adopt-parts">
+          <h3>Or see what it is made of</h3>
 
-      <pre class="tree"><code><b>your-project/</b>
+          <p>
+            Not a second set of instructions — the skill above does every step of
+            it, and doing it by hand buys you nothing except the reading. This is
+            the reading: the parts, and which of them can possibly be wrong. Worth
+            ten minutes either before you run the skill or while you review the
+            pull request it opens, because you are the one who has to say whether
+            those four files describe your project.
+          </p>
+
+          <h4>What ends up in the repo</h4>
+
+          <pre class="tree"><code><b>your-project/</b>
 ├── <b>CLAUDE.md</b>          <i>← write this</i>
 ├── <b>Makefile</b>          <i>← optional</i>
 ├── <b>.claude/</b>
@@ -874,125 +911,134 @@ curl -fsSL https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplat
 │   └── pull_request_template.md
 └── <b>src/</b> <i>… your app</i></code></pre>
 
-      <h3>The four files that are about your project</h3>
+          <h4>Four of those files are about your project</h4>
 
-      <p>
-        Everything else in that tree is machinery, and copies over unchanged.
-        These are the ones that describe <em>your</em> stack — each explained
-        in the section it belongs to.
-      </p>
+          <p>
+            Everything else in that tree is machinery, and copies over unchanged.
+            These are the ones that describe <em>your</em> stack — each explained
+            in the section it belongs to.
+          </p>
 
-      <dl class="pairs">
-        <div>
-          <dt><code>scripts/checks.sh</code> <span class="chip accent">adapt</span></dt>
-          <dd>Two <code>run</code> lines — your fast checks, the ones CI already trusts. Nothing that needs a database, a browser or a minute. <a href="#hooks">Enforcing the gate</a>.</dd>
-        </div>
-        <div>
-          <dt><code>commit-checks.sh</code> — the filter <span class="chip accent">adapt</span></dt>
-          <dd>One <code>grep</code>, and the only line in the hook that is about your layout. Get it wrong and the gate fails <em>open</em> — see below.</dd>
-        </div>
-        <div>
-          <dt><code>scripts/start_app.sh</code> <span class="chip accent">adapt</span></dt>
-          <dd>Its <code>prepare()</code> is your install, your migrations and your seed data; the URL it polls is where your app answers. <a href="#hooks">Getting the container ready</a>.</dd>
-        </div>
-        <div>
-          <dt><code>pages.yml</code> <span class="chip accent">adapt</span></dt>
-          <dd>The deploy job in <code>.github/workflows/</code>, and only that job — its two neighbours there just call the gate. <a href="#deploy">What to swap it for</a>.</dd>
-        </div>
-        <div>
-          <dt><code>CLAUDE.md</code> <span class="chip accent">write</span></dt>
-          <dd>The one file with no starting point in the tree, because it is the one that is only about your project. Below.</dd>
-        </div>
-      </dl>
+          <dl class="pairs">
+            <div>
+              <dt><code>scripts/checks.sh</code> <span class="chip accent">adapt</span></dt>
+              <dd>Two <code>run</code> lines — your fast checks, the ones CI already trusts. Nothing that needs a database, a browser or a minute. <a href="#hooks">Enforcing the gate</a>.</dd>
+            </div>
+            <div>
+              <dt><code>commit-checks.sh</code> — the filter <span class="chip accent">adapt</span></dt>
+              <dd>One <code>grep</code>, and the only line in the hook that is about your layout. Get it wrong and the gate fails <em>open</em> — see below.</dd>
+            </div>
+            <div>
+              <dt><code>scripts/start_app.sh</code> <span class="chip accent">adapt</span></dt>
+              <dd>Its <code>prepare()</code> is your install, your migrations and your seed data; the URL it polls is where your app answers. <a href="#hooks">Getting the container ready</a>.</dd>
+            </div>
+            <div>
+              <dt><code>pages.yml</code> <span class="chip accent">adapt</span></dt>
+              <dd>The deploy job in <code>.github/workflows/</code>, and only that job — its two neighbours there just call the gate. <a href="#deploy">What to swap it for</a>.</dd>
+            </div>
+            <div>
+              <dt><code>CLAUDE.md</code> <span class="chip accent">write</span></dt>
+              <dd>The one file with no starting point in the tree, because it is the one that is only about your project. Below.</dd>
+            </div>
+          </dl>
 
-      <h3>The two hooks are reusable. Two lines of them are not.</h3>
+          <h4>The two hooks are reusable. Two lines of them are not.</h4>
 
-      <p>
-        Both hooks copy over whole — the payload parsing, the
-        <code>git commit</code> regex that also catches a commit chained after
-        a <code>cd</code>, the detached background run, the JSON that hands a
-        failure report back as the reason a tool call was denied. None of that
-        knows anything about a stack. Two spots do.
-      </p>
+          <p>
+            Both hooks copy over whole — the payload parsing, the
+            <code>git commit</code> regex that also catches a commit chained after
+            a <code>cd</code>, the detached background run, the JSON that hands a
+            failure report back as the reason a tool call was denied. None of that
+            knows anything about a stack. Two spots do, and they are the two the
+            skill stops and asks you about.
+          </p>
 
-      <p>
-        <strong>The filter in <code>commit-checks.sh</code></strong>, which
-        decides whether a commit is worth checking at all. Here it names one
-        Vite site's paths:
-      </p>
+          <p>
+            <strong>The filter in <code>commit-checks.sh</code></strong>, which
+            decides whether a commit is worth checking at all. Here it names one
+            Vite site's paths:
+          </p>
 
-      <div class="code" data-file=".claude/hooks/commit-checks.sh" data-from="# Nothing this gate can check" data-to="|| exit 0"></div>
+          <div class="code" data-file=".claude/hooks/commit-checks.sh" data-from="# Nothing this gate can check" data-to="|| exit 0"></div>
 
-      <p>
-        Carried into another layout, that line does not error — it stops
-        matching. <code>frontend/src/App.tsx</code>,
-        <code>app/models/user.py</code> and
-        <code>packages/web/src/App.tsx</code> all miss <code>^src/</code>, so
-        the hook exits 0, the commit goes through, and nothing anywhere says
-        the gate did not run. On a repo with two stacks the filter should not
-        be a skip at all but a routing decision — which half changed, and
-        therefore which half to check:
-      </p>
+          <p>
+            Carried into another layout, that line does not error — it stops
+            matching. <code>frontend/src/App.tsx</code>,
+            <code>app/models/user.py</code> and
+            <code>packages/web/src/App.tsx</code> all miss <code>^src/</code>, so
+            the hook exits 0, the commit goes through, and nothing anywhere says
+            the gate did not run. On a repo with two stacks the filter should not
+            be a skip at all but a routing decision — which half changed, and
+            therefore which half to check:
+          </p>
 
-      <pre class="plain" data-lang="bash"><code>scopes=()
+          <pre class="plain" data-lang="bash"><code>scopes=()
 grep -Eq '\.py$|^pyproject\.toml$' &lt;&lt;&lt;"$changed" &amp;&amp; scopes+=(backend)
 grep -q '^frontend/' &lt;&lt;&lt;"$changed" &amp;&amp; scopes+=(frontend)
 [[ ${#scopes[@]} -eq 0 ]] &amp;&amp; exit 0
 report=$(scripts/checks.sh "${scopes[@]}") &amp;&amp; exit 0</code></pre>
 
-      <p>
-        <strong>The two strings in <code>session-start.sh</code></strong>, which
-        are the hook's actual payload: a sentence placed in the model's context
-        before the first prompt. One names what the wait is for
-        (<code>npm install</code>, or <code>Postgres, uv sync, migrations, dev
-        users, API types</code>); the other names the commands to wait for and
-        the failure not to debug — a missing module, or a TS2307 cascade. A
-        sentence there that describes a different project is worse than no
-        hook, because it will be believed.
-      </p>
+          <p>
+            <strong>The two strings in <code>session-start.sh</code></strong>, which
+            are the hook's actual payload: a sentence placed in the model's context
+            before the first prompt. One names what the wait is for
+            (<code>npm install</code>, or <code>Postgres, uv sync, migrations, dev
+            users, API types</code>); the other names the commands to wait for and
+            the failure not to debug — a missing module, or a TS2307 cascade. A
+            sentence there that describes a different project is worse than no
+            hook, because it will be believed.
+          </p>
 
-      <p class="hero-note">
-        Both of these are step 4 of the skill above, and both end in a command
-        that proves the result — the filter run against paths your repo has
-        really committed, the hook timed to check it still returns in seconds.
-      </p>
+          <p class="hero-note">
+            Both of these are step 4 of the skill, and both end in a command that
+            proves the result — the filter run against paths your repo has really
+            committed, the hook timed to check it still returns in seconds.
+          </p>
 
-      <h3>The one you write yourself</h3>
+          <h4>The one you write yourself</h4>
 
-      <p>
-        <code>CLAUDE.md</code> answers the questions you are not there to
-        answer. What the project is, the map, the commands, and the
-        conventions people get wrong twice. Above all the line that says when
-        to just build and when to ask — without it the default is to ask, and
-        you are on a train.
-      </p>
+          <p>
+            <code>CLAUDE.md</code> answers the questions you are not there to
+            answer. What the project is, the map, the commands, and the
+            conventions people get wrong twice. Above all the line that says when
+            to just build and when to ask — without it the default is to ask, and
+            you are on a train.
+          </p>
 
-      <details class="file">
-        <summary>template/CLAUDE.md — an annotated skeleton</summary>
-        <div class="code" data-file="template/CLAUDE.md"></div>
-      </details>
+          <details class="file">
+            <summary>template/CLAUDE.md — an annotated skeleton</summary>
+            <div class="code" data-file="template/CLAUDE.md"></div>
+          </details>
 
-      <h3>The order to do it in</h3>
+          <h4>If you would rather add it a piece at a time</h4>
 
-      <ol>
-        <li><strong>The gate.</strong> Worth having with no agent involved; everything else refers to it.</li>
-        <li><strong><a href="#hooks">The hooks.</a></strong> A dozen lines of JSON. Turns the gate from an instruction into a fact.</li>
-        <li><strong>The startup scripts</strong>, the first time a session wastes ten minutes on a missing dependency.</li>
-        <li><strong><code>CLAUDE.md</code></strong>, shortest useful version. The rest fills itself in.</li>
-        <li><strong>The screenshots skill</strong>, the first time you review a UI change on a phone and can't tell.</li>
-        <li><strong>Issue templates last</strong>, once you know which headings you keep repeating.</li>
-      </ol>
+          <p>
+            Nothing here has to arrive together, and this is the order by value —
+            each step is worth having on its own, before the next one exists.
+          </p>
 
-      <p>
-        Then <a href="#make">the Makefile</a>, whenever you next work at a
-        desk. It is not part of the loop; it is how you and CI reach the same
-        scripts the session reaches:
-      </p>
+          <ol>
+            <li><strong>The gate.</strong> Worth having with no agent involved; everything else refers to it.</li>
+            <li><strong><a href="#hooks">The hooks.</a></strong> A dozen lines of JSON. Turns the gate from an instruction into a fact.</li>
+            <li><strong>The startup scripts</strong>, the first time a session wastes ten minutes on a missing dependency.</li>
+            <li><strong><code>CLAUDE.md</code></strong>, shortest useful version. The rest fills itself in.</li>
+            <li><strong>The screenshots skill</strong>, the first time you review a UI change on a phone and can't tell.</li>
+            <li><strong>Issue templates last</strong>, once you know which headings you keep repeating.</li>
+          </ol>
 
-      <pre class="plain" data-lang="bash"><code>make install
+          <p>
+            Then <a href="#make">the Makefile</a>, whenever you next work at a
+            desk. It is not part of the loop; it is how you and CI reach the same
+            scripts the session reaches:
+          </p>
+
+          <pre class="plain" data-lang="bash"><code>make install
 make dev        # http://127.0.0.1:5173
 make checks     # the gate — silence is the pass
 make shots      # phone + desktop widths</code></pre>
+        </div>
+
+      </div>
 
       <div class="callout bite">
         <p class="callout-title">The one thing not to skip</p>
