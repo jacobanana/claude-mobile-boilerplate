@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Claude mobile workflow</title>
-  <meta name="description" content="A boilerplate for driving a repository from a phone: one loop, two ways in, three skills, and the dozen files that make them work." />
+  <meta name="description" content="A boilerplate for development without a laptop: one loop, two ways in, three skills, and the dozen files that make them work." />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <meta property="og:title" content="The Claude mobile workflow" />
@@ -31,19 +31,13 @@
 
     <div class="hero">
       <p class="eyebrow">A boilerplate</p>
-      <h1>Driving a repository from a phone</h1>
+      <h1>Development without a laptop</h1>
 
       <ul class="lede-list">
         <li>Type the task into the Claude app. Put the phone away.</li>
         <li>A pull request comes back — with screenshots.</li>
         <li>Read it, merge it. Merging deploys.</li>
       </ul>
-
-      <p class="hero-note">
-        This page is built with the boilerplate it describes: every file
-        listing is read out of the real file at build time, so the page can't
-        drift from the repo.
-      </p>
     </div>
 
     <!-- ================================================================== -->
@@ -192,17 +186,6 @@
 
             </div>
           </div>
-
-          <p>Use it when you can say the task in a sentence — which is most of them.</p>
-
-          <p>
-            <strong>Attach a screenshot for anything visual.</strong> The
-            <code>+</code> in the composer takes one from the camera roll.
-            Describing which element is wrong costs a paragraph and still
-            leaves it guessing; the picture settles it, and the sentence says
-            what to do about it. Optional, and the one part of this loop a
-            phone is better at than a laptop.
-          </p>
         </div>
 
         <div class="tab-panel" data-tab="From an issue">
@@ -266,77 +249,9 @@
 
             </div>
           </div>
-
-          <p>Worth the extra step when the thinking is worth keeping, the work is bigger than one session, or someone else might pick it up.</p>
-
-          <p>
-            <strong>One keyword per issue, one per line.</strong>
-            <code>Closes #42, #43</code> links the first and silently drops the
-            second — which is how a board looks half-done a fortnight later.
-          </p>
         </div>
 
       </div>
-
-      <h3>Writing the issue with Claude, not before it</h3>
-
-      <p>You don't have to know what the issue says before you open the chat.</p>
-
-      <div class="flow">
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Describe the smell, not the fix</b>
-          <p><em>“The settings screen feels wrong on mobile — have a look and tell me what's actually going on.”</em></p>
-        </div>
-        <div class="flow-step">
-          <span class="actor">Agent</span>
-          <b>It reads the code and answers</b>
-          <p>Grounded in the real files, because it is in the repository.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>Push back until the shape is right</b>
-          <p>Narrow it, drop half of it, decide the order. The <a href="#skills"><code>grilling</code> skill</a> does this to you properly.</p>
-        </div>
-        <div class="flow-step">
-          <span class="actor you">You</span>
-          <b>“Capture this as a GitHub issue.”</b>
-          <p>Ask for several when it's bigger — one issue should be one session's work.</p>
-        </div>
-      </div>
-
-      <p class="hero-note">
-        Read the issue before firing a session at it. It is the whole brief,
-        and the container that gets it has never seen your conversation.
-      </p>
-
-      <h3>Giving feedback</h3>
-
-      <p>Two places. Both reach the agent — use whichever you're already looking at.</p>
-
-      <dl class="pairs">
-        <div>
-          <dt>In the chat session</dt>
-          <dd>Keeps going with everything it already knows loaded. Cheapest while the session is live — a screenshot that looks wrong is cheapest to fix in the turn it arrives.</dd>
-        </div>
-        <div>
-          <dt>As a comment on the PR</dt>
-          <dd>Works later, from anywhere, and stays attached to the change. Best once the session is done, or when someone else is reviewing.</dd>
-        </div>
-      </dl>
-
-      <details class="file">
-        <summary>.github/ISSUE_TEMPLATE/task.md — one session's work</summary>
-        <div class="code" data-file=".github/ISSUE_TEMPLATE/task.md"></div>
-      </details>
-      <details class="file">
-        <summary>.github/ISSUE_TEMPLATE/epic.md — work that spans several issues</summary>
-        <div class="code" data-file=".github/ISSUE_TEMPLATE/epic.md"></div>
-      </details>
-      <details class="file">
-        <summary>.github/pull_request_template.md</summary>
-        <div class="code" data-file=".github/pull_request_template.md"></div>
-      </details>
     </section>
 
     <!-- ================================================================== -->
@@ -370,15 +285,6 @@
           <dd>None of the above makes a session <em>useful</em>. Preparing itself, refusing to commit red and photographing its own work are a dozen files you copy in.</dd>
         </div>
       </dl>
-
-      <div class="callout bite">
-        <p class="callout-title">Check it before you need it</p>
-        <p>
-          Start a session against the repo and ask <em>“what does this project
-          do?”</em>. If it answers from your actual files, steps 1–4 are done.
-          Finding that out on a platform, one-handed, is the expensive version.
-        </p>
-      </div>
     </section>
 
     <!-- ================================================================== -->
@@ -406,13 +312,6 @@
           <div class="chips"><span class="chip">explain PR 42</span></div>
         </div>
       </div>
-
-      <p>
-        A skill is a folder under <code>.claude/skills/</code> with a
-        <code>SKILL.md</code> in it: instructions the agent loads when the
-        moment matches, rather than carrying in every session. These three
-        cover where a phone-driven loop falls over.
-      </p>
 
       <div class="tabs" data-tabs="skill" aria-label="The three skills">
 
@@ -816,14 +715,6 @@ make shots      # phone + desktop widths</code></pre>
         </p>
       </div>
     </section>
-
-    <footer class="foot">
-      <p>
-        Every listing on this page is read out of the real file at build time —
-        see <code>src/content/files.ts</code>. The repository is the
-        boilerplate; this page is what it looks like running.
-      </p>
-    </footer>
 
   </main>
 </div>
