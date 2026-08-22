@@ -35,8 +35,8 @@
 
   <!-- the whole brief, thumbed in -->
   <rect class="s-card" x="16" y="582" width="328" height="132" rx="18"/>
-  <text class="s-t md" x="34" y="614">The nav overlaps the header on</text>
-  <text class="s-t md" x="34" y="636">iPhone — fix it.</text>
+  <text class="s-t md serif" x="34" y="614">The nav overlaps the header on</text>
+  <text class="s-t md serif" x="34" y="636">iPhone — fix it.</text>
   <rect class="s-caret" x="132" y="622" width="1.5" height="17"/>
   <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
   <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>

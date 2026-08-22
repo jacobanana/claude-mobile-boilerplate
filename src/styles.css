@@ -906,6 +906,11 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-card-s { fill: var(--dev-card); stroke: var(--dev-line); }
 .screen svg .s-sunk,
 .screen svg .s-chip { fill: var(--dev-sunk); }
+/* Your own message in a Claude session. Its own name rather than .s-card,
+   because it is the one thing in a transcript that gets a background: the
+   agent's reply is plain text at the full width, and drawing them the same
+   is what made the old screen unreadable as a conversation. */
+.screen svg .s-bubble { fill: var(--dev-card); }
 .screen svg .s-hair { fill: var(--dev-line); }
 .screen svg .s-hair-f { fill: var(--dev-line); opacity: 0.7; }
 .screen svg .s-outline { fill: none; stroke: var(--dev-line); }
