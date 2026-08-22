@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
-     aria-label="The same new session with the task typed into the composer: the nav overlaps the header on iPhone, fix it. The send button is lit.">
+     aria-label="The same new session with the brief in the composer: a screenshot attached as a thumbnail with a dismiss button on its corner, and under it the typed sentence, the nav overlaps the header on iPhone, fix it. The send button is lit.">
   <rect class="s-bg" width="360" height="740"/>
   <text class="s-t sm b" x="16" y="22">02:10</text>
   <g class="s-sb">
@@ -19,25 +19,29 @@
   <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
   <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
 
-  <text class="s-d sm" x="16" y="286">Suggestions</text>
-  <rect class="s-card" x="16" y="300" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="329">Create or update my CLAUDE.md file</text>
-  <rect class="s-card" x="16" y="356" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="385">Search for a TODO comment and fix it</text>
-  <rect class="s-card" x="16" y="412" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="441">Recommend areas to improve our tests</text>
+  <!-- No suggestions: the app drops them the moment there is anything in the
+       composer, and here there are two things in it. -->
 
-  <circle class="s-card-s" cx="36" cy="546" r="21"/>
-  <text class="s-d lg" x="36" y="553" text-anchor="middle">+</text>
-  <rect class="s-card" x="66" y="525" width="278" height="42" rx="21"/>
-  <circle class="s-d-f" cx="90" cy="546" r="8"/>
-  <text class="s-t sm" x="106" y="551">sam-dev/orchard</text>
+  <circle class="s-card-s" cx="36" cy="478" r="21"/>
+  <text class="s-d lg" x="36" y="485" text-anchor="middle">+</text>
+  <rect class="s-card" x="66" y="457" width="278" height="42" rx="21"/>
+  <circle class="s-d-f" cx="90" cy="478" r="8"/>
+  <text class="s-t sm" x="106" y="483">sam-dev/orchard</text>
 
-  <!-- the whole brief, thumbed in -->
-  <rect class="s-card" x="16" y="582" width="328" height="132" rx="18"/>
-  <text class="s-t md serif" x="34" y="614">The nav overlaps the header on</text>
-  <text class="s-t md serif" x="34" y="636">iPhone — fix it.</text>
-  <rect class="s-caret" x="132" y="622" width="1.5" height="17"/>
+  <!-- The whole brief: a picture of the thing, and a sentence saying what is
+       wrong with it. The composer grows to hold the attachment. -->
+  <rect class="s-card" x="16" y="506" width="328" height="208" rx="18"/>
+  <rect class="s-shot" x="34" y="524" width="72" height="72" rx="10"/>
+  <rect class="s-shot-bar" x="40" y="530" width="58" height="12" rx="3"/>
+  <rect class="s-shot-line" x="40" y="550" width="46" height="5" rx="2.5"/>
+  <rect class="s-shot-block" x="40" y="560" width="58" height="22" rx="4"/>
+  <rect class="s-shot-line" x="40" y="586" width="38" height="5" rx="2.5"/>
+  <circle class="s-btn" cx="102" cy="528" r="11"/>
+  <g class="s-btn-ic" transform="translate(96,522)"><path d="M3 3l6 6M9 3l-6 6"/></g>
+
+  <text class="s-t md serif" x="34" y="630">The nav overlaps the header on</text>
+  <text class="s-t md serif" x="34" y="652">iPhone — fix it.</text>
+  <rect class="s-caret" x="132" y="638" width="1.5" height="17"/>
   <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
   <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
   <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
-     aria-label="The same pull request with a review comment being written: the checks have passed, and the reply says the empty state still overlaps at 390, re-shoot after the fix. A Comment button waits below it.">
+     aria-label="The same session scrolled to the bottom, with a correction typed into the composer: the empty state still overlaps at 390, re-shoot after the fix. The send button is lit.">
   <rect class="s-bg" width="360" height="740"/>
   <text class="s-t sm b" x="16" y="22">02:12</text>
   <g class="s-sb">
@@ -12,53 +12,71 @@
     <rect x="325" y="9" width="30" height="15" rx="7.5"/>
   </g>
   <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
-  <g class="s-ic" transform="translate(14,44)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
-  <g class="s-blue-ic" transform="translate(330,44)"><circle cx="6" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="20" r="1.8"/></g>
+  <g class="s-ic" transform="translate(14,48)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t sm b" x="180" y="60" text-anchor="middle">Fix the nav overlap on iPho…</text>
+  <text class="s-f xs" x="180" y="76" text-anchor="middle">orchard · Default Cl…</text>
+  <g class="s-ic" transform="translate(298,48)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="17" cy="9" r="2.5"/><path d="M6 8.5v7M15 11l-7 5"/></g>
+  <g class="s-sb" transform="translate(330,48)"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="19" r="1.8"/></g>
+  <rect class="s-hair" x="0" y="94" width="360" height="1"/>
 
-  <circle class="s-d-f" cx="24" cy="102" r="8"/>
-  <text class="s-d xs" x="40" y="106">sam-dev / orchard #128</text>
+  <!-- Scrolled past your ask: what it did, and what it handed over. -->
+  <text class="s-d sm" x="20" y="126">Ran 12 commands, read 6 files  ›</text>
 
-  <text class="s-t lg b" x="16" y="146">Conversation</text>
-  <rect class="s-hair-f" x="16" y="160" width="328" height="1"/>
+  <text class="s-t md serif" x="20" y="170">Shots attached, phone and desktop.</text>
+  <text class="s-t md serif" x="20" y="196">Both widths clear the header now.</text>
 
-  <!-- what it said when it handed the change over -->
-  <rect class="s-card" x="16" y="176" width="328" height="118" rx="14"/>
-  <circle class="s-avatar" cx="42" cy="206" r="15"/>
-  <text class="s-avatar-t md b" x="42" y="211" text-anchor="middle">C</text>
-  <text class="s-t sm b" x="68" y="203">claude</text>
-  <text class="s-f xs" x="122" y="203">· 2m</text>
-  <rect class="s-hair-f" x="30" y="224" width="300" height="1"/>
-  <text class="s-t sm" x="30" y="250">Shots attached, phone and desktop.</text>
-  <text class="s-t sm" x="30" y="272">Both widths clear the header now.</text>
+  <rect class="s-shot" x="20" y="220" width="78" height="104" rx="10"/>
+  <rect class="s-shot-bar" x="27" y="227" width="64" height="13" rx="3"/>
+  <rect class="s-shot-line" x="27" y="248" width="52" height="5" rx="2.5"/>
+  <rect class="s-shot-line" x="27" y="258" width="64" height="5" rx="2.5"/>
+  <rect class="s-shot-block" x="27" y="270" width="64" height="30" rx="4"/>
+  <rect class="s-shot-line" x="27" y="307" width="44" height="5" rx="2.5"/>
 
-  <circle class="s-green-f" cx="30" cy="330" r="11"/>
-  <g class="s-check" transform="translate(24,324)"><path d="M2 6.5l3 3 5-6"/></g>
-  <text class="s-t sm" x="52" y="335">All checks have passed</text>
-  <rect class="s-hair-f" x="16" y="356" width="328" height="1"/>
+  <rect class="s-shot" x="110" y="220" width="78" height="104" rx="10"/>
+  <rect class="s-shot-bar" x="117" y="227" width="64" height="13" rx="3"/>
+  <rect class="s-shot-line" x="117" y="248" width="40" height="5" rx="2.5"/>
+  <rect class="s-shot-block" x="117" y="260" width="64" height="24" rx="4"/>
+  <rect class="s-shot-line" x="117" y="292" width="58" height="5" rx="2.5"/>
+  <rect class="s-shot-line" x="117" y="304" width="34" height="5" rx="2.5"/>
 
-  <!-- the correction, before the merge rather than after it -->
-  <rect class="s-card" x="16" y="376" width="328" height="150" rx="14"/>
-  <circle class="s-avatar" cx="42" cy="406" r="15"/>
-  <text class="s-avatar-t md b" x="42" y="411" text-anchor="middle">S</text>
-  <text class="s-t sm b" x="68" y="403">sam-dev</text>
-  <rect class="s-hair-f" x="30" y="424" width="300" height="1"/>
-  <text class="s-t sm" x="30" y="450">the empty state still overlaps at</text>
-  <text class="s-t sm" x="30" y="472">390 — re-shoot after the fix.</text>
-  <rect class="s-caret" x="212" y="459" width="1.5" height="17"/>
+  <rect class="s-shot" x="200" y="220" width="78" height="104" rx="10"/>
+  <rect class="s-shot-bar" x="207" y="227" width="64" height="11" rx="3"/>
+  <rect class="s-shot-block" x="207" y="246" width="18" height="54" rx="3"/>
+  <rect class="s-shot-line" x="231" y="249" width="40" height="5" rx="2.5"/>
+  <rect class="s-shot-line" x="231" y="260" width="30" height="5" rx="2.5"/>
+  <rect class="s-shot-block" x="231" y="271" width="40" height="20" rx="3"/>
+  <rect class="s-shot-line" x="207" y="308" width="50" height="5" rx="2.5"/>
 
-  <rect class="s-btn" x="204" y="546" width="140" height="44" rx="8"/>
-  <text class="s-btn-t sm b" x="274" y="573" text-anchor="middle">COMMENT</text>
+  <rect class="s-shot" x="290" y="220" width="78" height="104" rx="10"/>
+  <rect class="s-shot-bar" x="297" y="227" width="64" height="11" rx="3"/>
+  <rect class="s-shot-block" x="297" y="246" width="18" height="54" rx="3"/>
+  <rect class="s-shot-line" x="321" y="249" width="40" height="5" rx="2.5"/>
+  <rect class="s-shot-line" x="321" y="260" width="26" height="5" rx="2.5"/>
 
-  <text class="s-f xs" x="16" y="622">Or reply in the chat session — it still has the context.</text>
+  <text class="s-t md serif" x="20" y="362">Checks are green and the pull request</text>
+  <text class="s-t md serif" x="20" y="388">is open with both shots in it.</text>
 
-  <rect class="s-hair" x="0" y="672" width="360" height="1"/>
-  <rect class="s-tab-on" x="24" y="686" width="72" height="34" rx="17"/>
-  <g class="s-tab-ic-on" transform="translate(48,690)"><path d="M2 9l10-8 10 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
-  <text class="s-t xs" x="60" y="736" text-anchor="middle">Home</text>
-  <g class="s-tab-ic" transform="translate(138,690)"><path d="M2 12h6l2 4h4l2-4h6M2 12l3-9h14l3 9v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
-  <text class="s-d xs" x="150" y="736" text-anchor="middle">Inbox</text>
-  <g class="s-tab-ic" transform="translate(228,690)"><path d="M3 21l4-10 10-4-4 10zM17 3l4 4"/></g>
-  <text class="s-d xs" x="240" y="736" text-anchor="middle">Explore</text>
-  <g class="s-tab-ic" transform="translate(308,690)"><rect x="2" y="8" width="20" height="12" rx="6"/><circle cx="8" cy="14" r="1.6"/><circle cx="16" cy="14" r="1.6"/><path d="M12 8V4"/></g>
-  <text class="s-d xs" x="320" y="736" text-anchor="middle">Copilot</text>
+  <rect class="s-card" x="20" y="412" width="120" height="40" rx="12"/>
+  <text class="s-t sm b" x="36" y="437">Diff</text>
+  <text class="s-green sm b" x="70" y="437">+64</text>
+  <text class="s-red sm b" x="102" y="437">-12</text>
+  <rect class="s-card" x="150" y="412" width="140" height="40" rx="12"/>
+  <g class="s-ic" transform="translate(164,422)"><circle cx="5" cy="4" r="2.5"/><circle cx="5" cy="16" r="2.5"/><circle cx="15" cy="8" r="2.5"/><path d="M5 6.5v7M15 10.5v2a4 4 0 0 1-4 4H8"/></g>
+  <text class="s-d sm" x="190" y="437">#128</text>
+  <text class="s-green sm b" x="228" y="437">+64</text>
+  <text class="s-red sm b" x="258" y="437">-12</text>
+
+  <!-- The correction goes in the same composer the ask did. Nothing new to
+       learn, and the session still has everything it worked out. -->
+  <rect class="s-card" x="16" y="560" width="328" height="154" rx="18"/>
+  <text class="s-t md serif" x="34" y="600">the empty state still overlaps at</text>
+  <text class="s-t md serif" x="34" y="626">390 — re-shoot after the fix.</text>
+  <rect class="s-caret" x="218" y="612" width="1.5" height="17"/>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <circle class="s-send" cx="320" cy="691" r="17"/>
+  <g class="s-send-ic" transform="translate(308,679)"><path d="M12 18V6M6 12l6-6 6 6"/></g>
 </svg>

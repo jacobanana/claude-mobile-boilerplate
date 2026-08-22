@@ -19,13 +19,8 @@
   <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
   <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
 
-  <text class="s-d sm" x="16" y="286">Suggestions</text>
-  <rect class="s-card" x="16" y="300" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="329">Create or update my CLAUDE.md file</text>
-  <rect class="s-card" x="16" y="356" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="385">Search for a TODO comment and fix it</text>
-  <rect class="s-card" x="16" y="412" width="328" height="46" rx="14"/>
-  <text class="s-f md" x="34" y="441">Recommend areas to improve our tests</text>
+  <!-- No suggestions: the app drops them the moment there is anything in the
+       composer. -->
 
   <circle class="s-card-s" cx="36" cy="546" r="21"/>
   <text class="s-d lg" x="36" y="553" text-anchor="middle">+</text>

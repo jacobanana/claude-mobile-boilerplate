@@ -15,7 +15,6 @@ import screenshotsBack from '../illustrations/screenshots-back.svg?raw';
 import pullRequest from '../illustrations/pull-request.svg?raw';
 import merge from '../illustrations/merge.svg?raw';
 import fromIssue from '../illustrations/from-issue.svg?raw';
-import attachShot from '../illustrations/attach-shot.svg?raw';
 import feedback from '../illustrations/feedback.svg?raw';
 import deployed from '../illustrations/deployed.svg?raw';
 
@@ -29,7 +28,6 @@ export const SCREENS: Record<string, string> = {
   'pull-request': pullRequest,
   'merge': merge,
   'from-issue': fromIssue,
-  'attach-shot': attachShot,
   'feedback': feedback,
   'deployed': deployed,
 };
