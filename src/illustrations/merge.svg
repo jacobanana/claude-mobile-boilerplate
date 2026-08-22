@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The same pull request scrolled to its status: three files changed, all checks have passed, ready to merge, and a green Merge button.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:11</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,48)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-f xs" x="180" y="58" text-anchor="middle">…-dev / orchard #128</text>
+  <text class="s-t sm b" x="180" y="78" text-anchor="middle">…overlapping the header</text>
+  <g class="s-blue-ic" transform="translate(292,50)"><circle cx="17" cy="5" r="3"/><circle cx="17" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M14.5 6.5l-7 4M7.5 13.5l7 4"/></g>
+  <g class="s-blue-ic" transform="translate(330,50)"><circle cx="6" cy="4" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="20" r="1.8"/></g>
+
+  <rect class="s-hair" x="0" y="100" width="360" height="1"/>
+  <g class="s-ic" transform="translate(18,120)"><path d="M5 3h9l5 5v13H5z"/><path d="M9 12h6M12 9v6"/></g>
+  <text class="s-t md" x="56" y="138">2 files changed</text>
+  <text class="s-green sm b" x="286" y="138" text-anchor="end">+64</text>
+  <text class="s-red sm b" x="330" y="138" text-anchor="end">-12</text>
+  <rect class="s-hair" x="0" y="158" width="360" height="1"/>
+  <g class="s-ic" transform="translate(18,176)"><circle cx="12" cy="12" r="4"/><path d="M2 12h6M16 12h6"/></g>
+  <text class="s-t md" x="56" y="194">1 commit</text>
+  <text class="s-d sm" x="330" y="194" text-anchor="end">1m ago</text>
+  <rect class="s-hair" x="0" y="214" width="360" height="1"/>
+
+  <text class="s-t lg b" x="16" y="252">Status</text>
+
+  <rect class="s-hair" x="0" y="272" width="360" height="1"/>
+  <g class="s-ic" transform="translate(18,288)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+  <text class="s-t md" x="56" y="306">Reviews</text>
+  <text class="s-d md" x="118" y="306">· None requested</text>
+  <text class="s-d md" x="336" y="306" text-anchor="end">⌄</text>
+  <rect class="s-hair" x="0" y="326" width="360" height="1"/>
+
+  <circle class="s-ring" cx="30" cy="356" r="11"/>
+  <text class="s-t md" x="56" y="362">All checks have passed</text>
+  <text class="s-d md" x="336" y="362" text-anchor="end">⌄</text>
+  <rect class="s-hair" x="0" y="386" width="360" height="1"/>
+
+  <circle class="s-green-f" cx="30" cy="416" r="11"/>
+  <g class="s-check" transform="translate(23,409)"><path d="M2 7.5l3.5 3.5L12 4"/></g>
+  <text class="s-t md" x="56" y="414">Ready to merge</text>
+  <text class="s-d sm" x="56" y="434">Merging can be performed automatically</text>
+
+  <!-- the whole loop closes here -->
+  <rect class="s-merge" x="16" y="458" width="270" height="54" rx="8"/>
+  <text class="s-merge-t md b" x="151" y="491" text-anchor="middle">MERGE</text>
+  <rect class="s-merge" x="290" y="458" width="54" height="54" rx="8"/>
+  <text class="s-merge-t md" x="317" y="491" text-anchor="middle">⌄</text>
+
+  <text class="s-t lg b" x="16" y="562">Conversation</text>
+  <g class="s-ic" transform="translate(18,584)"><circle cx="12" cy="12" r="4"/><path d="M2 12h6M16 12h6"/></g>
+  <circle class="s-acc-f" cx="66" cy="596" r="9"/>
+  <text class="s-t mono sm" x="84" y="601">Measure the masthead, do not as…</text>
+
+  <rect class="s-hair" x="0" y="672" width="360" height="1"/>
+  <rect class="s-tab-on" x="24" y="686" width="72" height="34" rx="17"/>
+  <g class="s-tab-ic-on" transform="translate(48,690)"><path d="M2 9l10-8 10 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-t xs" x="60" y="736" text-anchor="middle">Home</text>
+  <g class="s-tab-ic" transform="translate(138,690)"><path d="M2 12h6l2 4h4l2-4h6M2 12l3-9h14l3 9v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></g>
+  <text class="s-d xs" x="150" y="736" text-anchor="middle">Inbox</text>
+  <g class="s-tab-ic" transform="translate(228,690)"><path d="M3 21l4-10 10-4-4 10zM17 3l4 4"/></g>
+  <text class="s-d xs" x="240" y="736" text-anchor="middle">Explore</text>
+  <g class="s-tab-ic" transform="translate(308,690)"><rect x="2" y="8" width="20" height="12" rx="6"/><circle cx="8" cy="14" r="1.6"/><circle cx="16" cy="14" r="1.6"/><path d="M12 8V4"/></g>
+  <text class="s-d xs" x="320" y="736" text-anchor="middle">Copilot</text>
+</svg>

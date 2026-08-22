@@ -19,6 +19,23 @@
   --accent-soft: #f6e7e0;
   --accent-ink: #8f3f21;
 
+  /* The phone screens. One set of drawings, two palettes: the illustrations
+     in src/illustrations/ carry no colour of their own, only classes, so the
+     same file is a light phone here and a dark one below. */
+  --dev-bg: #ffffff;
+  --dev-card: #f4f1ec;
+  --dev-sunk: #eae6df;
+  --dev-line: #ded9d0;
+  --dev-text: #1e1b18;
+  --dev-dim: #6b655d;
+  --dev-faint: #9c958b;
+  --dev-btn: #1e1b18;
+  --dev-btn-ink: #ffffff;
+  --dev-blue: #0969da;
+  --dev-green: #1a7f37;
+  --dev-red: #cf222e;
+  --dev-on-solid: #ffffff;
+
   --tok-comment: #8a837a;
   --tok-string: #4a7a4e;
   --tok-keyword: #a0472a;
@@ -47,6 +64,20 @@
     --accent: #e2825c;
     --accent-soft: #34241d;
     --accent-ink: #f0a483;
+
+    --dev-bg: #0d0d0f;
+    --dev-card: #1a1a1e;
+    --dev-sunk: #232328;
+    --dev-line: #2f2f35;
+    --dev-text: #f1eee8;
+    --dev-dim: #a39d94;
+    --dev-faint: #6f6a62;
+    --dev-btn: #ffffff;
+    --dev-btn-ink: #141416;
+    --dev-blue: #4493f8;
+    --dev-green: #238636;
+    --dev-red: #f85149;
+    --dev-on-solid: #ffffff;
 
     --tok-comment: #7d766d;
     --tok-string: #8fbf8a;
@@ -704,6 +735,246 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
   word-break: break-all;
 }
 .manifest span { color: var(--ink-soft); font-size: 0.93em; }
+
+/* --- phone screens -------------------------------------------------------- */
+/* The illustrations are inlined SVG, not <img>, for one reason: an inline SVG
+   inherits the page's custom properties, so a single drawing follows the
+   reader's colour scheme. Nothing in src/illustrations/ names a colour — every
+   shape carries a class, and every class resolves to a --dev-* token above. */
+
+.screen {
+  border: 1px solid var(--rule-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--dev-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 14px 30px -18px rgb(0 0 0 / 45%);
+}
+.screen svg { display: block; width: 100%; height: auto; }
+
+/* No font-size here on purpose. A CSS declaration beats a presentation
+   attribute, so a base size would silently flatten every font-size="34" in
+   the drawings; the size classes below are the only sizes. */
+.screen svg text { fill: var(--dev-text); font-family: var(--sans); }
+.screen svg .serif { font-family: var(--serif); }
+.screen svg .mono { font-family: var(--mono); }
+.screen svg .b { font-weight: 600; }
+.screen svg .xs { font-size: 10px; }
+.screen svg .sm { font-size: 12.5px; }
+.screen svg .md { font-size: 14.5px; }
+.screen svg .lg { font-size: 17px; }
+
+.screen svg .s-bg { fill: var(--dev-bg); }
+.screen svg .s-bg-t { fill: var(--dev-bg); }
+.screen svg .s-card { fill: var(--dev-card); }
+.screen svg .s-card-s { fill: var(--dev-card); stroke: var(--dev-line); }
+.screen svg .s-sunk,
+.screen svg .s-chip { fill: var(--dev-sunk); }
+.screen svg .s-hair { fill: var(--dev-line); }
+.screen svg .s-hair-f { fill: var(--dev-line); opacity: 0.7; }
+.screen svg .s-outline { fill: none; stroke: var(--dev-line); }
+.screen svg .s-t { fill: var(--dev-text); }
+.screen svg .s-d { fill: var(--dev-dim); }
+.screen svg .s-f { fill: var(--dev-faint); }
+.screen svg .s-sb { fill: var(--dev-faint); }
+.screen svg .s-d-f { fill: var(--dev-dim); opacity: 0.55; }
+.screen svg .s-blue { fill: var(--dev-blue); }
+.screen svg .s-blue-f { fill: var(--dev-blue); }
+.screen svg .s-green { fill: var(--dev-green); }
+.screen svg .s-green-f { fill: var(--dev-green); }
+.screen svg .s-red { fill: var(--dev-red); }
+.screen svg .s-acc-f { fill: var(--accent); }
+
+.screen svg .s-ic,
+.screen svg .s-blue-ic,
+.screen svg .s-open-ic,
+.screen svg .s-send-ic,
+.screen svg .s-check,
+.screen svg .s-ring,
+.screen svg .s-tab-ic,
+.screen svg .s-tab-ic-on {
+  fill: none;
+  stroke: var(--dev-dim);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.screen svg .s-blue-ic,
+.screen svg .s-tab-ic-on { stroke: var(--dev-blue); }
+.screen svg .s-ring { stroke: var(--dev-green); stroke-width: 2; }
+.screen svg .s-check,
+.screen svg .s-open-ic,
+.screen svg .s-send-ic { stroke: var(--dev-on-solid); stroke-width: 2; }
+
+.screen svg .s-btn { fill: var(--dev-btn); }
+.screen svg .s-btn-t { fill: var(--dev-btn-ink); }
+.screen svg .s-avatar { fill: var(--accent); }
+.screen svg .s-avatar-t { fill: var(--dev-on-solid); }
+.screen svg .s-send { fill: var(--accent); }
+.screen svg .s-caret { fill: var(--accent); }
+.screen svg .s-open { fill: var(--dev-green); }
+.screen svg .s-open-t { fill: var(--dev-on-solid); }
+.screen svg .s-merge { fill: var(--dev-green); }
+.screen svg .s-merge-t { fill: var(--dev-on-solid); }
+.screen svg .s-branch {
+  fill: color-mix(in srgb, var(--dev-blue) 14%, transparent);
+  stroke: color-mix(in srgb, var(--dev-blue) 35%, transparent);
+}
+.screen svg .s-tab-on { fill: color-mix(in srgb, var(--dev-blue) 18%, transparent); }
+
+/* The screenshots inside the screenshot: a wireframe, because a legible
+   miniature of this page inside a 108px-wide phone is a fiction. */
+.screen svg .s-shot { fill: var(--dev-sunk); stroke: var(--dev-line); }
+.screen svg .s-shot-bar { fill: var(--dev-line); }
+.screen svg .s-shot-line { fill: var(--dev-line); }
+.screen svg .s-shot-block { fill: var(--dev-line); opacity: 0.6; }
+
+/* --- the workflow carousel ------------------------------------------------ */
+/* Useful before the script runs: an overflowing row of screens that a touch
+   device already scrolls and snaps. carousel.ts adds the arrows, the dots and
+   the counter — and only then, so a reader without JavaScript never meets a
+   button that does nothing. */
+
+.carousel {
+  --frame-w: min(74vw, 250px);
+  margin: 2rem 0 2.5rem;
+}
+
+.carousel-viewport {
+  display: flex;
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Half a viewport of padding at each end, so the first and last frames can
+     reach the centre like every other one. */
+  padding: 0.4rem calc(50% - var(--frame-w) / 2) 0.6rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-viewport::-webkit-scrollbar { display: none; }
+.carousel-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+
+.frame { flex: 0 0 var(--frame-w); scroll-snap-align: center; }
+
+/* Only once enhanced: with no script there is no active frame, and dimming
+   every one of them would leave the whole strip grey. */
+.is-enhanced .frame {
+  opacity: 0.45;
+  transform: scale(0.955);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.is-enhanced .frame.is-active { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-enhanced .frame { transition: none; }
+}
+
+.frame-cap {
+  margin: 0.85rem 0.15rem 0;
+  font-size: 0.82em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.frame-cap b {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.frame-cap i {
+  font-style: normal;
+  font: 600 11px/1 var(--mono);
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0.2rem 0.3rem;
+}
+
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.carousel-arrow {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  font: 400 20px/1 var(--sans);
+  cursor: pointer;
+}
+.carousel-arrow:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-faint); }
+.carousel-arrow:disabled { opacity: 0.35; cursor: default; }
+
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  flex: 1 1 auto;
+}
+
+/* A 24px hit target around a 7px dot: the visual is the pseudo-element, so
+   the thumb gets something it can actually land on. */
+.dot {
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.dot::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--rule-strong);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+.dot[aria-current="true"]::after { width: 18px; background: var(--accent); }
+.dot:hover::after { background: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::after { transition: none; }
+}
+
+.carousel-count {
+  flex: none;
+  margin: 0;
+  font: 500 12px/1 var(--mono);
+  color: var(--ink-faint);
+  min-width: 3.2rem;
+  text-align: right;
+}
+
+@media (min-width: 60rem) {
+  .carousel { --frame-w: 258px; }
+}
+
+/* --- two screens, side by side -------------------------------------------- */
+/* The workflow-2 comparison: the same composer twice, and the only difference
+   is what is typed in it. Which is the entire point of that section. */
+
+.duo {
+  display: grid;
+  gap: 1.75rem;
+  margin: 2rem 0 2.5rem;
+}
+@media (min-width: 34rem) {
+  .duo { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+}
+.duo > div { max-width: 250px; width: 100%; margin: 0 auto; }
+.duo .frame-cap { margin-top: 0.8rem; }
 
 /* --- footer --------------------------------------------------------------- */
 

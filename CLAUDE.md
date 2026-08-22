@@ -47,6 +47,13 @@ fine.
 - `src/main.ts` — wiring only: mounts the behaviours below against `index.html`.
 - `src/content/files.ts` — the `?raw` imports and the excerpt slicer. The one
   place that knows which repo files the page shows.
+- `src/content/screens.ts` — the same idea for the phone illustrations: the
+  one place that knows which SVG the page can draw.
+- `src/illustrations/*.svg` — the phone screens. Geometry and classes only;
+  see the conventions below.
+- `src/screens.ts` — fills the `[data-screen]` placeholders in `index.html`.
+- `src/carousel.ts` — the workflow carousel. The markup works without it; it
+  adds the arrows, the dots, the counter and the arrow keys.
 - `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
   highlights the inline samples written directly in it.
 - `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
@@ -124,6 +131,13 @@ differently from the one it is copied from.
   stretches to its column and `display: inline-block` does not stop it — it
   renders as a full-width bar. Both typecheck, lint, and read fine in the
   markup.
+- **The phone screens carry invented data, and no colour of their own.** They
+  are drawings, not screenshots: every fill is a class that resolves to a
+  `--dev-*` token in `styles.css`, which is what lets one file be a light
+  phone on the light site and a dark one on the dark. And nothing in them is
+  real — the example account is `sam-dev/orchard`, the recents are made up.
+  A real handle, repo or chat title in an illustration is somebody's data
+  published on a public page.
 - **The page is built to be scanned.** Diagrams (`.flow`, `.boxes`, `.phases`,
   `.rw`), tables (`.pairs`) and tight bullets carry the argument; prose is the
   connective tissue between them, not the substance. A section that has grown

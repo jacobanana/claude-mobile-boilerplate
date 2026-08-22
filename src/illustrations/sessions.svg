@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The Code screen of the Claude app: today's sessions listed as cards, each naming the repository it runs against.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:09</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,48)"><path d="M3 7h14M3 12h18M3 17h11"/></g>
+  <g class="s-ic" transform="translate(320,48)"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.5"/><circle cx="15" cy="16" r="2.5"/></g>
+
+  <text class="s-t serif" x="16" y="112" font-size="32">Code</text>
+
+  <text class="s-d sm" x="16" y="152">Devices</text>
+  <rect class="s-card" x="16" y="164" width="132" height="38" rx="19"/>
+  <text class="s-t md" x="82" y="188" text-anchor="middle">+  Add device</text>
+
+  <text class="s-d sm" x="16" y="234">Today</text>
+
+  <!-- the session running right now -->
+  <rect class="s-card" x="16" y="248" width="328" height="80" rx="16"/>
+  <rect class="s-sunk" x="30" y="264" width="40" height="40" rx="12"/>
+  <g class="s-ic" transform="translate(38,272)"><path d="M9 4a8 8 0 1 0 8 8"/></g>
+  <circle class="s-blue-f" cx="74" cy="262" r="4.5"/>
+  <text class="s-t md b" x="84" y="283">Nav overlaps the header on iPh…</text>
+  <text class="s-d xs" x="84" y="301">sam-dev/orchard</text>
+  <text class="s-d xs" x="330" y="283" text-anchor="end">now</text>
+
+  <rect class="s-card" x="16" y="340" width="328" height="80" rx="16"/>
+  <rect class="s-sunk" x="30" y="356" width="40" height="40" rx="12"/>
+  <g class="s-ic" transform="translate(38,364)"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></g>
+  <text class="s-t md b" x="84" y="375">Empty state for the orders list</text>
+  <text class="s-d xs" x="84" y="393">sam-dev/orchard</text>
+  <text class="s-d xs" x="330" y="375" text-anchor="end">11m</text>
+
+  <!-- a session that was answered from the phone, the reply kept with it -->
+  <rect class="s-card" x="16" y="432" width="328" height="136" rx="16"/>
+  <rect class="s-sunk" x="30" y="448" width="40" height="40" rx="12"/>
+  <g class="s-ic" transform="translate(38,456)"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></g>
+  <text class="s-t md b" x="84" y="467">Checkout button misaligned</text>
+  <text class="s-d xs" x="84" y="485">sam-dev/orchard</text>
+  <text class="s-d xs" x="330" y="467" text-anchor="end">22m</text>
+  <rect class="s-sunk" x="30" y="500" width="300" height="52" rx="10"/>
+  <text class="s-d sm" x="44" y="522">check it at 390 as well, not just</text>
+  <text class="s-d sm" x="44" y="540">on the desktop width</text>
+
+  <rect class="s-card" x="16" y="580" width="328" height="80" rx="16"/>
+  <rect class="s-sunk" x="30" y="596" width="40" height="40" rx="12"/>
+  <g class="s-ic" transform="translate(38,604)"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></g>
+  <text class="s-t md b" x="84" y="615">Rename the settings tab</text>
+  <text class="s-d xs" x="84" y="633">sam-dev/orchard</text>
+  <text class="s-d xs" x="330" y="615" text-anchor="end">1h</text>
+
+  <rect class="s-btn" x="186" y="670" width="158" height="48" rx="24"/>
+  <text class="s-btn-t md b" x="265" y="700" text-anchor="middle">+  New chat</text>
+</svg>

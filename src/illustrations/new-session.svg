@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="A new session in the Claude app: the repository is picked, the cloud environment is named, and the composer is empty.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:10</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,50)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t md b" x="180" y="62" text-anchor="middle">New Session</text>
+  <text class="s-d xs" x="180" y="80" text-anchor="middle">sam-dev/orchard</text>
+  <rect class="s-outline" x="80" y="96" width="200" height="34" rx="17"/>
+  <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
+  <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
+
+  <text class="s-d sm" x="16" y="286">Suggestions</text>
+  <rect class="s-card" x="16" y="300" width="328" height="46" rx="14"/>
+  <text class="s-t md" x="34" y="329">Create or update my</text>
+  <rect class="s-chip" x="192" y="313" width="82" height="20" rx="5"/>
+  <text class="s-blue mono xs" x="233" y="328" text-anchor="middle">CLAUDE.md</text>
+  <text class="s-t md" x="280" y="329">file</text>
+
+  <rect class="s-card" x="16" y="356" width="328" height="46" rx="14"/>
+  <text class="s-t md" x="34" y="385">Search for a</text>
+  <rect class="s-chip" x="128" y="369" width="42" height="20" rx="5"/>
+  <text class="s-blue mono xs" x="149" y="384" text-anchor="middle">TODO</text>
+  <text class="s-t md" x="176" y="385">comment and fix it</text>
+
+  <rect class="s-card" x="16" y="412" width="328" height="46" rx="14"/>
+  <text class="s-t md" x="34" y="441">Recommend areas to improve our tests</text>
+
+  <!-- the repository this session is pointed at -->
+  <circle class="s-card-s" cx="36" cy="576" r="21"/>
+  <text class="s-d lg" x="36" y="583" text-anchor="middle">+</text>
+  <rect class="s-card" x="66" y="555" width="278" height="42" rx="21"/>
+  <circle class="s-d-f" cx="90" cy="576" r="8"/>
+  <text class="s-t sm" x="106" y="581">sam-dev/orchard</text>
+
+  <!-- the composer, waiting -->
+  <rect class="s-card" x="16" y="612" width="328" height="102" rx="18"/>
+  <text class="s-f md" x="34" y="648">Describe what you want to build…</text>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <g class="s-ic" transform="translate(310,679)"><rect x="7" y="2" width="8" height="12" rx="4"/><path d="M4 12a7 7 0 0 0 14 0M11 19v3"/></g>
+</svg>

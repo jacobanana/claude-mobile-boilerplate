@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The same composer in workflow two: the issue holds the brief, so the message is one line — implement issue 42.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:10</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,50)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t md b" x="180" y="62" text-anchor="middle">New Session</text>
+  <text class="s-d xs" x="180" y="80" text-anchor="middle">sam-dev/orchard</text>
+  <rect class="s-outline" x="80" y="96" width="200" height="34" rx="17"/>
+  <g class="s-ic" transform="translate(94,105)"><path d="M4 11a3.2 3.2 0 0 1 .6-6.3 4.4 4.4 0 0 1 8.3 1.1A2.9 2.9 0 0 1 12.4 11z"/></g>
+  <text class="s-d sm" x="116" y="118">Default Cloud Environment</text>
+
+  <text class="s-d sm" x="16" y="286">The brief, written down once</text>
+
+  <!-- the issue the one-liner points at -->
+  <rect class="s-card" x="16" y="300" width="328" height="158" rx="14"/>
+  <rect class="s-open" x="34" y="318" width="56" height="24" rx="12"/>
+  <text class="s-open-t xs b" x="62" y="334" text-anchor="middle">Open</text>
+  <text class="s-d xs" x="100" y="334">#42 opened 2 days ago</text>
+  <text class="s-t md b" x="34" y="366">Nav overlaps the header on iPhone</text>
+  <rect class="s-hair-f" x="34" y="380" width="292" height="1"/>
+  <text class="s-d sm" x="34" y="402">Evidence · the masthead is sticky and the</text>
+  <text class="s-d sm" x="34" y="420">section strip is not measured at 390px.</text>
+  <text class="s-d sm" x="34" y="438">Done when · both clear at 390 and 1440.</text>
+
+  <circle class="s-card-s" cx="36" cy="546" r="21"/>
+  <text class="s-d lg" x="36" y="553" text-anchor="middle">+</text>
+  <rect class="s-card" x="66" y="525" width="278" height="42" rx="21"/>
+  <circle class="s-d-f" cx="90" cy="546" r="8"/>
+  <text class="s-t sm" x="106" y="551">sam-dev/orchard</text>
+
+  <!-- one line, because the issue is the brief -->
+  <rect class="s-card" x="16" y="582" width="328" height="132" rx="18"/>
+  <text class="s-t mono md" x="34" y="616">implement issue 42</text>
+  <rect class="s-caret" x="164" y="602" width="1.5" height="17"/>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <circle class="s-send" cx="320" cy="691" r="17"/>
+  <g class="s-send-ic" transform="translate(308,679)"><path d="M12 18V6M6 12l6-6 6 6"/></g>
+</svg>
