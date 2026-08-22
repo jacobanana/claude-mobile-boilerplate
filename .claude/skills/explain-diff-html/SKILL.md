@@ -36,6 +36,60 @@ its full diff, and the files it touches at their current state on the branch.
 An explanation written from a diff alone gets the *what* right and the *why*
 wrong.
 
+## The screenshots
+
+A change you look at is explained twice as fast with a picture of it, and this
+workflow has already taken them: a visual change here is photographed at phone
+and desktop width before its pull request is opened. So before writing, go and
+find them.
+
+- `.dev/screenshots/` — the shots from the session that made the change, if
+  you are still in that session. This is the common case: you wrote the
+  change, you already sent the pictures to the chat.
+- The branch itself, for a change that commits its own images:
+  `git diff --name-only origin/main...HEAD | grep -Ei '\.(png|jpe?g|gif|webp|svg)$'`
+- Neither, the change is visual, and the branch is checked out — take them
+  now, with the `app-screenshots` skill.
+
+None of the three, or a change that does not show on a screen? Skip this
+entirely. An explanation of a shell script does not need a picture of the
+page.
+
+**Two or three of them, the ones that carry the argument** — the before and
+the after of the thing that moved — not the contents of the directory. Copy
+those next to the draft, into a directory named after it, and rename each for
+what it shows:
+
+```
+/tmp/2026-01-12-pr-42-scrollspy.html
+/tmp/2026-01-12-pr-42-scrollspy/
+    before-phone.png
+    after-phone.png
+```
+
+Reference them by that relative path and no other:
+
+```html
+<figure>
+  <img src="2026-01-12-pr-42-scrollspy/after-phone.png" alt="The contents rail with Checks lit"
+       style="width: 100%; max-width: 390px; height: auto;">
+  <figcaption>After: the section you are actually in is the one lit in the rail.</figcaption>
+</figure>
+```
+
+`publish.sh` puts that directory in the same commit as the page, so the
+relative path resolves under the rendered link, the raw one and the permalink
+alike — and the shots survive the review branch being deleted at merge, which
+a link into it would not. Two things to hold to:
+
+- **A phone shot is 390 pixels wide and stays that way.** `max-width` at its
+  natural size; a screenshot stretched across a desktop window is a blurry
+  claim about a layout nobody has.
+- **A screenshot is evidence, not an explanation.** It shows that the change
+  lands; the diagram beside it is what says why. Caption every one with what
+  to look at in it, and write the `alt` text for the reader who gets no image
+  at all.
+
 ## The explanation
 
 It should have these sections:
@@ -47,7 +101,7 @@ It should have these sections:
 
 Format:
 
-- Output a single self-contained HTML file which includes CSS and JavaScript. Make the whole thing one long page with section headers and a table of contents. Don't use tabs for the top-level structure. Basic responsive styling so you can view it on a phone is nice too.
+- Output a single self-contained HTML file which includes CSS and JavaScript — the screenshot directory beside it is the one thing that lives outside the file. Make the whole thing one long page with section headers and a table of contents. Don't use tabs for the top-level structure. Basic responsive styling so you can view it on a phone is nice too.
 - **Write the draft outside the repository** — the scratchpad directory, or
   `/tmp` — so the working tree you are mid-change in stays clean. The
   published copy is put on its own branch in the next section, never
@@ -73,10 +127,13 @@ bash .claude/skills/explain-diff-html/scripts/publish.sh <file.html> [pr-number]
 ```
 
 One commit is appended to `pr-diff-explained`, a branch that holds nothing but
-these pages. The script creates it as a true orphan — no history, no `src/`,
-no `README` — the first time it runs, and pushes it. Your working tree, index
-and current branch are untouched, so this is safe to run in the middle of the
-change you are explaining.
+these pages and their screenshots. The script creates it as a true orphan — no
+history, no `src/`, no `README` — the first time it runs, and pushes it. Your
+working tree, index and current branch are untouched, so this is safe to run
+in the middle of the change you are explaining.
+
+The directory named after the page rides along in the same commit; anything in
+it that is not an image is skipped, and the script says which.
 
 **The branch is never merged.** It is a collection, not a proposal: it
 accumulates one page per pull request and stays open. `git log
@@ -90,6 +147,10 @@ The script prints, as `key=url` lines:
 | `permalink` | the file pinned to the commit SHA — the canonical link |
 | `preview` | the same file rendered, via rawcdn.githack.com |
 | `raw` | the raw file, if you want to fetch it back |
+
+It also prints `assets=<n>`, the number of screenshots published with the
+page. A zero there on a visual change means the directory was named something
+other than the page, and the reader is about to meet three broken images.
 
 ## Comment it on the PR
 
