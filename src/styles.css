@@ -948,6 +948,15 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 .screen svg .s-send-ic { stroke: var(--dev-on-solid); stroke-width: 2; }
 
 .screen svg .s-btn { fill: var(--dev-btn); }
+/* On top of an --dev-btn shape, so it takes the button's own ink rather than
+   --dev-on-solid: that button is near-black in light mode and near-white in
+   dark, and a white glyph disappears into one of them. */
+.screen svg .s-btn-ic {
+  fill: none;
+  stroke: var(--dev-btn-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
 .screen svg .s-btn-t { fill: var(--dev-btn-ink); }
 .screen svg .s-avatar { fill: var(--accent); }
 .screen svg .s-avatar-t { fill: var(--dev-on-solid); }
