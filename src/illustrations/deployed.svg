@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
-     aria-label="The deployed site open in a phone browser at sam-dev.github.io/orchard: the header, the section strip beneath it, and the Your orders heading sitting clear of both.">
+     aria-label="The deployed site open in a phone browser at sam-dev.github.io/orchard: a teal header, three coloured summary tiles, and today's orders with a status pill each.">
   <rect class="s-bg" width="360" height="740"/>
   <text class="s-t sm b" x="16" y="22">02:13</text>
   <g class="s-sb">
@@ -13,52 +13,64 @@
   </g>
   <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
 
-  <!-- the browser, not the app: this is the published thing, from outside -->
+  <!-- Browser chrome keeps the --dev-* tokens: it belongs to the phone. The
+       page inside it is the one thing on this site with a palette of its own,
+       because a reader has to see at a glance that it is not another tool —
+       it is the thing you shipped. -->
   <rect class="s-sunk" x="16" y="40" width="328" height="42" rx="21"/>
   <g class="s-ic" transform="translate(32,50)"><rect x="3" y="9" width="14" height="10" rx="2"/><path d="M6 9V6.5a4 4 0 0 1 8 0V9"/></g>
   <text class="s-d sm" x="62" y="66">sam-dev.github.io/orchard</text>
   <g class="s-ic" transform="translate(306,50)"><path d="M19 5v6h-6"/><path d="M18.5 11a7.5 7.5 0 1 0-1.6 6.4"/></g>
 
-  <!-- the site itself: the header, the strip under it, and the heading clear
-       of both, which is the change that was asked for two screens ago -->
-  <rect class="s-card" x="0" y="98" width="360" height="48"/>
-  <circle class="s-acc-f" cx="26" cy="122" r="6"/>
-  <text class="s-t md b" x="42" y="127">Orchard</text>
-  <g class="s-ic" transform="translate(322,111)"><path d="M3 6h18M3 12h18M3 18h18"/></g>
+  <rect class="a-bg" x="0" y="96" width="360" height="580"/>
 
-  <rect class="s-tab-on" x="16" y="158" width="76" height="30" rx="15"/>
-  <text class="s-t sm" x="54" y="178" text-anchor="middle">Orders</text>
-  <text class="s-d sm" x="122" y="178">Stock</text>
-  <text class="s-d sm" x="184" y="178">Pickers</text>
-  <text class="s-d sm" x="256" y="178">Settings</text>
-  <rect class="s-hair" x="0" y="204" width="360" height="1"/>
+  <rect class="a-brand" x="0" y="96" width="360" height="118"/>
+  <circle class="a-brand-t" cx="26" cy="128" r="7"/>
+  <text class="a-brand-t md b" x="44" y="133">Orchard</text>
+  <g class="a-brand-ic" transform="translate(322,117)"><path d="M3 6h18M3 12h18M3 18h18"/></g>
+  <text class="a-brand-t serif" x="20" y="180" font-size="26">Tuesday</text>
+  <text class="a-brand-t sm" x="20" y="200" opacity="0.8">4 orders, 23 crates</text>
 
-  <text class="s-t serif" x="16" y="256" font-size="28">Your orders</text>
-  <text class="s-d sm" x="16" y="286">Three to pack before ten.</text>
+  <!-- three tiles, three colours: the page is a product, not a document -->
+  <rect class="a-t1" x="16" y="232" width="102" height="76" rx="14"/>
+  <text class="a-t1-ink lg b" x="34" y="268">12</text>
+  <text class="a-t1-ink xs" x="34" y="288">packed</text>
+  <rect class="a-t2" x="129" y="232" width="102" height="76" rx="14"/>
+  <text class="a-t2-ink lg b" x="147" y="268">7</text>
+  <text class="a-t2-ink xs" x="147" y="288">waiting</text>
+  <rect class="a-t3" x="242" y="232" width="102" height="76" rx="14"/>
+  <text class="a-t3-ink lg b" x="260" y="268">4</text>
+  <text class="a-t3-ink xs" x="260" y="288">on the road</text>
 
-  <rect class="s-card-s" x="16" y="312" width="328" height="80" rx="14"/>
-  <rect class="s-sunk" x="32" y="330" width="44" height="44" rx="12"/>
-  <text class="s-t sm b" x="90" y="349">#4192 · Ashgrove Farm</text>
-  <text class="s-d xs" x="90" y="369">6 crates · picked up 08:20</text>
+  <text class="a-ink md b" x="16" y="346">Today's orders</text>
 
-  <rect class="s-card-s" x="16" y="408" width="328" height="80" rx="14"/>
-  <rect class="s-sunk" x="32" y="426" width="44" height="44" rx="12"/>
-  <text class="s-t sm b" x="90" y="445">#4193 · Wraysbury Mill</text>
-  <text class="s-d xs" x="90" y="465">2 crates · waiting on stock</text>
+  <rect class="a-card" x="16" y="362" width="328" height="80" rx="16"/>
+  <rect class="a-thumb1" x="32" y="378" width="48" height="48" rx="12"/>
+  <text class="a-ink sm b" x="94" y="397">Ashgrove Farm</text>
+  <text class="a-dim xs" x="94" y="416">#4192 · 6 crates</text>
+  <rect class="a-pill1" x="248" y="382" width="80" height="24" rx="12"/>
+  <text class="a-pill1-ink xs b" x="288" y="398" text-anchor="middle">packed</text>
 
-  <rect class="s-card-s" x="16" y="504" width="328" height="80" rx="14"/>
-  <rect class="s-sunk" x="32" y="522" width="44" height="44" rx="12"/>
-  <text class="s-t sm b" x="90" y="541">#4194 · Long Barn</text>
-  <text class="s-d xs" x="90" y="561">11 crates · out for delivery</text>
+  <rect class="a-card" x="16" y="454" width="328" height="80" rx="16"/>
+  <rect class="a-thumb2" x="32" y="470" width="48" height="48" rx="12"/>
+  <text class="a-ink sm b" x="94" y="489">Wraysbury Mill</text>
+  <text class="a-dim xs" x="94" y="508">#4193 · 2 crates</text>
+  <rect class="a-pill2" x="248" y="474" width="80" height="24" rx="12"/>
+  <text class="a-pill2-ink xs b" x="288" y="490" text-anchor="middle">waiting</text>
 
-  <!-- Cut off by the toolbar, because a page that ends exactly at the chrome
-       is a page with nothing below the fold, and this one has more orders. -->
-  <rect class="s-card-s" x="16" y="600" width="328" height="76" rx="14"/>
-  <rect class="s-sunk" x="32" y="618" width="44" height="44" rx="12"/>
-  <text class="s-t sm b" x="90" y="637">#4195 · Coombe Row</text>
-  <text class="s-d xs" x="90" y="657">4 crates · packed, not sent</text>
+  <rect class="a-card" x="16" y="546" width="328" height="80" rx="16"/>
+  <rect class="a-thumb3" x="32" y="562" width="48" height="48" rx="12"/>
+  <text class="a-ink sm b" x="94" y="581">Long Barn</text>
+  <text class="a-dim xs" x="94" y="600">#4194 · 11 crates</text>
+  <rect class="a-pill3" x="248" y="566" width="80" height="24" rx="12"/>
+  <text class="a-pill3-ink xs b" x="288" y="582" text-anchor="middle">en route</text>
+
+  <rect class="a-card" x="16" y="638" width="328" height="80" rx="16"/>
+  <rect class="a-thumb1" x="32" y="654" width="48" height="48" rx="12"/>
+  <text class="a-ink sm b" x="94" y="673">Coombe Row</text>
 
   <rect class="s-hair" x="0" y="676" width="360" height="1"/>
+  <rect class="s-bg" x="0" y="677" width="360" height="63"/>
   <g class="s-ic" transform="translate(24,694)"><path d="M13 4l-7 7 7 7"/></g>
   <g class="s-ic" transform="translate(96,694)"><path d="M6 4l7 7-7 7"/></g>
   <g class="s-ic" transform="translate(168,694)"><path d="M11 15V3M6 8l5-5 5 5"/><path d="M3 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></g>
