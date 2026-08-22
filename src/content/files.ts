@@ -23,6 +23,7 @@ import explainDiffSkill from '../../.claude/skills/explain-diff-html/SKILL.md?ra
 import makefile from '../../Makefile?raw';
 import pagesWorkflow from '../../.github/workflows/pages.yml?raw';
 import checksWorkflow from '../../.github/workflows/checks.yml?raw';
+import ciWorkflow from '../../.github/workflows/ci.yml?raw';
 import epicTemplate from '../../.github/ISSUE_TEMPLATE/epic.md?raw';
 import taskTemplate from '../../.github/ISSUE_TEMPLATE/task.md?raw';
 import prTemplate from '../../.github/pull_request_template.md?raw';
@@ -44,6 +45,7 @@ export const FILES: Record<string, string> = {
   'Makefile': makefile,
   '.github/workflows/pages.yml': pagesWorkflow,
   '.github/workflows/checks.yml': checksWorkflow,
+  '.github/workflows/ci.yml': ciWorkflow,
   '.github/ISSUE_TEMPLATE/epic.md': epicTemplate,
   '.github/ISSUE_TEMPLATE/task.md': taskTemplate,
   '.github/pull_request_template.md': prTemplate,
