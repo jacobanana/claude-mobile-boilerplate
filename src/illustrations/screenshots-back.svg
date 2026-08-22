@@ -55,8 +55,8 @@
   <rect class="s-card" x="158" y="456" width="152" height="44" rx="12"/>
   <g class="s-ic" transform="translate(172,468)"><circle cx="5" cy="4" r="2.5"/><circle cx="5" cy="16" r="2.5"/><circle cx="15" cy="8" r="2.5"/><path d="M5 6.5v7M15 10.5v2a4 4 0 0 1-4 4H8"/></g>
   <text class="s-d sm" x="198" y="484">#128</text>
-  <text class="s-green sm b" x="230" y="484">+64</text>
-  <text class="s-red sm b" x="264" y="484">-12</text>
+  <text class="s-green sm b" x="240" y="484">+64</text>
+  <text class="s-red sm b" x="272" y="484">-12</text>
 
   <!-- and the reply that keeps it going -->
   <rect class="s-card" x="16" y="612" width="328" height="102" rx="18"/>
