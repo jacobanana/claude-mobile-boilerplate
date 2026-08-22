@@ -55,69 +55,50 @@
     <!-- ================================================================== -->
     <section id="system">
       <h2 data-short="The system">The loop</h2>
-      <p class="section-note">Seven blocks. Tap any one for the section that explains it.</p>
+      <p class="section-note">Five blocks. Tap one for the section that explains it.</p>
 
-      <div class="system">
-        <div class="sys-blocks two">
-          <a class="sys-block" href="#chat">
-            <b>A message</b>
-            <span>You describe the task in the Claude app.</span>
-            <em>Workflow 1 &darr;</em>
+      <ol class="bd">
+        <li>
+          <a href="#chat">
+            <span class="bd-hex"><i>1</i></span>
+            <b>You ask</b>
+            <span>A message, from your phone.</span>
           </a>
-          <a class="sys-block" href="#issues">
-            <b>An issue</b>
-            <span>Or you write it down first, and point at it.</span>
-            <em>Workflow 2 &darr;</em>
+        </li>
+        <li>
+          <a href="#issues">
+            <span class="bd-hex"><i>2</i></span>
+            <b>Or you file it</b>
+            <span>An issue, and a line pointing at it.</span>
           </a>
-        </div>
-
-        <p class="arrow"><span>starts a session</span></p>
-
-        <a class="sys-block" href="#setup">
-          <b>A fresh container</b>
-          <span>Clones the repo and prepares itself before the first check.</span>
-          <em>Setup &darr;</em>
-        </a>
-
-        <p class="arrow"><span>the agent works</span></p>
-
-        <a class="sys-block" href="#skills">
-          <b>It builds the change</b>
-          <span>Then photographs it, at phone and desktop widths, unasked.</span>
-          <em>Skills &darr;</em>
-        </a>
-
-        <p class="arrow"><span>every commit passes through</span></p>
-
-        <a class="sys-block accent" href="#setup">
-          <b>The gate</b>
-          <span>A hook denies the commit until types and tests pass.</span>
-          <em>Setup &darr;</em>
-        </a>
-
-        <p class="arrow"><span>opens a pull request</span></p>
-
-        <a class="sys-block" href="#skills">
-          <b>You read it on the phone</b>
-          <span>Prose, screenshots, and a green tick from the same checks.</span>
-          <em>Skills &darr;</em>
-        </a>
-
-        <p class="arrow"><span>you merge</span></p>
-
-        <a class="sys-block" href="#deploy">
-          <b>Deployed</b>
-          <span>Merging is the deploy &mdash; here to GitHub Pages, in your repo to something else.</span>
-          <em>Deployment &darr;</em>
-        </a>
-
-        <p class="flow-loop">&#8635; &nbsp;Next task</p>
-      </div>
+        </li>
+        <li>
+          <a href="#setup">
+            <span class="bd-hex"><i>3</i></span>
+            <b>It can't commit red</b>
+            <span>A hook runs the checks first.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#skills">
+            <span class="bd-hex"><i>4</i></span>
+            <b>It shows you</b>
+            <span>Screenshots, before the pull request.</span>
+          </a>
+        </li>
+        <li>
+          <a href="#deploy">
+            <span class="bd-hex"><i>5</i></span>
+            <b>You merge</b>
+            <span>Merging is the deploy.</span>
+          </a>
+        </li>
+      </ol>
 
       <p>
-        You are in three of those blocks. The rest happens in a container you
-        never see, and works because a handful of files in the repository tell
-        it what to do.
+        You are in blocks 1, 2 and 5. The rest happens in a container you never
+        see, and works because a handful of files in the repository tell it
+        what to do.
       </p>
     </section>
 
