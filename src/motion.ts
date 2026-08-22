@@ -28,6 +28,7 @@ const REVEAL = [
   '.rw',
   '.code-block',
   '.phases',
+  '.diagram',
 ];
 
 /** Containers whose children are a sequence, and should cascade. */

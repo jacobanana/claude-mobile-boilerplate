@@ -1045,6 +1045,82 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
   .screen svg .s-tap-halo { animation: none; opacity: 0.3; transform: none; }
 }
 
+/* --- the system diagram --------------------------------------------------- */
+/* Same rule as the phone screens — geometry and classes in the SVG, every
+   colour a token here — but the page's own palette rather than --dev-*. Those
+   tokens belong to the drawings *of* the tools; this is a drawing of how they
+   are wired together, and it sits on the page rather than inside a phone.
+   The deployment keeps --app-*, for the reason it always has: what you
+   shipped is not a fourth part of the tooling. */
+
+.diagram { max-width: 27rem; margin: 2rem auto 2.5rem; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram svg text { font-family: var(--sans); }
+
+/* No font-size here on purpose, as with the screens: a declaration would beat
+   every font-size attribute in the drawing at once. */
+.diagram svg .d-cap {
+  fill: var(--ink-faint);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.diagram svg .d-t { fill: var(--ink); font-weight: 600; }
+.diagram svg .d-d { fill: var(--ink-soft); }
+.diagram svg .d-lab { fill: var(--ink-faint); }
+
+/* Dashed, because neither group is a thing you can point at: "your phone" and
+   "github.com" are what the cards inside them have in common. */
+.diagram svg .d-panel {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-dasharray: 4 5;
+}
+.diagram svg .d-card { fill: var(--paper-raised); stroke: var(--rule-strong); }
+.diagram svg .d-sunk { fill: var(--paper-sunk); stroke: var(--rule); }
+
+.diagram svg .d-mark-claude {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.diagram svg .d-mark-github { fill: var(--ink); }
+
+/* Four line colours, and they are the legend: the session is the accent, you
+   are the ink, the chain between the cards is faint because it happens
+   without either of you, and the way back is the deployed site's own teal. */
+.diagram svg .d-rail-claude,
+.diagram svg .d-rail-you,
+.diagram svg .d-flow,
+.diagram svg .d-return {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.diagram svg .d-rail-claude { stroke: var(--accent); }
+.diagram svg .d-rail-you { stroke: var(--ink-soft); }
+.diagram svg .d-flow { stroke: var(--ink-faint); }
+.diagram svg .d-return { stroke: var(--app-1-ink); }
+
+/* The arrowheads are filled triangles rather than a marker: an inline SVG on
+   a page full of inline SVGs shares one id space, and a marker is the one
+   part of a drawing that needs an id to be referenced at all. */
+.diagram svg .d-head,
+.diagram svg .d-head-claude,
+.diagram svg .d-head-you,
+.diagram svg .d-head-app { stroke: none; }
+.diagram svg .d-head { fill: var(--ink-faint); }
+.diagram svg .d-head-claude { fill: var(--accent); }
+.diagram svg .d-head-you { fill: var(--ink-soft); }
+.diagram svg .d-head-app { fill: var(--app-1-ink); }
+
+.diagram svg .d-app {
+  fill: var(--app-card);
+  stroke: color-mix(in srgb, var(--app-1-ink) 55%, transparent);
+}
+.diagram svg .d-app-t { fill: var(--app-ink); font-weight: 600; }
+.diagram svg .d-app-d { fill: var(--app-dim); }
+
 /* --- chapters ------------------------------------------------------------- */
 /* What used to be a tab strip. The panels were always full sections of prose
    under their own <h3> — the strip only ever hid two thirds of them behind a

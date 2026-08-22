@@ -4,6 +4,7 @@
 import './styles.css';
 import { mountCodeBlocks } from './code';
 import { mountCopyButtons } from './copy';
+import { mountDiagrams } from './diagram';
 import { mountMotion } from './motion';
 import { mountNav } from './nav';
 import { mountScreens } from './screens';
@@ -11,6 +12,7 @@ import { mountScreens } from './screens';
 mountCodeBlocks();
 mountCopyButtons();
 mountScreens();
+mountDiagrams();
 mountNav();
 // Last, and after the screens in particular: the reveal sets a start state on
 // elements it has measured, and a drawing dropped into a step afterwards

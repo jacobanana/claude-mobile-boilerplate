@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 744" role="img"
+     aria-label="Two apps on your phone, the GitHub side, and the deployment. Claude Code reads the issue and writes one too, clones and pushes the repository — hooks, skills and CI config inside it — and opens the pull request. You write the issue and review and merge it from the GitHub app. The branch goes issue, repository, pull request, Actions, deployment server, and the deployed site comes back to your phone.">
+
+  <!-- ============ your phone ============ -->
+  <text class="d-cap" x="12" y="18" font-size="11">your phone</text>
+  <rect class="d-panel" x="8" y="26" width="384" height="94" rx="16"/>
+
+  <rect class="d-card" x="20" y="38" width="170" height="70" rx="12"/>
+  <g class="d-mark-claude" transform="translate(34 61) scale(0.92)">
+    <path d="M12 3.2v5.2M12 15.6v5.2M3.2 12h5.2M15.6 12h5.2"/>
+    <path d="M5.8 5.8l3.7 3.7M14.5 14.5l3.7 3.7M18.2 5.8l-3.7 3.7M9.5 14.5l-3.7 3.7"/>
+  </g>
+  <text class="d-t" x="66" y="68" font-size="16">Claude Code</text>
+  <text class="d-d" x="66" y="87" font-size="12">the session</text>
+
+  <rect class="d-card" x="210" y="38" width="170" height="70" rx="12"/>
+  <g class="d-mark-github" transform="translate(224 61) scale(0.92)">
+    <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58l-.01-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.23 0 4.63-2.81 5.65-5.49 5.95.43.37.81 1.1.81 2.22l-.01 3.29c0 .32.22.7.83.58C20.57 22.29 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z"/>
+  </g>
+  <text class="d-t" x="256" y="68" font-size="16">GitHub</text>
+  <text class="d-d" x="256" y="87" font-size="12">review, merge</text>
+
+  <!-- The two rails: one per app, down the outside of the GitHub column, so
+       every arrow between an app and a card is a straight line and nothing
+       crosses anything. -->
+  <path class="d-rail-claude" d="M105 108V126q0 12-12 12H44q-12 0-12 12v326"/>
+  <path class="d-rail-you" d="M295 108V126q0 12 12 12h49q12 0 12 12v326"/>
+
+  <!-- ============ github.com ============ -->
+  <text class="d-cap" x="84" y="162" font-size="11">github.com</text>
+  <rect class="d-panel" x="84" y="170" width="232" height="452" rx="16"/>
+
+  <rect class="d-card" x="96" y="186" width="208" height="64" rx="12"/>
+  <text class="d-t" x="112" y="214" font-size="16">Issues</text>
+  <text class="d-d" x="112" y="232" font-size="12">the brief, written down</text>
+
+  <rect class="d-card" x="96" y="286" width="208" height="124" rx="12"/>
+  <text class="d-t" x="112" y="314" font-size="16">Repository</text>
+  <text class="d-d" x="112" y="332" font-size="12">cloned fresh per session</text>
+  <rect class="d-sunk" x="112" y="346" width="54" height="48" rx="9"/>
+  <rect class="d-sunk" x="173" y="346" width="54" height="48" rx="9"/>
+  <rect class="d-sunk" x="234" y="346" width="54" height="48" rx="9"/>
+  <text class="d-t" x="139" y="375" font-size="12.5" text-anchor="middle">hooks</text>
+  <text class="d-t" x="200" y="375" font-size="12.5" text-anchor="middle">skills</text>
+  <text class="d-t" x="261" y="375" font-size="12.5" text-anchor="middle">CI / CD</text>
+
+  <rect class="d-card" x="96" y="446" width="208" height="64" rx="12"/>
+  <text class="d-t" x="112" y="474" font-size="16">Pull request</text>
+  <text class="d-d" x="112" y="492" font-size="12">the diff, the screenshots</text>
+
+  <rect class="d-card" x="96" y="546" width="208" height="64" rx="12"/>
+  <text class="d-t" x="112" y="574" font-size="16">Actions</text>
+  <text class="d-d" x="112" y="592" font-size="12">checks, then deploy</text>
+
+  <!-- ============ the chain down the middle ============ -->
+  <g class="d-flow">
+    <path d="M200 250v28"/>
+    <path class="d-head" d="M195 278h10l-5 8Z"/>
+    <path d="M200 410v28"/>
+    <path class="d-head" d="M195 438h10l-5 8Z"/>
+    <path d="M200 510v28"/>
+    <path class="d-head" d="M195 538h10l-5 8Z"/>
+    <path d="M200 610v28"/>
+    <path class="d-head" d="M195 638h10l-5 8Z"/>
+  </g>
+  <text class="d-lab" x="208" y="272" font-size="11.5">the brief</text>
+  <text class="d-lab" x="208" y="432" font-size="11.5">the branch</text>
+  <text class="d-lab" x="208" y="532" font-size="11.5">checks run</text>
+  <text class="d-lab" x="208" y="632" font-size="11.5">deploy on merge</text>
+
+  <!-- ============ what each app touches ============ -->
+  <g class="d-rail-claude">
+    <path d="M42 218h44"/>
+    <path class="d-head-claude" d="M86 213v10l8-5ZM42 213v10l-8-5Z"/>
+    <path d="M42 352h44"/>
+    <path class="d-head-claude" d="M86 347v10l8-5ZM42 347v10l-8-5Z"/>
+    <path d="M32 478h54"/>
+    <path class="d-head-claude" d="M86 473v10l8-5Z"/>
+  </g>
+  <text class="d-lab" x="64" y="210" font-size="11.5" text-anchor="middle">reads</text>
+  <text class="d-lab" x="64" y="236" font-size="11.5" text-anchor="middle">writes</text>
+  <text class="d-lab" x="64" y="344" font-size="11.5" text-anchor="middle">clone</text>
+  <text class="d-lab" x="64" y="370" font-size="11.5" text-anchor="middle">push</text>
+  <text class="d-lab" x="60" y="470" font-size="11.5" text-anchor="middle">opens</text>
+
+  <g class="d-rail-you">
+    <path d="M368 218h-54"/>
+    <path class="d-head-you" d="M314 213v10l-8-5Z"/>
+    <path d="M368 478h-54"/>
+    <path class="d-head-you" d="M314 473v10l-8-5Z"/>
+  </g>
+  <text class="d-lab" x="340" y="210" font-size="11.5" text-anchor="middle">writes</text>
+  <text class="d-lab" x="340" y="470" font-size="11.5" text-anchor="middle">reviews</text>
+  <text class="d-lab" x="340" y="496" font-size="11.5" text-anchor="middle">merges</text>
+
+  <!-- ============ the deployment, and the way back ============ -->
+  <rect class="d-app" x="110" y="646" width="180" height="74" rx="14"/>
+  <text class="d-app-t" x="200" y="678" font-size="16" text-anchor="middle">Deployment server</text>
+  <text class="d-app-d" x="200" y="699" font-size="12" text-anchor="middle">the live site</text>
+
+  <path class="d-return" d="M110 683H26q-12 0-12-12V132"/>
+  <path class="d-head-app" d="M9 132h10l-5-8Z"/>
+  <text class="d-lab" x="62" y="672" font-size="11.5" text-anchor="middle">check it live</text>
+</svg>

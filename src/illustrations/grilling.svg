@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The grilling under way: the ask in a bubble, a collapsed row of what it looked up for itself, one question with its recommended answer, your one-word reply in a bubble, and the next question already asked. The composer is empty and waiting.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:06</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+  <g class="s-ic" transform="translate(14,48)"><path d="M11 5l-6 7 6 7M5 12h14"/></g>
+  <text class="s-t sm b" x="180" y="60" text-anchor="middle">Grilling the nav overlap on…</text>
+  <text class="s-f xs" x="180" y="76" text-anchor="middle">orchard · Default Cl…</text>
+  <g class="s-ic" transform="translate(298,48)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="17" cy="9" r="2.5"/><path d="M6 8.5v7M15 11l-7 5"/></g>
+  <g class="s-sb" transform="translate(330,48)"><circle cx="6" cy="5" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="6" cy="19" r="1.8"/></g>
+  <rect class="s-hair" x="0" y="94" width="360" height="1"/>
+
+  <!-- What you asked for: a subject, not a brief. -->
+  <rect class="s-bubble" x="86" y="112" width="258" height="80" rx="22"/>
+  <text class="s-t md serif" x="106" y="144">/grilling — the nav overlap</text>
+  <text class="s-t md serif" x="106" y="170">on iPhone.</text>
+
+  <!-- Facts are its job, never yours: it went and looked before asking. -->
+  <text class="s-d sm" x="20" y="228">Ran 4 commands, read 3 files  ›</text>
+
+  <!-- One question, and its own recommended answer under it. Never two. -->
+  <text class="s-t md serif b" x="20" y="270">❓ Which widths is it wrong at?</text>
+  <text class="s-t md serif" x="20" y="296">It overlaps at 390 and clears at</text>
+  <text class="s-t md serif" x="20" y="322">1440. Phone only, or both?</text>
+  <text class="s-t md serif" x="20" y="360">➡️ Both — the masthead should</text>
+  <text class="s-t md serif" x="20" y="386">measure itself at every width.</text>
+
+  <!-- Answering is a word, which is why this works on a phone. -->
+  <rect class="s-bubble" x="262" y="410" width="82" height="52" rx="22"/>
+  <text class="s-t md serif" x="303" y="442" text-anchor="middle">Both.</text>
+
+  <text class="s-t md serif b" x="20" y="502">❓ What does done look like?</text>
+  <text class="s-t md serif" x="20" y="540">➡️ A heading anchored from the</text>
+  <text class="s-t md serif" x="20" y="566">nav clears it at 390 and 1440.</text>
+
+  <!-- The same composer as every other reply. -->
+  <rect class="s-card" x="16" y="612" width="328" height="102" rx="18"/>
+  <text class="s-f md serif" x="34" y="648">Add feedback…</text>
+  <text class="s-d lg" x="36" y="692" text-anchor="middle">+</text>
+  <rect class="s-chip" x="56" y="676" width="80" height="30" rx="15"/>
+  <text class="s-t sm" x="96" y="696" text-anchor="middle">Opus 5</text>
+  <rect class="s-chip" x="144" y="676" width="86" height="30" rx="15"/>
+  <text class="s-t sm" x="187" y="696" text-anchor="middle">⚡  Auto</text>
+  <g class="s-ic" transform="translate(310,679)"><rect x="7" y="2" width="8" height="12" rx="4"/><path d="M4 12a7 7 0 0 0 14 0M11 19v3"/></g>
+</svg>
