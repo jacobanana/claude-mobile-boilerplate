@@ -4,6 +4,12 @@
 #
 #   bash .claude/skills/explain-diff-html/scripts/publish.sh <file.html> [pr-number]
 #
+# A directory sitting next to the page and named after it — page.html and
+# page/ — is published with it, which is where the screenshots go. The page
+# then reaches them at `page/after-phone.png`, a relative path that resolves
+# the same under the rendered link, the raw one and the permalink, because all
+# three address the one commit written here.
+#
 # The branch is an orphan: no history in common with main, nothing on it but
 # these pages. It is a collection that stays open, never a pull request, so
 # `git log origin/pr-diff-explained` is the only index it needs.
@@ -41,6 +47,12 @@ if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
   parent=$(git rev-parse "refs/remotes/origin/$branch")
 fi
 
+# Screenshots ride along in a directory named after the page. Naming it after
+# the page rather than a shared `assets/` is what makes two pages published on
+# the same day unable to overwrite each other's shots.
+stem=${name%.html}
+assets_dir=$(dirname "$src")/$stem
+
 # The name, not the file: git rejects a zero-byte index ("index file smaller
 # than expected"), and it writes its own the moment it is handed a path.
 tmp_index=$(mktemp) && rm -f "$tmp_index"
@@ -53,8 +65,41 @@ blob=$(git hash-object -w -- "$src") || exit 1
 export GIT_INDEX_FILE="$tmp_index"
 [[ -n $parent ]] && { git read-tree "$parent" || exit 1; }
 git update-index --add --cacheinfo "100644,$blob,$name" || exit 1
+
+# Clear the page's old shots before adding the new ones. Adding on top would
+# leave a screenshot of a layout nobody ships in the tree, still reachable at
+# the path the previous version of the page pointed at.
+if [[ -n $parent ]]; then
+  while IFS= read -r -d '' old; do
+    git update-index --force-remove -- "$old" || exit 1
+  done < <(git ls-files -z -- "$stem/")
+fi
+
+assets=0
+bytes=0
+if [[ -d $assets_dir ]]; then
+  while IFS= read -r -d '' shot; do
+    rel=${shot#"$assets_dir"/}
+    # Images only: the directory is assembled by hand next to a draft in /tmp,
+    # and a stray log or .DS_Store published beside the page is forever.
+    case ${rel,,} in
+      *.png|*.jpg|*.jpeg|*.gif|*.webp|*.avif|*.svg) ;;
+      *) echo "skipping non-image asset: $rel" >&2; continue ;;
+    esac
+    shot_blob=$(git hash-object -w -- "$shot") || exit 1
+    git update-index --add --cacheinfo "100644,$shot_blob,$stem/$rel" || exit 1
+    assets=$((assets + 1))
+    bytes=$((bytes + $(wc -c <"$shot")))
+  done < <(find "$assets_dir" -type f -print0 | sort -z)
+fi
+
 tree=$(git write-tree) || exit 1
 unset GIT_INDEX_FILE
+
+# The branch keeps every page ever published, so weight added here is never
+# reclaimed. Phone-width PNGs are tens of kilobytes; a megabyte of them means
+# full-page desktop shots that the reader will scroll past on a phone anyway.
+(( bytes > 4 * 1024 * 1024 )) && echo "warning: ${bytes} bytes of screenshots — prefer phone-width shots" >&2
 
 subject="explain${pr:+ PR #$pr}: $name"
 commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$subject") || exit 1
@@ -72,6 +117,7 @@ done
 origin_url=$(git remote get-url origin)
 echo "sha=$commit"
 echo "file=$name"
+echo "assets=$assets"
 
 # Only GitHub has these URL shapes. Somewhere else, say so rather than print a
 # link that looks right and 404s from a pull request comment.
