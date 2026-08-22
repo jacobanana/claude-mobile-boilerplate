@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR #8 — Illustrating the workflows with a carousel of phone screens</title>
+<style>
+:root {
+  --paper: #fbf9f6; --raised: #ffffff; --sunk: #f2eee8;
+  --ink: #1e1b18; --ink-soft: #55504a; --ink-faint: #8a837a;
+  --rule: #e3ddd4; --rule-strong: #d2cabe;
+  --accent: #b8532e; --accent-soft: #f6e7e0; --accent-ink: #8f3f21;
+  --good: #2f7a3d; --good-soft: #e6f2e6;
+  --bad: #b3261e; --bad-soft: #fbe9e7;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Iowan Old Style", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16151a; --raised: #1e1d23; --sunk: #121116;
+    --ink: #ece8e2; --ink-soft: #b3aca3; --ink-faint: #7d766d;
+    --rule: #2e2c34; --rule-strong: #3d3a44;
+    --accent: #e2825c; --accent-soft: #34241d; --accent-ink: #f0a483;
+    --good: #8fbf8a; --good-soft: #1e2a1e;
+    --bad: #f0857c; --bad-soft: #2e1c1a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.65 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 5rem; }
+h1 { font: 600 clamp(1.9rem, 6vw, 2.8rem)/1.15 var(--serif); letter-spacing: -0.02em; margin: 2.5rem 0 0.8rem; }
+h2 { font: 600 clamp(1.35rem, 4.5vw, 1.8rem)/1.2 var(--serif); letter-spacing: -0.015em; margin: 3.2rem 0 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+h3 { font: 600 1.06em/1.35 var(--sans); margin: 2rem 0 0.5rem; }
+h4 { font: 600 0.92em/1.4 var(--sans); color: var(--ink-soft); margin: 1.4rem 0 0.4rem; }
+p { margin: 0 0 1.05rem; }
+p, li { overflow-wrap: break-word; }
+a { color: var(--accent-ink); text-underline-offset: 2px; }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--sunk); border: 1px solid var(--rule); border-radius: 4px; padding: 0.08em 0.34em; }
+pre { margin: 1.2rem 0; padding: 0.9rem 1rem; background: var(--sunk); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; font: 400 13px/1.6 var(--mono); white-space: pre; }
+pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.35rem; }
+li { margin-bottom: 0.4rem; }
+li::marker { color: var(--ink-faint); }
+strong { font-weight: 600; }
+.lede { font-size: 1.1em; color: var(--ink-soft); }
+.eyebrow { font: 500 12px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 2.5rem 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.meta li { margin: 0; font: 500 12px/1 var(--mono); color: var(--ink-soft); background: var(--sunk); border: 1px solid var(--rule); border-radius: 999px; padding: 0.42rem 0.7rem; }
+
+nav.toc { background: var(--raised); border: 1px solid var(--rule); border-radius: 12px; padding: 1rem 1.1rem; margin: 2rem 0 1rem; }
+nav.toc p { font: 600 11px/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.7rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; }
+nav.toc li { margin-bottom: 0.25rem; font-size: 0.94em; }
+
+.note { border-left: 3px solid var(--accent); background: var(--raised); border-radius: 0 10px 10px 0; padding: 0.9rem 1.1rem; margin: 1.5rem 0; font-size: 0.95em; }
+.note > :last-child { margin-bottom: 0; }
+.note b { display: block; font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+.skip { font-size: 0.9em; color: var(--ink-faint); font-style: italic; }
+
+figure { margin: 1.8rem 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule-strong); border-radius: 12px; }
+figcaption { font-size: 0.85em; color: var(--ink-soft); margin-top: 0.55rem; }
+.shots { display: grid; gap: 1.2rem; }
+@media (min-width: 34rem) { .shots.two { grid-template-columns: 1fr 1fr; } }
+.shots figure { margin: 0; }
+.phone-shot img { max-width: 390px; margin: 0 auto; }
+
+/* diagram family 1: a pipeline of boxes carrying example data */
+.pipe { display: grid; gap: 0.5rem; margin: 1.6rem 0; }
+@media (min-width: 40rem) { .pipe.row { grid-auto-flow: column; grid-auto-columns: 1fr; align-items: stretch; } }
+.pbox { border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--raised); padding: 0.7rem 0.85rem; }
+.pbox b { display: block; font: 600 11px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.3rem; }
+.pbox code { background: none; border: 0; padding: 0; font-size: 0.82em; color: var(--ink); }
+.pbox.hit { border-color: var(--accent); }
+.pbox.good { border-color: var(--good); }
+.pbox.bad { border-color: var(--bad); }
+.arrow { color: var(--accent); text-align: center; font-size: 0.9em; }
+@media (min-width: 40rem) { .pipe.row .arrow { display: grid; place-items: center; } }
+
+/* diagram family 2: a miniature of the UI */
+.mini { border: 1px solid var(--rule-strong); border-radius: 14px; overflow: hidden; width: 148px; }
+.mini .bar { height: 26px; display: flex; align-items: center; padding: 0 8px; font: 600 9px/1 var(--sans); }
+.mini .body { padding: 8px; display: grid; gap: 6px; }
+.mini .line { height: 7px; border-radius: 4px; }
+.mini .block { height: 34px; border-radius: 6px; }
+.mini .pill { height: 16px; width: 62px; border-radius: 8px; }
+.mini.lit { background: #ffffff; }
+.mini.lit .bar { background: #f4f1ec; color: #1e1b18; }
+.mini.lit .line, .mini.lit .block { background: #eae6df; }
+.mini.lit .pill { background: #1e1b18; }
+.mini.dim { background: #0d0d0f; }
+.mini.dim .bar { background: #1a1a1e; color: #f1eee8; }
+.mini.dim .line, .mini.dim .block { background: #2f2f35; }
+.mini.dim .pill { background: #ffffff; }
+.minis { display: flex; gap: 1.1rem; flex-wrap: wrap; align-items: flex-start; margin: 1.4rem 0; }
+.minis figcaption { text-align: center; max-width: 148px; }
+
+/* diagram family 3: the scroll track */
+.track { border: 1px dashed var(--rule-strong); border-radius: 12px; padding: 1rem 0.6rem 0.6rem; margin: 1.5rem 0; position: relative; overflow-x: auto; }
+.track-row { display: flex; gap: 0.6rem; min-width: 30rem; }
+.tframe { flex: 0 0 8rem; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--raised); padding: 0.55rem; text-align: center; font-size: 0.8em; color: var(--ink-soft); }
+.tframe.on { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 2px var(--accent-soft); }
+.tframe b { display: block; font-size: 1.05em; color: var(--ink); }
+.tframe span { font: 500 11px/1.4 var(--mono); color: var(--ink-faint); }
+.viewport-mark { margin-top: 0.7rem; font: 500 12px/1.5 var(--mono); color: var(--accent); }
+
+table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.92em; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 12px/1.4 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-faint); }
+td code { font-size: 0.86em; }
+
+/* quiz */
+.q { border: 1px solid var(--rule); border-radius: 12px; background: var(--raised); padding: 1.1rem 1.15rem; margin: 1.3rem 0; }
+.q h4 { margin: 0 0 0.8rem; color: var(--ink); font-size: 1em; }
+.q button { display: block; width: 100%; text-align: left; font: 400 0.95em/1.45 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 9px; padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; cursor: pointer; }
+.q button:hover:not(:disabled) { border-color: var(--ink-faint); }
+.q button:disabled { cursor: default; }
+.q button.right { border-color: var(--good); background: var(--good-soft); }
+.q button.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.q .fb { display: none; margin: 0.6rem 0 0; padding: 0.7rem 0.8rem; border-radius: 9px; font-size: 0.9em; background: var(--sunk); border: 1px solid var(--rule); }
+.q .fb.show { display: block; }
+.score { font: 600 0.95em/1.5 var(--sans); color: var(--accent-ink); margin-top: 1.2rem; }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1.5rem; color: var(--ink-faint); font-size: 0.88em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="eyebrow">Pull request #8 · claude-mobile-boilerplate</p>
+<h1>Drawing the phone the page keeps talking about</h1>
+
+<p class="lede">
+  The site explains a workflow that happens entirely on a phone, and until
+  this change it showed you none of it. This adds eight phone screens drawn
+  in SVG, and a carousel that walks through them one step at a time. The
+  interesting part is not the pictures — it is that they carry no colours,
+  and that the carousel never counts anything.
+</p>
+
+<ul class="meta">
+  <li>16 files</li>
+  <li>+1079 / −7</li>
+  <li>8 new SVG screens</li>
+  <li>2 new modules</li>
+  <li>6 new tests</li>
+</ul>
+
+<nav class="toc">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#intuition">The intuition</a></li>
+    <li><a href="#evidence">What it looks like</a></li>
+    <li><a href="#code">The code, walked through</a></li>
+    <li><a href="#scrub">The correction halfway through</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="background">1. Background</h2>
+
+<h3>The wider setting</h3>
+<p class="skip">Skip to “What the workflow sections looked like” if you know this repository.</p>
+
+<p>
+  This repository is two things that are deliberately the same thing. It is a
+  <strong>boilerplate</strong> — the <code>.claude/</code> directory, some
+  shell scripts, a <code>Makefile</code> — that you copy into a project so
+  that an agent working from your phone can prepare a container, run a gate
+  before every commit, and photograph its own work. And it is a
+  <strong>single-page site</strong> that explains that boilerplate, built with
+  the boilerplate it explains.
+</p>
+
+<p>
+  One rule holds the site together: <em>the page quotes the repo, it never
+  restates it.</em> Every file listing you see on the site is a Vite
+  <code>?raw</code> import of the actual file on disk, resolved at build time.
+  There is no second copy of <code>checks.sh</code> inside <code>src/</code>.
+  Rename a file and the build fails, which is the whole benefit — a docs site
+  that paraphrases its own repository is wrong within a month and nobody finds
+  out.
+</p>
+
+<p>
+  Mechanically the page is plain: prose lives in <code>index.html</code>,
+  behaviour lives in small modules under <code>src/</code>, and
+  <code>main.ts</code> does nothing but call them. Each module finds its own
+  placeholders in the markup and fills them in:
+</p>
+
+<pre><code>src/code.ts    →  every [data-file] div  →  the real file, highlighted
+src/copy.ts    →  every .code block      →  a copy-to-clipboard button
+src/nav.ts     →  every section[id] > h2 →  the table of contents + scrollspy</code></pre>
+
+<p>
+  Colour is equally strict. Every colour on the site is a CSS custom property
+  defined once on <code>:root</code> and redefined once inside a
+  <code>prefers-color-scheme: dark</code> block. Nothing has its only
+  definition inside the media query, so a light-mode reader never meets an
+  undefined variable. There is no theme toggle and nothing is stored.
+</p>
+
+<h3>What the workflow sections looked like</h3>
+
+<p>
+  The page opens with two sections describing the same loop. Workflow 1:
+  open the app, start a session, pick the repository, describe the task, wait,
+  look at the screenshots, merge the pull request. Workflow 2 is identical
+  except the task is written down in a GitHub issue first, so the message is
+  one line — <code>implement issue 42</code>.
+</p>
+
+<p>
+  Both were told entirely in words: a vertical “flow” list of steps with a
+  dot per step, and — in workflow 2 — two small boxes contrasting <em>the
+  message describes the task</em> with <em>the issue describes the task</em>.
+  Accurate, and completely abstract. A reader who has never opened Claude
+  Code on a phone had no idea what any of those seven steps actually looked
+  like, on a page whose entire subject is what they look like.
+</p>
+
+<div class="note">
+  <b>The gap this change closes</b>
+  <p>
+    The repo already photographs everything — the <code>app-screenshots</code>
+    skill takes phone and desktop shots of every visual change and sends them
+    into the chat. But those are shots of <em>this site</em>. Nobody had ever
+    drawn the thing the site is about: the phone.
+  </p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="intuition">2. The intuition</h2>
+
+<p>
+  Four ideas carry this change. Two are about the drawings, two are about the
+  carousel.
+</p>
+
+<h3>Idea 1 — a drawing with no colours in it</h3>
+
+<p>
+  The obvious way to add a phone mockup is to export a PNG. That fails here
+  for a boring reason: the site has a dark mode. A screenshot of a dark phone
+  glows on a light page, and a light one looks bleached at night. You would
+  need two of every image, and a way to swap them.
+</p>
+
+<p>
+  So the illustrations are SVG, and — this is the trick — they contain no
+  colour at all. Every shape carries a class name, and the stylesheet turns
+  that class into a token. The same eight files render twice:
+</p>
+
+<div class="pipe row">
+  <div class="pbox"><b>the drawing</b><code>&lt;rect class="s-card"/&gt;</code></div>
+  <div class="arrow">→</div>
+  <div class="pbox hit"><b>styles.css</b><code>.s-card { fill: var(--dev-card) }</code></div>
+  <div class="arrow">→</div>
+  <div class="pbox"><b>the token, light</b><code>--dev-card: #f4f1ec</code></div>
+</div>
+<div class="pipe row">
+  <div class="pbox"><b>the same drawing</b><code>&lt;rect class="s-card"/&gt;</code></div>
+  <div class="arrow">→</div>
+  <div class="pbox hit"><b>the same rule</b><code>.s-card { fill: var(--dev-card) }</code></div>
+  <div class="arrow">→</div>
+  <div class="pbox"><b>the token, dark</b><code>--dev-card: #1a1a1e</code></div>
+</div>
+
+<div class="minis">
+  <figure>
+    <div class="mini lit">
+      <div class="bar">02:09</div>
+      <div class="body">
+        <div class="line"></div><div class="line"></div>
+        <div class="block"></div><div class="pill"></div>
+      </div>
+    </div>
+    <figcaption>One file, light tokens.</figcaption>
+  </figure>
+  <figure>
+    <div class="mini dim">
+      <div class="bar">02:09</div>
+      <div class="body">
+        <div class="line"></div><div class="line"></div>
+        <div class="block"></div><div class="pill"></div>
+      </div>
+    </div>
+    <figcaption>The same file, dark tokens. No second copy, no swap.</figcaption>
+  </figure>
+</div>
+
+<h3>Idea 2 — which is why they are inlined, not linked</h3>
+
+<p>
+  A custom property is inherited down the DOM tree. That inheritance is what
+  makes idea 1 work — and it stops dead at an <code>&lt;img&gt;</code>. An
+  image element loads a <em>separate document</em>; the page's
+  <code>--dev-card</code> never reaches inside it, so an
+  <code>&lt;img src="merge.svg"&gt;</code> would render with whatever colours
+  the file itself declares, which in our case is none at all.
+</p>
+
+<div class="pipe row">
+  <div class="pbox bad"><b>&lt;img src="merge.svg"&gt;</b><code>--dev-card ✗ does not cross</code><br><code>result: an unpainted drawing</code></div>
+  <div class="pbox good"><b>inlined via ?raw</b><code>--dev-card ✓ inherited</code><br><code>result: follows the reader's theme</code></div>
+</div>
+
+<p>
+  So the SVG is imported as a string and injected into the page, exactly like
+  the code listings already are. It gets us the second benefit for free: the
+  same “one place knows what exists” discipline. <code>screens.ts</code> holds
+  the imports, and a renamed file breaks <code>npm run build</code> rather
+  than quietly leaving a hole in the page.
+</p>
+
+<h3>Idea 3 — the carousel measures, it does not count</h3>
+
+<p>
+  The tempting implementation of a carousel is a variable called
+  <code>current</code> that you increment when someone taps “next”. It works
+  until the reader does anything else. A swipe on a phone, a two-finger
+  trackpad flick, a tap on a dot, a browser restoring the scroll position on
+  reload — all of those move the strip <em>without going through your
+  counter</em>, and the dots quietly start lying.
+</p>
+
+<p>
+  The strip here is an ordinary horizontal scroller with CSS scroll snapping,
+  so the browser already owns the position. The current frame is therefore
+  derived from that position, every time it changes: take the centre of the
+  viewport, and find the frame centre nearest to it.
+</p>
+
+<div class="track">
+  <div class="track-row">
+    <div class="tframe"><b>1</b><span>centre 140</span></div>
+    <div class="tframe on"><b>2</b><span>centre 420</span></div>
+    <div class="tframe"><b>3</b><span>centre 700</span></div>
+    <div class="tframe"><b>4</b><span>centre 980</span></div>
+  </div>
+  <p class="viewport-mark">
+    scrollLeft + clientWidth / 2 = 290 &nbsp;→&nbsp; |290−140| = 150,
+    |290−420| = 130 &nbsp;→&nbsp; nearest is frame 2
+  </p>
+</div>
+
+<p>
+  That is the whole of <code>nearestIndex</code>, and it is pure: a number and
+  a list of numbers in, an index out. Which makes it the part worth unit
+  testing, including the two cases that a hand-rolled counter gets wrong —
+  a scroller rubber-banded past its end, and a strip that has not been laid
+  out yet, where every centre is zero.
+</p>
+
+<p>
+  Its partner, <code>stepIndex</code>, deliberately <em>clamps</em> instead of
+  wrapping. These frames are steps 1 to 7 of a workflow; a “next” that
+  silently returns you to step 1 after step 7 reads as a bug rather than a
+  feature, and a disabled arrow is how the strip says where the end is.
+</p>
+
+<h3>Idea 4 — the buttons only exist if they can work</h3>
+
+<p>
+  The markup in <code>index.html</code> is already a usable gallery on its
+  own: an overflowing row of screens with captions, which every touch device
+  scrolls and snaps without a line of JavaScript. Everything else — arrows,
+  dots, the counter, arrow-key support — is added by <code>carousel.ts</code>
+  at runtime, and is therefore absent when the script is.
+</p>
+
+<div class="pipe row">
+  <div class="pbox"><b>markup alone</b>a scroll-snap strip · swipeable · every caption readable</div>
+  <div class="arrow">+</div>
+  <div class="pbox hit"><b>carousel.ts</b>arrows · dots · counter · arrow keys · dimming of inactive frames</div>
+</div>
+
+<p>
+  The dimming is part of the same bargain. Inactive frames are faded to 45%,
+  which is only meaningful if something is <em>active</em> — so that rule is
+  scoped to <code>.is-enhanced</code>, a class the script adds. Without it,
+  every frame would render at 45% and the whole strip would look broken.
+</p>
+
+<!-- ============================================================ -->
+<h2 id="evidence">3. What it looks like</h2>
+
+<figure class="phone-shot">
+  <img src="2026-08-22-pr-8-workflow-carousel/frame-one-dark.png"
+       alt="The workflow 1 section on a 390px phone in dark mode, showing a drawn Claude app menu inside a phone frame, with the next screen peeking at the right edge and the caption 'Open Claude Code' below.">
+  <figcaption>
+    Frame 1 at 390px, dark. The drawn app menu — Chats, Projects, Artifacts,
+    Code — with the next frame peeking at the edge so the strip reads as
+    swipeable. Every name in the recents list is invented; more on that below.
+  </figcaption>
+</figure>
+
+<figure class="phone-shot">
+  <img src="2026-08-22-pr-8-workflow-carousel/frame-one-light.png"
+       alt="The identical frame in light mode: the same drawing rendered as a white phone with dark text, on the light version of the site.">
+  <figcaption>
+    The identical file in light mode. Nothing was swapped and nothing was
+    duplicated — only the tokens changed underneath the classes. This is
+    idea 1, photographed.
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="2026-08-22-pr-8-workflow-carousel/desktop-chrome.png"
+       alt="The same section at 1440px: the phone frame centred in the prose column with the next frame peeking, and a control bar below with a previous arrow, seven dots, a next arrow and a 1 / 7 counter.">
+  <figcaption>
+    At 1440px the frames stay phone-sized and the control bar appears
+    underneath: arrows, seven dots, and the counter. The left arrow is
+    disabled because clamping means frame 1 has nowhere to go.
+  </figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="code">4. The code, walked through</h2>
+
+<h3>The eight drawings — <code>src/illustrations/*.svg</code></h3>
+
+<p>
+  Each is a 360×740 viewBox — a phone screen, without the bezel, which the CSS
+  supplies. They trace the seven steps of workflow 1, plus one extra for
+  workflow 2:
+</p>
+
+<table>
+  <tr><th>File</th><th>Step</th></tr>
+  <tr><td><code>open-app.svg</code></td><td>The app menu</td></tr>
+  <tr><td><code>sessions.svg</code></td><td>The session list, each naming its repository</td></tr>
+  <tr><td><code>new-session.svg</code></td><td>A new session, repository picked, composer empty</td></tr>
+  <tr><td><code>describe-task.svg</code></td><td>The brief typed in, send button lit</td></tr>
+  <tr><td><code>screenshots-back.svg</code></td><td>The reply: phone and desktop shots, diff chips</td></tr>
+  <tr><td><code>pull-request.svg</code></td><td>The pull request on GitHub for mobile</td></tr>
+  <tr><td><code>merge.svg</code></td><td>Checks passed, ready to merge</td></tr>
+  <tr><td><code>from-issue.svg</code></td><td>The same composer with <code>implement issue 42</code></td></tr>
+</table>
+
+<p>
+  A representative fragment. Note what is <em>not</em> there: no
+  <code>fill</code>, no <code>stroke</code>, no <code>font-size</code> that
+  the stylesheet also wants to set.
+</p>
+
+<pre><code>&lt;rect class="s-card" x="16" y="248" width="328" height="80" rx="16"/&gt;
+&lt;text class="s-t md b" x="84" y="283"&gt;Nav overlaps the header on iPh…&lt;/text&gt;
+&lt;text class="s-d xs" x="84" y="301"&gt;sam-dev/orchard&lt;/text&gt;</code></pre>
+
+<h3>The registry and the mounter</h3>
+
+<p>
+  <code>src/content/screens.ts</code> is the sibling of the existing
+  <code>files.ts</code>: the one place that knows which drawings exist.
+</p>
+
+<pre><code>import openApp from '../illustrations/open-app.svg?raw';
+// …seven more
+
+export const SCREENS: Record&lt;string, string&gt; = {
+  'open-app': openApp,
+  // …
+};</code></pre>
+
+<p>
+  And <code>src/screens.ts</code> fills the placeholders, borrowing the
+  failure mode that <code>code.ts</code> already uses — a visible error, never
+  an empty box, because a hole in a gallery is indistinguishable from an image
+  that has not loaded:
+</p>
+
+<pre><code>for (const el of root.querySelectorAll&lt;HTMLElement&gt;('[data-screen]')) {
+  const name = el.dataset.screen ?? '';
+  const svg = SCREENS[name];
+  el.innerHTML = svg ?? `&lt;p class="code-error"&gt;Missing screen: ${escapeHtml(name)}&lt;/p&gt;`;
+}</code></pre>
+
+<h3>The stylesheet — <code>src/styles.css</code>, +271 lines</h3>
+
+<p>
+  Thirteen new tokens, defined on <code>:root</code> and redefined once in the
+  dark block, then one rule per class in the drawings. One subtlety is worth
+  pointing at, because it is the kind of thing that silently ruins an
+  afternoon:
+</p>
+
+<pre><code>/* No font-size here on purpose. A CSS declaration beats a presentation
+   attribute, so a base size would silently flatten every font-size="34"
+   in the drawings; the size classes below are the only sizes. */
+.screen svg text { fill: var(--dev-text); font-family: var(--sans); }</code></pre>
+
+<p>
+  SVG presentation attributes such as <code>font-size="34"</code> sit at the
+  very bottom of the cascade — below even an unspecific CSS rule. Adding
+  <code>font-size: 13px</code> to that base selector would have collapsed
+  every heading in every drawing to 13px, with no error anywhere.
+</p>
+
+<h3>The carousel — <code>src/carousel.ts</code>, 153 lines</h3>
+
+<p>Two exported pure functions, and a mount function that wires the DOM.</p>
+
+<pre><code>export function nearestIndex(centre: number, centres: number[]): number {
+  let best = 0;
+  let bestGap = Infinity;
+  for (const [i, c] of centres.entries()) {
+    const gap = Math.abs(c - centre);
+    if (gap &lt; bestGap) { bestGap = gap; best = i; }
+  }
+  return best;
+}
+
+export function stepIndex(current: number, delta: number, count: number): number {
+  return Math.min(Math.max(current + delta, 0), Math.max(count - 1, 0));
+}</code></pre>
+
+<p>Inside <code>mount</code>, four things are worth calling out.</p>
+
+<h4>Centres are measured in the track's own coordinates</h4>
+<pre><code>function centres(): number[] {
+  const origin = track.getBoundingClientRect().left - track.scrollLeft;
+  return frames.map((f) => {
+    const box = f.getBoundingClientRect();
+    return box.left - origin + box.width / 2;
+  });
+}</code></pre>
+<p>
+  Rather than <code>offsetLeft</code>, which is relative to whichever ancestor
+  happens to be positioned. Subtracting the scrolled origin turns viewport
+  coordinates into scroll coordinates, which is what
+  <code>scrollLeft</code> speaks.
+</p>
+
+<h4>Scroll is sampled once per painted frame</h4>
+<pre><code>let queued = false;
+track.addEventListener('scroll', () => {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; sync(); });
+}, { passive: true });</code></pre>
+<p>
+  A scroll event fires far more often than the screen repaints, and
+  <code>getBoundingClientRect</code> forces layout. Measuring on every event
+  is how a horizontal scroller starts dropping frames on a phone.
+</p>
+
+<h4>The dots take their labels from the captions</h4>
+<pre><code>dot.setAttribute('aria-label',
+  frame.querySelector('.frame-cap b')?.textContent?.trim() ?? `Screen ${i + 1}`);</code></pre>
+<p>
+  Writing the step names into the script as well would put the same prose in
+  two files, and only one of them would ever get corrected.
+</p>
+
+<h4>Arrow keys preventDefault</h4>
+<p>
+  Otherwise the browser scrolls the strip a few pixels of its own accord and
+  the frame lands just off its snap point.
+</p>
+
+<p>
+  Six tests cover the two pure functions, including the awkward cases:
+  rubber-banding past either end, an empty strip, and the midpoint between two
+  frames.
+</p>
+
+<h3>The page — <code>index.html</code></h3>
+
+<p>
+  Seven frames of markup in workflow 1, each a screen placeholder and a
+  caption. The caption is the prose, so it lives here rather than in the
+  script:
+</p>
+
+<pre><code>&lt;div class="frame" data-frame&gt;
+  &lt;div class="screen" data-screen="merge"&gt;&lt;/div&gt;
+  &lt;p class="frame-cap"&gt;&lt;b&gt;&lt;i&gt;7&lt;/i&gt; Merge it&lt;/b&gt;Green tick, one tap.
+     Merging deploys. Then the next task.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<p>
+  In workflow 2, the two text boxes are <em>replaced</em> by two screens side
+  by side — the same composer twice, once with a typed brief and once with
+  <code>implement issue 42</code>. The section's claim is “the same loop, only
+  the first step moves”; two nearly identical pictures make that argument
+  better than two boxes of text, and keeping both would have been two diagrams
+  saying one thing.
+</p>
+
+<p>
+  Finally, <code>main.ts</code> gains two calls in a deliberate order: screens
+  are mounted before carousels, because a frame with no drawing in it yet is
+  the wrong height, and the carousel measures heights.
+</p>
+
+<!-- ============================================================ -->
+<h2 id="scrub">5. The correction halfway through</h2>
+
+<p>
+  Worth recording, because it is the most instructive part of the change.
+</p>
+
+<p>
+  The drawings were first traced <em>faithfully</em> from six real
+  screenshots. Faithfully meant the real recents list — a projector mount, a
+  book summary, a training plan — the real repository name, the real session
+  titles, and this repository's own pull request #7. It looked excellent, and
+  it was somebody's data heading for a public GitHub Pages site.
+</p>
+
+<p>
+  Everything is invented now. The example account is
+  <code>sam-dev/orchard</code>; the recents are a pasta recipe and some shelf
+  brackets; the pull request is #128 on a branch called
+  <code>claude/nav-overlaps-header</code>, fixing the same nav-overlap bug the
+  page uses as its running example everywhere else. The illustrations gained
+  a coherent little world, which is a better outcome than the trace was.
+</p>
+
+<div class="note">
+  <b>Written down, not just fixed</b>
+  <p>
+    A convention was added to <code>CLAUDE.md</code>, because a rule that only
+    exists in a merged diff is a rule the next session breaks again:
+    <em>“A real handle, repo or chat title in an illustration is somebody's
+    data published on a public page.”</em>
+  </p>
+</div>
+
+<p>
+  Four smaller things were caught the same way — by looking at the shots
+  rather than at the code. The cloud glyph hung outside an environment pill
+  that was narrower than the string in it; two chips sat on top of the words
+  in front of them; the info button beside COMMENT ran off the right edge of
+  the screen; and the pull request number touched its diff count. All four
+  typecheck perfectly.
+</p>
+
+<!-- ============================================================ -->
+<h2 id="quiz">6. Quiz</h2>
+<p>Five questions. Medium difficulty — you should have to have read the thing.</p>
+
+<div class="q" data-q>
+  <h4>1. Why are the illustrations injected as inline SVG rather than referenced with <code>&lt;img src="…"&gt;</code>?</h4>
+  <button data-c="0">Because <code>&lt;img&gt;</code> would require a second HTTP request per screen</button>
+  <button data-c="1">Because CSS custom properties do not cross into a separate image document, so an <code>&lt;img&gt;</code> could not follow the page's theme</button>
+  <button data-c="0">Because Vite cannot resolve relative <code>src</code> paths under a GitHub Pages subpath</button>
+  <button data-c="0">Because inline SVG is the only way to give an image an accessible label</button>
+  <p class="fb"></p>
+</div>
+
+<div class="q" data-q>
+  <h4>2. The base rule <code>.screen svg text</code> sets <code>fill</code> and <code>font-family</code> but deliberately never <code>font-size</code>. Why not?</h4>
+  <button data-c="0">Because font sizes in SVG must be set in user units, not pixels</button>
+  <button data-c="0">Because inheriting a size from the page would break the 360×740 viewBox</button>
+  <button data-c="1">Because a CSS declaration outranks an SVG presentation attribute, so a base size would flatten every <code>font-size="34"</code> in the drawings</button>
+  <button data-c="0">Because <code>text</code> elements ignore <code>font-size</code> unless it is on a <code>tspan</code></button>
+  <p class="fb"></p>
+</div>
+
+<div class="q" data-q>
+  <h4>3. What would go wrong if the active frame were tracked by a counter incremented on each arrow click, instead of derived from the scroll position?</h4>
+  <button data-c="1">Swipes, dot taps and trackpad flicks move the scroller without touching the counter, so the dots would drift out of sync with what is on screen</button>
+  <button data-c="0">The counter would overflow past the last frame and throw</button>
+  <button data-c="0">Scroll snapping only works if the position is written by script</button>
+  <button data-c="0">Nothing — it is exactly equivalent, just less idiomatic</button>
+  <p class="fb"></p>
+</div>
+
+<div class="q" data-q>
+  <h4>4. Why does <code>stepIndex</code> clamp at both ends rather than wrapping around?</h4>
+  <button data-c="0">Wrapping would break the <code>aria-current</code> attribute on the dots</button>
+  <button data-c="1">The frames are numbered steps of a workflow, so jumping from step 7 back to step 1 reads as a bug — and a disabled arrow is how the strip shows where the end is</button>
+  <button data-c="0">Because <code>scrollTo</code> cannot animate backwards across the whole track</button>
+  <button data-c="0">To keep the pure function total, since wrapping needs a modulo that fails on zero frames</button>
+  <p class="fb"></p>
+</div>
+
+<div class="q" data-q>
+  <h4>5. The rule that dims inactive frames is scoped to <code>.is-enhanced</code>, a class added by the script. What breaks if you drop that scoping?</h4>
+  <button data-c="0">The transition would run on page load and flash</button>
+  <button data-c="1">With no JavaScript there is no active frame, so every frame would sit at 45% opacity and the whole strip would look broken</button>
+  <button data-c="0">Specificity would put the dimming rule above the <code>is-active</code> rule</button>
+  <button data-c="0">Nothing visible, but the dots would lose their hover state</button>
+  <p class="fb"></p>
+</div>
+
+<p class="score" id="score" hidden></p>
+
+<footer>
+  <p>
+    An explanation of
+    <a href="https://github.com/jacobanana/claude-mobile-boilerplate/pull/8">pull request #8</a>
+    in <code>jacobanana/claude-mobile-boilerplate</code>, published on the
+    <code>pr-diff-explained</code> branch.
+  </p>
+</footer>
+
+</div>
+
+<script>
+(() => {
+  const right = [
+    "Exactly. Custom properties are inherited down the DOM tree, and an <img> loads a separate document that the tree does not reach into. Inlining the SVG puts the shapes inside the page, where --dev-card finds them.",
+    "Right. Presentation attributes sit below every CSS declaration in the cascade, so a base font-size would have silently overridden every size written into the drawings — with no error to notice.",
+    "Yes. The browser owns the scroll position, and several inputs move it without going through your code. Deriving the index from the position means every one of them is handled by the same three lines.",
+    "Correct. These are steps 1 to 7 of a loop, not a looping banner; wrapping reads as a defect, and the disabled arrow communicates the boundary instead.",
+    "Right. Dimming is only meaningful once something is active, and nothing is active without the script — so the plain-markup reader would get a uniformly faded strip."
+  ];
+  const qs = [...document.querySelectorAll('[data-q]')];
+  let answered = 0, correct = 0;
+  qs.forEach((q, n) => {
+    const buttons = [...q.querySelectorAll('button')];
+    const fb = q.querySelector('.fb');
+    buttons.forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.c === '1';
+        b.classList.add(ok ? 'right' : 'wrong');
+        buttons.forEach((other) => {
+          other.disabled = true;
+          if (other.dataset.c === '1') other.classList.add('right');
+        });
+        fb.innerHTML = (ok ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> ') + right[n];
+        fb.classList.add('show');
+        answered++; if (ok) correct++;
+        const score = document.getElementById('score');
+        score.hidden = false;
+        score.textContent = answered === qs.length
+          ? `${correct} / ${qs.length}. ` + (correct === qs.length ? 'All of it.' : 'Worth a re-read of the sections you missed.')
+          : `${correct} / ${answered} so far.`;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
