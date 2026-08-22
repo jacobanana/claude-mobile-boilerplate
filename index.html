@@ -42,7 +42,7 @@
 
     <!-- ================================================================== -->
     <section id="overview">
-      <h2 data-short="Overview">The loop</h2>
+      <h2>Overview</h2>
       <p class="section-note">Five blocks, three optional. Tap one for its section.</p>
 
       <!-- The dotted nodes are the optional ones, and the dotted connector on
@@ -117,7 +117,7 @@
 
     <!-- ================================================================== -->
     <section id="system">
-      <h2 data-short="System">What talks to what</h2>
+      <h2>System</h2>
       <p class="section-note">Orange is the session, grey is you, teal is what you shipped.</p>
 
       <!-- The drawing is src/illustrations/system.svg, inlined by diagram.ts
@@ -128,7 +128,7 @@
 
     <!-- ================================================================== -->
     <section id="workflows">
-      <h2 data-short="Workflows">The ways in</h2>
+      <h2>Workflows</h2>
       <p class="section-note">An issue adds one screen at the front. Claude writes the issue too.</p>
 
       <!-- Two chapters, two step grids. The steps are written out rather
@@ -308,41 +308,8 @@
     </section>
 
     <!-- ================================================================== -->
-    <section id="need">
-      <h2 data-short="What you need">What you need first</h2>
-      <p class="section-note">Five minutes, once.</p>
-
-      <dl class="pairs">
-        <div>
-          <dt>1 · A Claude plan with Claude Code</dt>
-          <dd>Pro or Max. Cloud sessions keep working while the phone is in your pocket.</dd>
-        </div>
-        <div>
-          <dt>2 · The Claude app, or a browser</dt>
-          <dd>iOS, Android, or <code>claude.ai/code</code>. Same sessions either way.</dd>
-        </div>
-        <div>
-          <dt>3 · A GitHub repository</dt>
-          <dd>Private is fine. You need merge rights on its default branch.</dd>
-        </div>
-        <div>
-          <dt>4 · GitHub connected, and the repo ticked</dt>
-          <dd>In Claude's settings: connect GitHub, then tick the repositories. <strong>An unticked repo does not exist</strong> to a session.</dd>
-        </div>
-        <div>
-          <dt>5 · GitHub for mobile</dt>
-          <dd>Optional. The best place to read the diff and press merge.</dd>
-        </div>
-        <div>
-          <dt>6 · <a href="#adapt">The files in this repo</a></dt>
-          <dd>Preparing itself, refusing to commit red, photographing its own work: a dozen files you copy in.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- ================================================================== -->
     <section id="hooks">
-      <h2 data-short="Hooks">The two hooks</h2>
+      <h2>Hooks</h2>
       <p class="section-note">Runs whether the agent wants it to or not.</p>
 
       <p>
@@ -361,13 +328,6 @@
 
       <div class="code" data-file=".claude/settings.json"></div>
 
-      <p class="hero-note">
-        <code>$CLAUDE_PROJECT_DIR</code>, not a relative path: a hook runs
-        with whatever working directory the tool call had. Timeouts: thirty
-        seconds in front of your first prompt, five minutes in front of a
-        commit.
-      </p>
-
       <div class="chapters">
 
         <div class="chapter">
@@ -384,48 +344,22 @@
               <b>The session opens</b>
               <span>Freshly cloned. You have not typed anything yet.</span>
             </div>
-            <p class="arrow"><span><code>SessionStart</code> → <code>session-start.sh</code></span></p>
-            <div class="box mono">
-              <b>setsid nohup await_ready.sh &amp;</b>
-              <span>Detached from the session's process group: the hook returns in milliseconds and the install outlives it. Nothing slow runs before this return.</span>
+            <p class="arrow"><span>the hook fires, before your first prompt</span></p>
+            <div class="box">
+              <b>Preparation starts in the background</b>
+              <span>Detached from the session, so the hook returns in milliseconds and the install outlives it.</span>
             </div>
-            <p class="arrow"><span>and its real payload — one sentence of <code>additionalContext</code></span></p>
+            <p class="arrow"><span>and leaves one sentence behind</span></p>
             <div class="box">
               <b>“Before any check, run <code>await_ready.sh</code>. Do not diagnose a missing module before it has returned.”</b>
               <span>The model has to know the install is happening.</span>
             </div>
             <p class="arrow"><span>minutes later, at the first check</span></p>
-            <div class="box mono">
-              <b>await_ready.sh</b>
-              <span>Prepared → returns instantly. Preparation running → joins it under <code>flock</code> rather than racing it. Never started → runs it inline.</span>
+            <div class="box">
+              <b>The wait is already over</b>
+              <span>Or it joins the install still running, instead of racing it.</span>
             </div>
           </div>
-
-          <p>What to change when you copy it:</p>
-
-          <dl class="pairs">
-            <div>
-              <dt><code>session-start.sh</code> <span class="chip">as-is</span></dt>
-              <dd>Only the sentence at the bottom is yours. Leave <code>jq -n</code> to build the JSON: a quote in a hand-rolled payload emits nothing.</dd>
-            </div>
-            <div>
-              <dt><code>await_ready.sh</code> <span class="chip">as-is</span></dt>
-              <dd>A marker file and a lock. The preparation itself is <code>start_app.sh --prepare-only</code>.</dd>
-            </div>
-            <div>
-              <dt><code>start_app.sh</code> <span class="chip accent">adapt</span></dt>
-              <dd>Rewrite <code>prepare()</code>: your install, your migrations, your seed data. The polled URL has to be where your app answers.</dd>
-            </div>
-            <div>
-              <dt><code>"timeout": 30</code> <span class="chip accent">check</span></dt>
-              <dd>What the <em>hook</em> gets, not what the install gets. Raising it means preparation has crept in front of the detach.</dd>
-            </div>
-          </dl>
-
-          <p class="hero-note">
-            Then tell <code>CLAUDE.md</code> to run
-            <code>await_ready.sh</code> before any check.
-          </p>
 
           <details class="file">
             <summary>.claude/hooks/session-start.sh</summary>
@@ -438,10 +372,6 @@
           <details class="file">
             <summary>scripts/start_app.sh — your database and migrations go in prepare()</summary>
             <div class="code" data-file="scripts/start_app.sh"></div>
-          </details>
-          <details class="file">
-            <summary>scripts/stop_app.sh</summary>
-            <div class="code" data-file="scripts/stop_app.sh"></div>
           </details>
         </div>
 
@@ -459,10 +389,10 @@
               <b>Bash: git add -A &amp;&amp; git commit -m "…"</b>
               <span>The agent is three minutes from opening a pull request.</span>
             </div>
-            <p class="arrow"><span><code>PreToolUse</code>, matcher <code>Bash</code> → <code>commit-checks.sh</code></span></p>
+            <p class="arrow"><span>the hook fires, before the commit runs</span></p>
             <div class="box">
               <b>Is this really a commit, and does it touch checkable files?</b>
-              <span>A <code>git status</code>, a <code>--dry-run</code>, a docs-only change: exit 0, nothing paid. The commit is matched wherever it sits in the line — after a <code>cd</code>, after an <code>&amp;&amp;</code>, with flags between.</span>
+              <span>A <code>git status</code>, a <code>--dry-run</code>, a docs-only change: nothing paid.</span>
             </div>
             <p class="arrow"><span><code>scripts/checks.sh</code> — typecheck, unit tests</span></p>
             <div class="branch">
@@ -471,8 +401,8 @@
                 <span>Seconds. Silence is the pass.</span>
               </div>
               <div class="box deny">
-                <b>Output → <code>"permissionDecision": "deny"</code></b>
-                <span>The failure report is the reason the call was refused, and the text the agent needs to fix it.</span>
+                <b>Output → the call is denied</b>
+                <span>The failure report is the reason, and the text the agent needs to fix it.</span>
               </div>
             </div>
 
@@ -483,29 +413,6 @@
               request.
             </p>
           </div>
-
-          <p>What to change when you copy it:</p>
-
-          <dl class="pairs">
-            <div>
-              <dt><code>checks.sh</code> <span class="chip accent">adapt</span></dt>
-              <dd>The two <code>run</code> lines are yours: your fast checks, under labels you will recognise in a failure report. Everything above them is machinery.</dd>
-            </div>
-            <div>
-              <dt>The file filter <span class="chip accent">adapt</span></dt>
-              <dd>The <code>grep</code> below names this repository's checkable paths. Too narrow and your source commits unchecked; too wide and a README typo pays for a typecheck.</dd>
-            </div>
-            <div>
-              <dt><code>"timeout": 300</code> <span class="chip accent">check</span></dt>
-              <dd>A killed hook is an allowed commit. Checks needing more than five minutes belong in CI.</dd>
-            </div>
-            <div>
-              <dt><code>CLAUDE_SKIP_COMMIT_CHECKS=1</code> <span class="chip">as-is</span></dt>
-              <dd>The escape hatch, for the commit you mean to be red. Keep it: a gate with no way out gets deleted.</dd>
-            </div>
-          </dl>
-
-          <div class="code" data-file=".claude/hooks/commit-checks.sh" data-from="# Staged plus unstaged" data-to="^grep -Eq"></div>
 
           <details class="file">
             <summary>scripts/checks.sh — replace the run lines with your own</summary>
@@ -518,11 +425,17 @@
         </div>
 
       </div>
+
+      <p class="hero-note">
+        Both hooks copy over whole. The few lines in them that describe a
+        particular project — the checks, the file filter, the install — are
+        <a href="#adapt">named in Use it</a>.
+      </p>
     </section>
 
     <!-- ================================================================== -->
     <section id="skills">
-      <h2 data-short="Skills">Three skills</h2>
+      <h2>Skills</h2>
       <p class="section-note">Before the work, during it, after it.</p>
 
       <div class="phases">
@@ -641,7 +554,7 @@
 
     <!-- ================================================================== -->
     <section id="make">
-      <h2 data-short="Makefile">One entry point per verb</h2>
+      <h2>Makefile</h2>
       <p class="section-note">Optional. It keeps your desk, your phone and CI on the same commands.</p>
 
       <p>
@@ -702,7 +615,7 @@
 
     <!-- ================================================================== -->
     <section id="deploy">
-      <h2 data-short="Deploy">Deployment and CI</h2>
+      <h2>Deploy</h2>
       <p class="section-note">Two triggers, one gate. Merging is the deploy.</p>
 
       <div class="boxes">
@@ -713,7 +626,7 @@
         <p class="arrow"><span><code>ci.yml</code> — <code>on: pull_request</code></span></p>
         <div class="box mono">
           <b>make checks → scripts/checks.sh, then make build</b>
-          <span>The same script the <a href="#hooks">commit hook</a> ran, by the same verb you type at your desk. <a href="#make">One entry point per verb</a>.</span>
+          <span>The same script the <a href="#hooks">commit hook</a> ran, by the same verb you type at your desk. <a href="#make">The Makefile</a>.</span>
         </div>
         <p class="arrow"><span>a green tick on the pull request you are reading</span></p>
         <div class="box accent">
@@ -813,12 +726,45 @@
     </section>
 
     <!-- ================================================================== -->
+    <section id="need">
+      <h2>What you need</h2>
+      <p class="section-note">Five minutes, once.</p>
+
+      <dl class="pairs">
+        <div>
+          <dt>1 · A Claude plan with Claude Code</dt>
+          <dd>Pro or Max. Cloud sessions keep working while the phone is in your pocket.</dd>
+        </div>
+        <div>
+          <dt>2 · The Claude app, or a browser</dt>
+          <dd>iOS, Android, or <code>claude.ai/code</code>. Same sessions either way.</dd>
+        </div>
+        <div>
+          <dt>3 · A GitHub repository</dt>
+          <dd>Private is fine. You need merge rights on its default branch.</dd>
+        </div>
+        <div>
+          <dt>4 · GitHub connected, and the repo ticked</dt>
+          <dd>In Claude's settings: connect GitHub, then tick the repositories. <strong>An unticked repo does not exist</strong> to a session.</dd>
+        </div>
+        <div>
+          <dt>5 · GitHub for mobile</dt>
+          <dd>Optional. The best place to read the diff and press merge.</dd>
+        </div>
+        <div>
+          <dt>6 · <a href="#adapt">The files in this repo</a></dt>
+          <dd>Preparing itself, refusing to commit red, photographing its own work: a dozen files you copy in.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================================================================== -->
     <!-- Two ways in, and they are not a procedure and a shorter procedure:
          one is a message you send, the other is the parts list of what that
          message installs. Stacked as chapters under their own <h3>, because
          alternatives on this page are never a tab strip. -->
     <section id="adapt">
-      <h2 data-short="Use it">Using this in your repo</h2>
+      <h2>Use it</h2>
       <p class="section-note">Send it a prompt, or read what that prompt does.</p>
 
       <p>
@@ -966,6 +912,21 @@ curl -fsSL https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplat
             that hands a failure report back as a denial reason. Two spots
             know about a stack, and the skill stops and asks about both.
           </p>
+
+          <dl class="pairs">
+            <div>
+              <dt><code>$CLAUDE_PROJECT_DIR</code>, never a relative path</dt>
+              <dd>A hook runs with whatever working directory the tool call had.</dd>
+            </div>
+            <div>
+              <dt>The two timeouts in <code>settings.json</code></dt>
+              <dd>Thirty seconds in front of your first prompt, five minutes in front of a commit. A killed hook is an <em>allowed</em> commit, so checks needing longer belong in CI.</dd>
+            </div>
+            <div>
+              <dt><code>CLAUDE_SKIP_COMMIT_CHECKS=1</code></dt>
+              <dd>The escape hatch, for the commit you mean to be red. Keep it: a gate with no way out gets deleted.</dd>
+            </div>
+          </dl>
 
           <p>
             <strong>The filter in <code>commit-checks.sh</code></strong>
