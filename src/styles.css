@@ -236,15 +236,18 @@ body {
 .rail { display: none; }
 
 @media (min-width: 60rem) {
-  :root { --header-h: 64px; }
+  /* Tokens rather than numbers, because the step grid breaks out of the
+     measure and has to subtract exactly this rail and this gap to know how
+     much room it is breaking out into. Two copies of `15rem` would drift. */
+  :root { --header-h: 64px; --rail-w: 15rem; --rail-gap: 3.5rem; }
   body { font-size: 18px; }
   /* The section list leaves the header and becomes a rail; same element,
      same links, built once by nav.ts. */
   .masthead .toc { display: none; }
   .shell {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 3.5rem;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    gap: var(--rail-gap);
     align-items: start;
   }
   .rail {
@@ -476,7 +479,7 @@ hr {
 
 /* Dotted, to say the same thing a third time — after the unfilled hex and the
    dotted connector — for the reader who is scanning the labels only. Its own
-   class rather than `.bd em`, because the carousel captions mark the same
+   class rather than `.bd em`, because the step captions mark the same
    step optional and there is only one way that tag should look. */
 .opt-tag {
   font: 600 9.5px/1 var(--sans);
@@ -1035,109 +1038,68 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
   .screen svg .s-tap-halo { animation: none; opacity: 0.3; transform: none; }
 }
 
-/* --- tabs ----------------------------------------------------------------- */
-/* Same bargain as the carousel: with no script every panel is on the page,
-   under its own <h3>, and the strip below simply does not exist. tabs.ts adds
-   the buttons and hides all but one. */
+/* --- chapters ------------------------------------------------------------- */
+/* What used to be a tab strip. The panels were always full sections of prose
+   under their own <h3> — the strip only ever hid two thirds of them behind a
+   control you had to know to press. Stacked, the page is one scroll and the
+   headings do the work the buttons were doing. */
 
-.tabs { margin: 1.75rem 0 2.5rem; }
+.chapters { margin: 1.75rem 0 2.5rem; }
 
-.tablist {
-  display: flex;
-  gap: 0.3rem;
-  padding: 0.25rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--rule);
-  background: var(--paper-sunk);
-  border-radius: 999px;
-  /* Three labels at 390px are wider than the phone; scrolling the strip beats
-     wrapping it into a second row that moves the panel down half a screen. */
-  overflow-x: auto;
-  scrollbar-width: none;
+.chapter + .chapter {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
 }
-.tablist::-webkit-scrollbar { display: none; }
+.chapter > :first-child { margin-top: 0; }
 
-.tab {
-  flex: 1 0 auto;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.5rem 0.95rem;
-  background: none;
-  color: var(--ink-soft);
-  font: 500 14px/1.2 var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.tab:hover { color: var(--ink); }
-/* The inset ring, not just the lighter fill: in dark mode --paper-raised is
-   barely a shade off the strip behind it, and a selected tab that is only a
-   shade is a selected tab nobody can find. */
-.tab[aria-selected="true"] {
-  background: var(--paper-raised);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), inset 0 0 0 1px var(--rule-strong);
-}
-.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* --- the workflow steps --------------------------------------------------- */
+/* A grid, not a scroller. Nine phone screens in a row you drag sideways is
+   the whole workflow hidden behind a gesture nobody makes on a desktop;
+   as a grid the sequence is visible at a glance and the page keeps its one
+   axis. `auto-fill` rather than a fixed count so the columns follow the
+   column width instead of the breakpoint list. */
 
-/* The panel is focusable so the arrow keys can reach the carousel inside it;
-   it should not therefore grow a ring of its own on a mouse click. */
-.tab-panel:focus { outline: none; }
-.tab-panel > :first-child { margin-top: 0; }
+.steps { margin: 2rem 0 2.5rem; }
 
-/* Only once enhanced: the heading is the panel's label when there are no
-   buttons, and the first thing the buttons make redundant when there are. */
-.tabs.is-enhanced .tab-panel > h3 {
-  margin-top: 0;
-  font-size: 1em;
+/* The narrowest a screen may be drawn, and therefore how many fit.
+   Smaller on a phone on purpose: at 390px a single column means nineteen
+   full-width drawings between the top of the section and the end of it, and
+   a reader thumbing past nine identical-looking screens has lost the
+   sequence the grid was supposed to show them. Two columns halve the scroll
+   and keep the shape of the workflow on screen. */
+.step-grid {
+  --step-min: 150px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--step-min), 100%), 1fr));
+  gap: 2rem 1.5rem;
+  align-items: start;
 }
 
-/* --- the workflow carousel ------------------------------------------------ */
-/* Useful before the script runs: an overflowing row of screens that a touch
-   device already scrolls and snaps. carousel.ts adds the arrows, the dots and
-   the counter — and only then, so a reader without JavaScript never meets a
-   button that does nothing. */
-
-.carousel {
-  --frame-w: min(74vw, 250px);
-  margin: 2rem 0 2.5rem;
+/* The one block on the page that leaves the measure.
+   40rem is the width prose is set at because that is what a line of text
+   should be; a nine-step sequence of phone screens is a diagram, and holding
+   it to the reading measure buys nothing but two columns of screens too big
+   to take in at once. The `min()` is against the real column rather than the
+   viewport, so it never reaches under the rail at the width where the shell
+   has stopped growing but the rail has not gone away. */
+@media (min-width: 60rem) {
+  .steps {
+    width: min(57rem, calc(100vw - var(--rail-w) - var(--rail-gap) - 2rem));
+  }
+  /* Wider tracks once there is room for them: four across the broken-out
+     column, rather than the five or six that dividing it by the phone
+     minimum would give. */
+  .step-grid { --step-min: 190px; }
 }
 
-.carousel-viewport {
-  display: flex;
-  gap: 1.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  /* Half a viewport of padding at each end, so the first and last frames can
-     reach the centre like every other one. */
-  padding: 0.4rem calc(50% - var(--frame-w) / 2) 0.6rem;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.carousel-viewport::-webkit-scrollbar { display: none; }
-.carousel-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
-
-.frame { flex: 0 0 var(--frame-w); scroll-snap-align: center; }
-
-/* Only once enhanced: with no script there is no active frame, and dimming
-   every one of them would leave the whole strip grey. */
-.is-enhanced .frame {
-  opacity: 0.45;
-  transform: scale(0.955);
-  transition: opacity 220ms ease, transform 220ms ease;
-}
-.is-enhanced .frame.is-active { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .is-enhanced .frame { transition: none; }
-}
-
-.frame-cap {
+.step-cap {
   margin: 0.85rem 0.15rem 0;
   font-size: 0.82em;
   line-height: 1.5;
   color: var(--ink-soft);
 }
-.frame-cap b {
+.step-cap b {
   display: flex;
   align-items: baseline;
   gap: 0.45rem;
@@ -1145,7 +1107,7 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
   color: var(--ink);
   margin-bottom: 0.15rem;
 }
-.frame-cap i {
+.step-cap i {
   font-style: normal;
   font: 600 11px/1 var(--mono);
   color: var(--accent);
@@ -1155,71 +1117,62 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
   padding: 0.2rem 0.3rem;
 }
 
-.carousel-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.9rem;
+/* --- the nav progress rail ------------------------------------------------ */
+/* Both `[data-toc]` containers get the same two pieces: a fill bound to the
+   document's scroll progress, and a marker sized from the current link. They
+   run down the desktop rail and across the phone strip, which is the only
+   difference between the two blocks below. */
+
+.toc.has-rail { position: relative; }
+
+.toc-fill,
+.toc-marker {
+  position: absolute;
+  pointer-events: none;
 }
 
-.carousel-arrow {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper-raised);
-  color: var(--ink-soft);
-  font: 400 20px/1 var(--sans);
-  cursor: pointer;
-}
-.carousel-arrow:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-faint); }
-.carousel-arrow:disabled { opacity: 0.35; cursor: default; }
+.toc-fill { background: var(--accent); opacity: 0.75; }
 
-.dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1rem;
-  flex: 1 1 auto;
+.toc-marker {
+  background: var(--accent-soft);
+  border-radius: 6px;
+  z-index: 0;
 }
 
-/* A 24px hit target around a 7px dot: the visual is the pseudo-element, so
-   the thumb gets something it can actually land on. */
-.dot {
-  width: 24px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+/* The links have to sit above the marker, which is painted behind them and
+   is otherwise a block of colour over the label it is pointing at. */
+.toc.has-rail a { position: relative; z-index: 1; }
+
+/* The phone strip: a hairline across the full width, filled left to right. */
+.toc[data-toc="strip"] .toc-fill {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
 }
-.dot::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--rule-strong);
-  transition: width 180ms ease, background-color 180ms ease;
+.toc[data-toc="strip"] .toc-marker {
+  top: 0.15rem;
+  bottom: 0.35rem;
+  left: 0;
+  width: 0;
 }
-.dot[aria-current="true"]::after { width: 18px; background: var(--accent); }
-.dot:hover::after { background: var(--ink-faint); }
+
+/* The desktop rail: a hairline down the left edge, filled top to bottom. */
+.toc[data-toc="rail"] .toc-fill {
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  transform-origin: center top;
+}
+.toc[data-toc="rail"] .toc-marker {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .dot::after { transition: none; }
-}
-
-.carousel-count {
-  flex: none;
-  margin: 0;
-  font: 500 12px/1 var(--mono);
-  color: var(--ink-faint);
-  min-width: 3.2rem;
-  text-align: right;
-}
-
-@media (min-width: 60rem) {
-  .carousel { --frame-w: 258px; }
+  .toc-fill { transition: none; }
 }

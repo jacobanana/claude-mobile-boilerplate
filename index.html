@@ -18,13 +18,13 @@
     <a class="mark" href="#top"><span class="mark-dot"></span>The Claude mobile workflow</a>
     <a class="masthead-link" href="https://github.com/jacobanana/claude-mobile-boilerplate">GitHub&nbsp;↗</a>
   </div>
-  <nav class="toc" data-toc aria-label="Sections"></nav>
+  <nav class="toc" data-toc="strip" aria-label="Sections"></nav>
 </header>
 
 <div class="shell" id="top">
 
   <aside class="rail">
-    <nav class="toc" data-toc aria-label="Sections"></nav>
+    <nav class="toc" data-toc="rail" aria-label="Sections"></nav>
   </aside>
 
   <main class="prose">
@@ -126,125 +126,125 @@
       <h2 data-short="Workflows">The two ways in</h2>
       <p class="section-note">The same loop. Filing it first adds one screen at the front.</p>
 
-      <!-- Two tabs, two carousels. The frames are duplicated rather than
-           generated, because the captions are prose and prose lives here —
-           and they genuinely diverge from step 4 on. The ring on each screen
+      <!-- Two chapters, two step grids. The steps are written out rather
+           than generated, because the captions are prose and prose lives here
+           — and they genuinely diverge from step 4 on. The ring on each screen
            is data-tap, in the drawing's own viewBox units: see screens.ts. -->
-      <div class="tabs" data-tabs="workflow" aria-label="Ways to start the loop">
+      <div class="chapters">
 
-        <div class="tab-panel" data-tab="From chat">
+        <div class="chapter">
           <h3>From chat — the message is the brief</h3>
           <p>No issue, no ceremony. Say what you want in a sentence.</p>
 
-          <div class="carousel" data-carousel role="region" aria-label="Starting from chat, screen by screen">
-            <div class="carousel-viewport" data-track>
+          <div class="steps" role="group" aria-label="Starting from chat, screen by screen">
+            <div class="step-grid">
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="open-app" data-tap="8 238 140 40"></div>
-                <p class="frame-cap"><b><i>1</i> Open Code</b>The Claude app on your phone, or <code>claude.ai/code</code> in a browser.</p>
+                <p class="step-cap"><b><i>1</i> Open Code</b>The Claude app on your phone, or <code>claude.ai/code</code> in a browser.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="sessions" data-tap="181 665 168 58 29"></div>
-                <p class="frame-cap"><b><i>2</i> New chat</b>One session per task. Older ones stay here, still answerable.</p>
+                <p class="step-cap"><b><i>2</i> New chat</b>One session per task. Older ones stay here, still answerable.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="new-session" data-tap="61 550 288 52 26"></div>
-                <p class="frame-cap"><b><i>3</i> Pick the repository</b>A container clones it fresh — no <code>node_modules</code>, nothing built.</p>
+                <p class="step-cap"><b><i>3</i> Pick the repository</b>A container clones it fresh — no <code>node_modules</code>, nothing built.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="describe-task" data-tap="298 669 44 44 22"></div>
-                <p class="frame-cap"><b><i>4</i> Type it and send</b>A sentence or two, thumbed in, and a screenshot if the problem is visual. That is the whole brief. Put the phone away.</p>
+                <p class="step-cap"><b><i>4</i> Type it and send</b>A sentence or two, thumbed in, and a screenshot if the problem is visual. That is the whole brief. Put the phone away.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="screenshots-back" data-tap="145 535 150 50 14"></div>
-                <p class="frame-cap"><b><i>5</i> It shows you</b>Phone and desktop shots land in the chat, before the pull request is opened.</p>
+                <p class="step-cap"><b><i>5</i> It shows you</b>Phone and desktop shots land in the chat, before the pull request is opened.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="pull-request"></div>
-                <p class="frame-cap"><b><i>6</i> Read the pull request</b>What changed and why, written for the person who was not in the session.</p>
+                <p class="step-cap"><b><i>6</i> Read the pull request</b>What changed and why, written for the person who was not in the session.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="feedback" data-tap="298 669 44 44 22"></div>
-                <p class="frame-cap"><b><i>7</i> Send a correction <em class="opt-tag">optional</em></b>Not right yet? Reply in the same session — it still has everything it worked out. It pushes again and the checks re-run.</p>
+                <p class="step-cap"><b><i>7</i> Send a correction <em class="opt-tag">optional</em></b>Not right yet? Reply in the same session — it still has everything it worked out. It pushes again and the checks re-run.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
-                <p class="frame-cap"><b><i>8</i> Merge it</b>Green tick, one tap. Merging deploys.</p>
+                <p class="step-cap"><b><i>8</i> Merge it</b>Green tick, one tap. Merging deploys.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="deployed"></div>
-                <p class="frame-cap"><b><i>9</i> Check it live</b>Open the deployed page on the same phone. That is the only proof that counts. Then the next task.</p>
+                <p class="step-cap"><b><i>9</i> Check it live</b>Open the deployed page on the same phone. That is the only proof that counts. Then the next task.</p>
               </div>
 
             </div>
           </div>
         </div>
 
-        <div class="tab-panel" data-tab="From an issue">
+        <div class="chapter">
           <h3>From an issue — the issue is the brief</h3>
           <p>The task is written down in GitHub first. So the message is one line:</p>
 
           <pre class="plain"><code>implement issue 42</code></pre>
 
-          <div class="carousel" data-carousel role="region" aria-label="Starting from an issue, screen by screen">
-            <div class="carousel-viewport" data-track>
+          <div class="steps" role="group" aria-label="Starting from an issue, screen by screen">
+            <div class="step-grid">
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="issue"></div>
-                <p class="frame-cap"><b><i>1</i> The issue exists first</b>Evidence, the change, and a done-when. Self-contained, because the container that gets it has never seen your conversation.</p>
+                <p class="step-cap"><b><i>1</i> The issue exists first</b>Evidence, the change, and a done-when. Self-contained, because the container that gets it has never seen your conversation.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="open-app" data-tap="8 238 140 40"></div>
-                <p class="frame-cap"><b><i>2</i> Open Code</b>Identical. Nothing about the setup changes.</p>
+                <p class="step-cap"><b><i>2</i> Open Code</b>Identical. Nothing about the setup changes.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="sessions" data-tap="181 665 168 58 29"></div>
-                <p class="frame-cap"><b><i>3</i> New chat</b>One session per issue, so the session ends when the issue closes.</p>
+                <p class="step-cap"><b><i>3</i> New chat</b>One session per issue, so the session ends when the issue closes.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="new-session" data-tap="61 550 288 52 26"></div>
-                <p class="frame-cap"><b><i>4</i> Pick the repository</b>The same repository the issue is filed in — that is how it can read it.</p>
+                <p class="step-cap"><b><i>4</i> Pick the repository</b>The same repository the issue is filed in — that is how it can read it.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="from-issue" data-tap="298 669 44 44 22"></div>
-                <p class="frame-cap"><b><i>5</i> Point at the issue</b>The only step that differs. The issue is the brief, so the message is one line.</p>
+                <p class="step-cap"><b><i>5</i> Point at the issue</b>The only step that differs. The issue is the brief, so the message is one line.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="screenshots-back" data-tap="145 535 150 50 14"></div>
-                <p class="frame-cap"><b><i>6</i> It shows you</b>Identical from here on: shots in the chat, before the pull request.</p>
+                <p class="step-cap"><b><i>6</i> It shows you</b>Identical from here on: shots in the chat, before the pull request.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="pull-request"></div>
-                <p class="frame-cap"><b><i>7</i> Read the pull request</b>Its body says <code>Closes #42</code>, so the board keeps itself.</p>
+                <p class="step-cap"><b><i>7</i> Read the pull request</b>Its body says <code>Closes #42</code>, so the board keeps itself.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="feedback" data-tap="298 669 44 44 22"></div>
-                <p class="frame-cap"><b><i>8</i> Send a correction <em class="opt-tag">optional</em></b>Check it against the issue's done-when, not against your memory of it.</p>
+                <p class="step-cap"><b><i>8</i> Send a correction <em class="opt-tag">optional</em></b>Check it against the issue's done-when, not against your memory of it.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
-                <p class="frame-cap"><b><i>9</i> Merge it</b>The issue closes with it. Merging deploys.</p>
+                <p class="step-cap"><b><i>9</i> Merge it</b>The issue closes with it. Merging deploys.</p>
               </div>
 
-              <div class="frame" data-frame>
+              <div class="step">
                 <div class="screen" data-screen="deployed"></div>
-                <p class="frame-cap"><b><i>10</i> Check it live</b>Open the deployed page on the same phone, then close the tab on the whole issue.</p>
+                <p class="step-cap"><b><i>10</i> Check it live</b>Open the deployed page on the same phone, then close the tab on the whole issue.</p>
               </div>
 
             </div>
@@ -316,9 +316,9 @@
         of your first prompt, five minutes in front of a commit.
       </p>
 
-      <div class="tabs" data-tabs="hook" aria-label="The two hooks">
+      <div class="chapters">
 
-        <div class="tab-panel" data-tab="On session start">
+        <div class="chapter">
           <h3><code>SessionStart</code> — the container is not ready yet</h3>
 
           <p>
@@ -396,7 +396,7 @@
           </details>
         </div>
 
-        <div class="tab-panel" data-tab="Before a commit">
+        <div class="chapter">
           <h3><code>PreToolUse</code> — nothing red gets committed</h3>
 
           <p>
@@ -499,9 +499,9 @@
         </div>
       </div>
 
-      <div class="tabs" data-tabs="skill" aria-label="The three skills">
+      <div class="chapters">
 
-        <div class="tab-panel" data-tab="Before">
+        <div class="chapter">
           <h3><code>grilling</code> — thinking out loud, landing an issue</h3>
 
           <pre class="plain"><code>grill me on this</code></pre>
@@ -534,7 +534,7 @@
           </details>
         </div>
 
-        <div class="tab-panel" data-tab="During">
+        <div class="chapter">
           <h3><code>app-screenshots</code> — how the agent checks its own work</h3>
 
           <div class="chips"><span class="chip">you never type this one</span></div>
@@ -568,7 +568,7 @@
           </details>
         </div>
 
-        <div class="tab-panel" data-tab="After">
+        <div class="chapter">
           <h3><code>explain-diff-html</code> — understanding what came back</h3>
 
           <pre class="plain"><code>explain PR 42</code></pre>
