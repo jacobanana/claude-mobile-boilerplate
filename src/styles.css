@@ -432,10 +432,11 @@ hr {
    vocabulary, so a node that needs a second sentence is a node that belongs
    in a section instead.
 
-   Two layouts, one markup. A chain down the page everywhere — which is how it
-   is read on the 390px phone this whole repo is about — and a row only above
-   78rem, where the content column is 55rem wide and the diagram can step
-   outside the 40rem measure without overflowing it. */
+   A chain down the page at every width. It was a row above 78rem while there
+   were five nodes; six is a column of 9rem inside a 40rem measure, which
+   wraps every label and sets the descriptions one word per line. A diagram
+   that has to reach outside the column the rest of the page is set in is a
+   diagram with one node too many for that shape. */
 
 .bd {
   list-style: none;
@@ -497,8 +498,10 @@ hr {
 .bd > li.opt a:hover b { color: var(--accent-ink); }
 
 /* Dotted, to say the same thing a third time — after the unfilled hex and the
-   dotted connector — for the reader who is scanning the labels only. */
-.bd a b em {
+   dotted connector — for the reader who is scanning the labels only. Its own
+   class rather than `.bd em`, because the carousel captions mark the same
+   step optional and there is only one way that tag should look. */
+.opt-tag {
   font: 600 9.5px/1 var(--sans);
   font-style: normal;
   letter-spacing: 0.08em;
@@ -534,42 +537,11 @@ hr {
   background: repeating-linear-gradient(to bottom, var(--rule-strong) 0 4px, transparent 4px 9px);
 }
 
-@media (min-width: 78rem) {
-  /* Auto columns rather than a repeat() count: the node count is decided in
-     index.html, and a hardcoded five silently wraps the sixth onto a second
-     row that the connector does not follow. */
-  .bd {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 0;
-    width: 54rem;
-    align-items: start;
-  }
-  .bd a {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-    padding: 0 0.7rem;
-  }
-  .bd-hex { grid-column: 1; grid-row: 1; margin-bottom: 0.7rem; }
-  .bd a b { grid-column: 1; grid-row: 2; }
-  .bd a > span:not(.bd-hex) { grid-column: 1; grid-row: 3; font-size: 0.88em; }
-
-  /* Starts clear of this node's hexagon and stops at the next one's, so the
-     line never paints over a shape — a ::after is painted after its own
-     node's content and would otherwise cover half of it. */
-  .bd > li:not(:last-child)::after {
-    top: 1.9rem;
-    bottom: auto;
-    left: calc(50% + 1.9rem);
-    width: calc(100% - 3.8rem);
-    height: 2px;
-    margin: 0;
-  }
-  .bd > li.opt::after,
-  .bd > li:has(+ .opt)::after {
-    background: repeating-linear-gradient(to right, var(--rule-strong) 0 4px, transparent 4px 9px);
-  }
+/* Tighter at a desk, where the six steps fit on one screen and should read
+   as one block rather than a list you scroll. */
+@media (min-width: 60rem) {
+  .bd { gap: 1.1rem; }
+  .bd > li:not(:last-child)::after { bottom: -1.2rem; }
 }
 
 /* --- box diagrams --------------------------------------------------------- */

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" role="img"
+     aria-label="The deployed site open in a phone browser at sam-dev.github.io/orchard: the header, the section strip beneath it, and the Your orders heading sitting clear of both.">
+  <rect class="s-bg" width="360" height="740"/>
+  <text class="s-t sm b" x="16" y="22">02:13</text>
+  <g class="s-sb">
+    <circle cx="253" cy="17" r="5.5"/>
+    <rect x="266" y="12" width="13" height="9" rx="2"/>
+    <path d="M288 11h10l-10 10z"/>
+    <rect x="306" y="16" width="3" height="6" rx="1"/>
+    <rect x="311" y="13" width="3" height="9" rx="1"/>
+    <rect x="316" y="10" width="3" height="12" rx="1"/>
+    <rect x="325" y="9" width="30" height="15" rx="7.5"/>
+  </g>
+  <text class="s-bg-t xs b" x="340" y="20" text-anchor="middle">100</text>
+
+  <!-- the browser, not the app: this is the published thing, from outside -->
+  <rect class="s-sunk" x="16" y="40" width="328" height="42" rx="21"/>
+  <g class="s-ic" transform="translate(32,50)"><rect x="3" y="9" width="14" height="10" rx="2"/><path d="M6 9V6.5a4 4 0 0 1 8 0V9"/></g>
+  <text class="s-d sm" x="62" y="66">sam-dev.github.io/orchard</text>
+  <g class="s-ic" transform="translate(306,50)"><path d="M19 5v6h-6"/><path d="M18.5 11a7.5 7.5 0 1 0-1.6 6.4"/></g>
+
+  <!-- the site itself: the header, the strip under it, and the heading clear
+       of both, which is the change that was asked for two screens ago -->
+  <rect class="s-card" x="0" y="98" width="360" height="48"/>
+  <circle class="s-acc-f" cx="26" cy="122" r="6"/>
+  <text class="s-t md b" x="42" y="127">Orchard</text>
+  <g class="s-ic" transform="translate(322,111)"><path d="M3 6h18M3 12h18M3 18h18"/></g>
+
+  <rect class="s-tab-on" x="16" y="158" width="76" height="30" rx="15"/>
+  <text class="s-t sm" x="54" y="178" text-anchor="middle">Orders</text>
+  <text class="s-d sm" x="122" y="178">Stock</text>
+  <text class="s-d sm" x="184" y="178">Pickers</text>
+  <text class="s-d sm" x="256" y="178">Settings</text>
+  <rect class="s-hair" x="0" y="204" width="360" height="1"/>
+
+  <text class="s-t serif" x="16" y="256" font-size="28">Your orders</text>
+  <text class="s-d sm" x="16" y="286">Three to pack before ten.</text>
+
+  <rect class="s-card-s" x="16" y="312" width="328" height="80" rx="14"/>
+  <rect class="s-sunk" x="32" y="330" width="44" height="44" rx="12"/>
+  <text class="s-t sm b" x="90" y="349">#4192 · Ashgrove Farm</text>
+  <text class="s-d xs" x="90" y="369">6 crates · picked up 08:20</text>
+
+  <rect class="s-card-s" x="16" y="408" width="328" height="80" rx="14"/>
+  <rect class="s-sunk" x="32" y="426" width="44" height="44" rx="12"/>
+  <text class="s-t sm b" x="90" y="445">#4193 · Wraysbury Mill</text>
+  <text class="s-d xs" x="90" y="465">2 crates · waiting on stock</text>
+
+  <rect class="s-card-s" x="16" y="504" width="328" height="80" rx="14"/>
+  <rect class="s-sunk" x="32" y="522" width="44" height="44" rx="12"/>
+  <text class="s-t sm b" x="90" y="541">#4194 · Long Barn</text>
+  <text class="s-d xs" x="90" y="561">11 crates · out for delivery</text>
+
+  <!-- Cut off by the toolbar, because a page that ends exactly at the chrome
+       is a page with nothing below the fold, and this one has more orders. -->
+  <rect class="s-card-s" x="16" y="600" width="328" height="76" rx="14"/>
+  <rect class="s-sunk" x="32" y="618" width="44" height="44" rx="12"/>
+  <text class="s-t sm b" x="90" y="637">#4195 · Coombe Row</text>
+  <text class="s-d xs" x="90" y="657">4 crates · packed, not sent</text>
+
+  <rect class="s-hair" x="0" y="676" width="360" height="1"/>
+  <g class="s-ic" transform="translate(24,694)"><path d="M13 4l-7 7 7 7"/></g>
+  <g class="s-ic" transform="translate(96,694)"><path d="M6 4l7 7-7 7"/></g>
+  <g class="s-ic" transform="translate(168,694)"><path d="M11 15V3M6 8l5-5 5 5"/><path d="M3 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></g>
+  <g class="s-ic" transform="translate(240,694)"><rect x="3" y="3" width="16" height="16" rx="3"/></g>
+  <g class="s-ic" transform="translate(312,694)"><path d="M5 3h12v18l-6-5-6 5z"/></g>
+</svg>

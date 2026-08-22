@@ -15,6 +15,8 @@ import screenshotsBack from '../illustrations/screenshots-back.svg?raw';
 import pullRequest from '../illustrations/pull-request.svg?raw';
 import merge from '../illustrations/merge.svg?raw';
 import fromIssue from '../illustrations/from-issue.svg?raw';
+import feedback from '../illustrations/feedback.svg?raw';
+import deployed from '../illustrations/deployed.svg?raw';
 
 /** Screen name -> SVG source. The name is what `data-screen` asks for. */
 export const SCREENS: Record<string, string> = {
@@ -26,4 +28,6 @@ export const SCREENS: Record<string, string> = {
   'pull-request': pullRequest,
   'merge': merge,
   'from-issue': fromIssue,
+  'feedback': feedback,
+  'deployed': deployed,
 };

@@ -49,7 +49,7 @@
     <!-- ================================================================== -->
     <section id="overview">
       <h2 data-short="Overview">The loop</h2>
-      <p class="section-note">Four blocks, and two you can skip. Tap one for the section that explains it.</p>
+      <p class="section-note">Five blocks, and three you can skip. Tap one for the section that explains it.</p>
 
       <!-- The dotted nodes are the optional ones, and the dotted connector on
            either side is what says so before the tag is read. -->
@@ -57,7 +57,7 @@
         <li class="opt">
           <a href="#workflows">
             <span class="bd-hex"><i>+</i></span>
-            <b>Write it down <em>optional</em></b>
+            <b>Write it down <em class="opt-tag">optional</em></b>
             <span>An issue, when the thinking is worth keeping.</span>
           </a>
         </li>
@@ -85,8 +85,15 @@
         <li class="opt">
           <a href="#skills">
             <span class="bd-hex"><i>?</i></span>
-            <b>Have it explained <em>optional</em></b>
+            <b>Have it explained <em class="opt-tag">optional</em></b>
             <span>One page, when the diff won't do.</span>
+          </a>
+        </li>
+        <li class="opt">
+          <a href="#workflows">
+            <span class="bd-hex"><i>↺</i></span>
+            <b>Send a correction <em class="opt-tag">optional</em></b>
+            <span>A comment. It pushes again, before you merge.</span>
           </a>
         </li>
         <li>
@@ -96,14 +103,22 @@
             <span>Merging is the deploy.</span>
           </a>
         </li>
+        <li>
+          <a href="#deploy">
+            <span class="bd-hex"><i>5</i></span>
+            <b>Check it live</b>
+            <span>The deployed page, on the same phone.</span>
+          </a>
+        </li>
       </ol>
 
       <p class="flow-loop">↻ &nbsp;Then the next task</p>
 
       <p>
-        That is the whole thing. You are at both ends — the ask and the merge.
-        Everything between happens in a container you never see, and works
-        because a dozen files in the repository tell it what to do.
+        That is the whole thing. You are at both ends — the ask, then the
+        review, the merge and the look at the live thing. The middle happens
+        in a container you never see, and works because a dozen files in the
+        repository tell it what to do.
       </p>
 
       <p>
@@ -115,7 +130,7 @@
     <!-- ================================================================== -->
     <section id="workflows">
       <h2 data-short="Workflows">The two ways in</h2>
-      <p class="section-note">Same seven screens. Only step 4 changes.</p>
+      <p class="section-note">Same nine screens. Only step 4 changes.</p>
 
       <!-- Two tabs, two carousels. The frames are duplicated rather than
            generated, because the captions are prose and prose lives here —
@@ -161,8 +176,18 @@
               </div>
 
               <div class="frame" data-frame>
+                <div class="screen" data-screen="feedback" data-tap="199 541 150 54 10"></div>
+                <p class="frame-cap"><b><i>7</i> Send a correction <em class="opt-tag">optional</em></b>Not right yet? Say so here, or reply in the chat. It pushes again and the checks re-run.</p>
+              </div>
+
+              <div class="frame" data-frame>
                 <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
-                <p class="frame-cap"><b><i>7</i> Merge it</b>Green tick, one tap. Merging deploys. Then the next task.</p>
+                <p class="frame-cap"><b><i>8</i> Merge it</b>Green tick, one tap. Merging deploys.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="deployed"></div>
+                <p class="frame-cap"><b><i>9</i> Check it live</b>Open the deployed page on the same phone. That is the only proof that counts. Then the next task.</p>
               </div>
 
             </div>
@@ -211,8 +236,18 @@
               </div>
 
               <div class="frame" data-frame>
+                <div class="screen" data-screen="feedback" data-tap="199 541 150 54 10"></div>
+                <p class="frame-cap"><b><i>7</i> Send a correction <em class="opt-tag">optional</em></b>Check it against the issue's done-when, not against your memory of it.</p>
+              </div>
+
+              <div class="frame" data-frame>
                 <div class="screen" data-screen="merge" data-tap="11 453 280 64 10"></div>
-                <p class="frame-cap"><b><i>7</i> Merge it</b>The issue closes with it. Merging deploys.</p>
+                <p class="frame-cap"><b><i>8</i> Merge it</b>The issue closes with it. Merging deploys.</p>
+              </div>
+
+              <div class="frame" data-frame>
+                <div class="screen" data-screen="deployed"></div>
+                <p class="frame-cap"><b><i>9</i> Check it live</b>Open the deployed page on the same phone, then close the tab on the whole issue.</p>
               </div>
 
             </div>
