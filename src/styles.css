@@ -392,60 +392,7 @@ hr {
 }
 .callout.bite { border-left: 3px solid var(--accent); }
 
-/* --- flow timeline -------------------------------------------------------- */
-/* A vertical spine with a dot per step. Vertical at every width on purpose:
-   a horizontal chain of six boxes is unreadable at 390px, and this page is
-   read at 390px. */
-
-.flow { margin: 2rem 0 2.5rem; }
-
-.flow-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr);
-  gap: 0 0.85rem;
-  padding: 0 0 1.35rem;
-}
-.flow-step::before {
-  content: "";
-  grid-row: 1 / -1;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: var(--accent);
-  margin: 0.42rem auto 0;
-}
-/* The spine. Not drawn under the last step, so the line ends on the dot. */
-.flow-step:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0.8rem;
-  top: 1.35rem;
-  bottom: -0.1rem;
-  width: 1px;
-  background: var(--rule-strong);
-}
-.flow-step > * { grid-column: 2; }
-
-/* justify-self, not display: inline-block. These are grid items, and a grid
-   item stretches to its column unless told otherwise — inline-block does not
-   stop it, so the chip renders as a full-width bar. */
-.actor {
-  justify-self: start;
-  font: 600 10px/1 var(--sans);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.45rem;
-  border-radius: 4px;
-  margin: 0.15rem 0 0.4rem;
-  background: var(--paper-sunk);
-  color: var(--ink-faint);
-  border: 1px solid var(--rule);
-}
-.actor.you { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; }
-
-.flow-step b { display: block; font-weight: 600; font-size: 0.98em; margin-bottom: 0.1rem; }
-.flow-step p { margin: 0; color: var(--ink-soft); font-size: 0.92em; }
+/* --- the block diagram's loop-back label ---------------------------------- */
 
 .flow-loop {
   display: flex;
@@ -1276,13 +1223,3 @@ pre.tree i { font-style: normal; color: var(--ink-faint); }
 @media (min-width: 60rem) {
   .carousel { --frame-w: 258px; }
 }
-
-/* --- footer --------------------------------------------------------------- */
-
-.foot {
-  border-top: 1px solid var(--rule);
-  padding-top: 1.75rem;
-  color: var(--ink-faint);
-  font-size: 0.88em;
-}
-.foot p { margin: 0 0 0.5rem; }
