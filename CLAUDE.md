@@ -66,7 +66,12 @@ fine.
 - `src/code.ts` — fills the `[data-file]` placeholders in `index.html`, and
   highlights the inline samples written directly in it.
 - `src/highlight.ts` — a small tokeniser for the code blocks (bash, ts, md,
-  yaml, make). Pure, and the thing Vitest actually tests.
+  yaml, make). Pure, and the first thing Vitest actually tests.
+- `src/qr.ts` — a QR encoder, and the SVG it draws. No dependency: the site
+  ships one, and this is the arithmetic instead. Pure, and the second thing
+  Vitest actually tests.
+- `src/share.ts` — the masthead's share button and the full-screen sheet it
+  opens. Encodes `location`, never a URL written down.
 - `src/nav.ts` — table of contents, scrollspy, the mobile nav, and the
   progress rail: a fill bound to scroll position and a marker on the current
   section.

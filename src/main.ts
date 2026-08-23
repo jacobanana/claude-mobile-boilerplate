@@ -8,11 +8,13 @@ import { mountDiagrams } from './diagram';
 import { mountMotion } from './motion';
 import { mountNav } from './nav';
 import { mountScreens } from './screens';
+import { mountShare } from './share';
 
 mountCodeBlocks();
 mountCopyButtons();
 mountScreens();
 mountDiagrams();
+mountShare();
 mountNav();
 // Last, and after the screens in particular: the reveal sets a start state on
 // elements it has measured, and a drawing dropped into a step afterwards
