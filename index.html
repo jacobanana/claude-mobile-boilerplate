@@ -17,6 +17,12 @@
   <div class="masthead-bar">
     <a class="mark" href="#top"><span class="mark-dot"></span>The Claude Mobile Workflow</a>
     <a class="masthead-link" href="https://github.com/jacobanana/claude-mobile-boilerplate">GitHub&nbsp;↗</a>
+    <button class="masthead-icon" type="button" data-share aria-label="Share this page as a QR code">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="qr-frame" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/>
+        <path class="qr-dot" d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM14 14h3v3h-3zM18 18h2v2h-2zM14 19h1.5v1.5H14z"/>
+      </svg>
+    </button>
   </div>
   <nav class="toc" data-toc="strip" aria-label="Sections"></nav>
 </header>
@@ -800,6 +806,19 @@ curl -fsSL https://raw.githubusercontent.com/jacobanana/claude-mobile-boilerplat
 
   </main>
 </div>
+
+<!-- The share sheet. Empty here: share.ts draws the code from `location` on
+     the first open, because a URL written into the markup is a second copy of
+     the address that survives a move or a fork. -->
+<dialog class="sheet" data-share-sheet aria-labelledby="share-title">
+  <div class="sheet-panel">
+    <h2 class="sheet-title" id="share-title">Take this page with you</h2>
+    <p class="sheet-note">Point a phone camera at the code, and carry on reading there.</p>
+    <div class="qr" data-share-qr></div>
+    <pre class="plain"><code data-share-url></code></pre>
+    <button class="sheet-close" type="button" data-share-close>Close</button>
+  </div>
+</dialog>
 
 <!-- Relative, like every other reference on this page. See the vite config. -->
 <script type="module" src="./src/main.ts"></script>
