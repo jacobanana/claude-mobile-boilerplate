@@ -617,6 +617,17 @@ hr {
   font: 400 0.85em/1.4 var(--sans);
   color: var(--ink-soft);
 }
+/* The name in a phase is the link down to its own chapter, and it keeps the
+   heading's ink: a column of accent-coloured names reads as a list of links
+   rather than as the headings of the thing being listed. The accent is on the
+   underline instead, which is the only part a reader has to notice. */
+.phase h5 a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+.phase h5 a code { color: inherit; }
+.phase h5 a:hover { color: var(--accent-ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chip {
   /* inline-block, not the span's default inline: the chip is also used on its

@@ -341,13 +341,32 @@
       <p class="section-note">Runs whether the agent wants it to or not.</p>
 
       <p>
-        A skill is a capability the agent may reach for. A hook is a command
-        Claude Code runs on its own schedule, able to put a sentence into the
-        session or refuse a tool call outright. Two are wired in
-        <code>.claude/settings.json</code>, for the two failures a phone
-        cannot recover from: a container that is not ready, and a commit that
-        is red.
+        A hook is a command Claude Code runs on its own schedule, able to put
+        a sentence into the session or refuse a tool call outright. Two are
+        wired in <code>.claude/settings.json</code>, for the two failures a
+        phone cannot recover from: a container that is not ready, and a commit
+        that is red.
       </p>
+
+      <div class="phases">
+        <div class="phase">
+          <h5><a href="#hook-session-start"><code>SessionStart</code></a> — as the session opens
+            <small>Brings the dev environment up straight away, so the agent
+            can verify a change the moment it makes one instead of starting
+            the install then. In the background: the work carries on while it
+            runs.</small>
+          </h5>
+          <div class="chips"><span class="chip">background</span></div>
+        </div>
+        <div class="phase blocking">
+          <h5><a href="#hook-commit-gate"><code>PreToolUse</code></a> — before every commit
+            <small>Runs the checks and the tests first, so what gets shipped
+            is known to be correct. A pre-commit hook, for those who know
+            them — except the agent cannot skip this one.</small>
+          </h5>
+          <div class="chips"><span class="chip">blocks the commit</span></div>
+        </div>
+      </div>
 
       <div class="rw">
         <div class="ok"><i>✓</i><div>A hook<em>Runs every time, and hands its output back as the reason.</em></div></div>
@@ -359,12 +378,21 @@
       <div class="chapters">
 
         <div class="chapter">
-          <h4><code>SessionStart</code> — the container is not ready yet</h4>
+          <h4 id="hook-session-start"><code>SessionStart</code> — the environment comes up while you type</h4>
 
           <p>
             Every session is a fresh clone: no <code>node_modules</code>,
-            nothing built, no database. An agent that meets that cold spends
-            twenty minutes debugging a missing module.
+            nothing built, no database. Left to itself the agent writes the
+            change first and only then goes looking for a way to run it, so
+            the install it needs starts at the moment it is already waiting on
+            it — and an agent that meets a cold container without warning
+            spends twenty minutes debugging a missing module instead.
+          </p>
+
+          <p>
+            The hook starts that preparation as the session opens, detached,
+            so it is finished or nearly finished by the first check. Nothing
+            blocks on it: the agent keeps working while it runs.
           </p>
 
           <div class="boxes">
@@ -404,7 +432,14 @@
         </div>
 
         <div class="chapter">
-          <h4><code>PreToolUse</code> — nothing red gets committed</h4>
+          <h4 id="hook-commit-gate"><code>PreToolUse</code> — nothing red gets committed</h4>
+
+          <p>
+            The checks and the tests run <em>before</em> the commit, not after
+            it, so every commit on the branch is one you have grounds to
+            believe in — a pre-commit hook, for those who know them, on a
+            machine you are not sitting at.
+          </p>
 
           <p>
             It sees every <code>Bash</code> call and leaves all but one kind
@@ -458,19 +493,19 @@
 
       <div class="phases">
         <div class="phase">
-          <h5><code>grilling</code> — before
+          <h5><a href="#skill-grilling"><code>grilling</code></a> — before
             <small>You have a rough idea and no issue yet.</small>
           </h5>
           <div class="chips"><span class="chip">grill me on this</span></div>
         </div>
         <div class="phase blocking">
-          <h5><code>app-screenshots</code> — during
+          <h5><a href="#skill-app-screenshots"><code>app-screenshots</code></a> — during
             <small>The agent is checking its own work. It runs this unasked.</small>
           </h5>
           <div class="chips"><span class="chip">automatic</span></div>
         </div>
         <div class="phase">
-          <h5><code>explain-diff-html</code> — after
+          <h5><a href="#skill-explain-diff-html"><code>explain-diff-html</code></a> — after
             <small>The PR is open and the diff isn't telling you why.</small>
           </h5>
           <div class="chips"><span class="chip">explain PR 42</span></div>
@@ -480,7 +515,7 @@
       <div class="chapters">
 
         <div class="chapter">
-          <h4><code>grilling</code> — thinking out loud, landing an issue</h4>
+          <h4 id="skill-grilling"><code>grilling</code> — thinking out loud, landing an issue</h4>
 
           <pre class="plain"><code>grill me on this</code></pre>
 
@@ -510,7 +545,7 @@
         </div>
 
         <div class="chapter">
-          <h4><code>app-screenshots</code> — how the agent checks its own work</h4>
+          <h4 id="skill-app-screenshots"><code>app-screenshots</code> — how the agent checks its own work</h4>
 
           <div class="chips"><span class="chip">you never type this one</span></div>
 
@@ -540,7 +575,7 @@
         </div>
 
         <div class="chapter">
-          <h4><code>explain-diff-html</code> — understanding what came back</h4>
+          <h4 id="skill-explain-diff-html"><code>explain-diff-html</code> — understanding what came back</h4>
 
           <pre class="plain"><code>explain PR 42</code></pre>
 
