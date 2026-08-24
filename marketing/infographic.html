@@ -1,0 +1,187 @@
+<!--
+  The LinkedIn infographic, as a page rendered once to a PNG.
+
+  Two placeholders, both filled by render-infographic.mjs from the real files:
+  The styles placeholder takes src/styles.css, the system one takes
+  src/illustrations/system.svg.
+  The drawing is therefore the one on the site, in the site's own tokens — the
+  same rule the page itself follows, for the same reason: a second copy of the
+  diagram would be a month out of date and nobody would find out.
+-->
+<meta charset="utf-8">
+<title>Ship from your phone — claude-mobile-boilerplate</title>
+<style>{{styles}}</style>
+<style>
+  /* Rendered at exactly 1200x1500 (LinkedIn's tallest uncropped portrait), so
+     everything here is in fixed px: this page has one viewport, forever. */
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  .sheet {
+    width: 1200px;
+    height: 1500px;
+    box-sizing: border-box;
+    padding: 56px 60px 44px;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
+  }
+
+  .eyebrow {
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  h1 {
+    font-family: Charter, "Bitstream Charter", Georgia, serif;
+    font-size: 66px;
+    line-height: 1.03;
+    letter-spacing: -0.015em;
+    margin: 14px 0 0;
+    font-weight: 600;
+  }
+  h1 em { font-style: normal; color: var(--accent-ink); }
+  /* Title left, lede right: the sheet is read at thumbnail size first, and a
+     column of white beside a two-line headline is the one thing that shrinks
+     to nothing but still costs a fifth of the image. */
+  .head { display: flex; gap: 40px; align-items: flex-end; }
+  .head-t { flex: 0 0 auto; }
+  .lede {
+    flex: 1;
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .goals { margin: 20px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .goals span {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .cols { flex: 1; display: flex; gap: 48px; min-height: 0; margin-top: 34px; }
+
+  /* The drawing is 400x744, so it is sized by height and lets the text column
+     take whatever is left — the other way round it overshoots the sheet. */
+  .diagram { max-width: none; margin: 0; height: 100%; flex: 0 0 auto; }
+  .diagram svg { height: 100%; width: auto; }
+
+  .right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  h2 {
+    font-size: 15px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  h2 + * { margin-top: 0; }
+  .parts { list-style: none; margin: 0 0 40px; padding: 0; }
+  .parts li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 20px;
+    color: var(--ink-soft);
+  }
+  .parts b { font-size: 22px; color: var(--ink); min-width: 148px; }
+
+  .points { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+  .points li {
+    counter-increment: p;
+    position: relative;
+    padding: 0 0 26px 52px;
+    font-size: 19.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .points li::before {
+    content: counter(p);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 18px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .points b { color: var(--ink); font-size: 20.5px; }
+
+  footer {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 19px;
+    color: var(--ink-soft);
+  }
+  footer b { color: var(--ink); font-size: 21px; }
+</style>
+
+<div class="sheet">
+  <header>
+    <div class="head">
+      <div class="head-t">
+        <div class="eyebrow">claude-mobile-boilerplate</div>
+        <h1>Ship a real change<br><em>from your phone.</em></h1>
+      </div>
+      <p class="lede">Write the brief on the train. Claude does the work in a
+        container and opens the pull request. The merge deploys it — and you
+        check the live site on the phone that started it.</p>
+    </div>
+    <div class="goals">
+      <span>Develop on the go</span>
+      <span>No laptop</span>
+      <span>See it deployed</span>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="diagram">{{system}}</div>
+    <div class="right">
+      <h2>Three moving parts</h2>
+      <ul class="parts">
+        <li><b>Claude Code</b> the session that writes the code</li>
+        <li><b>GitHub</b> the issue, the diff, the merge</li>
+        <li><b>A server</b> what the merge deploys to</li>
+      </ul>
+
+      <h2>Why it holds up</h2>
+      <ol class="points">
+        <li><b>The session arrives ready.</b> A start-up hook installs the toolchain
+          in the background while you type, so the first test run is not a cold
+          container.</li>
+        <li><b>Screenshots, not descriptions.</b> Claude drives the running app and
+          photographs it — its own check that the change works, and the only review a
+          phone can actually read.</li>
+        <li><b>A commit gate.</b> Typecheck and tests run from a hook before every
+          commit. A red branch cannot be pushed by accident.</li>
+        <li><b>Issues are the backlog.</b> For anything ambitious, curate the work as
+          GitHub issues and have Claude act on one directly — the brief is written
+          down, not in a chat log.</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    <b>jacobanana.github.io/claude-mobile-boilerplate</b>
+    <span>Copy <code>.claude/</code>, <code>scripts/</code>, <code>Makefile</code> — the loop works in your repo</span>
+  </footer>
+</div>
